@@ -1,433 +1,165 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title>解析学Ⅰ - 講義一覧と学習進捗</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      width: 100%;
-      overflow-x: hidden; /* 画面の左右はみ出し・横スクロールを完全に禁止 */
-    }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
-      color: #333;
-      background-color: #f8f9fa;
-      padding-top: 60px;
-      text-align: left;
-    }
-
-    /* 🌐 グローバルナビ（上部固定ヘッダー） */
-    .global-nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      width: 100%;
-      box-sizing: border-box;
-      height: 56px;
-      background-color: #1a202c;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 15px;
-      z-index: 1000;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-    }
-    
-    .nav-portal-title {
-      font-weight: bold;
-      font-size: 1rem;
-      color: #ffffff;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: opacity 0.2s;
-    }
-    .nav-portal-title:hover { opacity: 0.8; }
-
-    /* メニュー切替ボタン */
-    .menu-toggle {
-      background: #007bff;
-      color: #fff;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: bold;
-      white-space: nowrap;
-    }
-    .btn-subject-toggle { background: #4a5568; }
-    .btn-subject-toggle:hover { background: #718096; }
-
-    /* 共通サイドバー設定（元のリッチデザイン復元） */
-.sidebar {
-      position: fixed;
-      top: 0;
-      width: 300px;
-      height: 100%;
-      background: #ffffff;
-      box-shadow: 0 0 16px rgba(0,0,0,0.2);
-      z-index: 1001;
-      transition: all 0.3s ease;
-      overflow-y: auto;
-      padding: 20px 16px;
-      visibility: hidden; /* 閉じている時は完全に非表示にしてはみ出し防止 */
-    }
-    .sidebar.open {
-      visibility: visible; /* 開いた時だけ表示 */
-    }
-    .sidebar-left { left: -300px; }
-    .sidebar-left.open { left: 0; }
-    .sidebar-right { right: -300px; }
-    .sidebar-right.open { right: 0; }
-    
-    .sidebar-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-    .sidebar-title {
-      font-size: 1.15rem;
-      font-weight: bold;
-      color: #1a202c;
-    }
-    .close-btn {
-      background: none;
-      border: none;
-      font-size: 1.6rem;
-      cursor: pointer;
-      color: #a0aec0;
-      padding: 0 8px;
-      line-height: 1;
-    }
-    .close-btn:hover { color: #4a5568; }
-
-/* 左サイドバーの横並び崩れを強制的に縦並びへ修正 */
-    .sidebar-list {
-      list-style: none;
-      padding-left: 0;
-      margin-left: 0;
-    }
-    .sidebar-list li {
-      display: block !important;
-      width: 100% !important;
-      margin-bottom: 6px !important;
-    }
-    
- /* カテゴリ見出し（見出し1行分だけに短い青い縦線を引く） */
-    .sidebar-category-head {
-      font-size: 0.82rem;
-      font-weight: bold;
-      color: #334155;
-      background-color: #f1f5f9;
-      padding: 6px 10px;
-      border-radius: 6px;
-      margin-top: 16px;
-      margin-bottom: 8px;
-      display: block;
-      border-left: 3px solid #007bff;
-    }
-    .sidebar-list a {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      border-radius: 8px;
-      color: #334155;
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: all 0.2s;
-    }
-/* 右サイドバー（講義一覧）の文字を1行に揃えて「…」で省略する */
-    #lessonSidebar .sidebar-list a {
-      display: block;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      font-size: 0.88rem;
-    }    
-    .sidebar-list a:hover { background: #f1f5f9; color: #007bff; }
-    .sidebar-list a.active {
-      background: #ebf8ff;
-      color: #007bff;
-      font-weight: bold;
-      border: 1px solid #bae6fd;
-    }
-
-    /* トップへ戻るボタン */
-    .sidebar-btn-home {
-      background: #f1f5f9 !important;
-      border: 1px solid #cbd5e1 !important;
-      font-weight: bold !important;
-      color: #334155 !important;
-      margin-bottom: 12px;
-    }
-    .sidebar-btn-home:hover { background: #e2e8f0 !important; color: #007bff !important; }
-
-    /* 準備中リンクとバッジ */
-    .sidebar-list a.disabled-link { color: #94a3b8; pointer-events: none; }
-    .badge-prep {
-      font-size: 0.75rem;
-      color: #94a3b8;
-      background: #f1f5f9;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-weight: normal;
-    }
-
-    /* 背景オーバーレイ */
-    .overlay {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0,0,0,0.4); z-index: 1000; display: none;
-    }
-    .overlay.open { display: block; }
-
-    /* メインコンテナ */
-    .container { max-width: 1000px; width: 92%; margin: 0 auto; padding: 30px 0 60px; }
-
-    /* 学習進捗サマリーバー */
-    .progress-box {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 20px 24px;
-      margin-bottom: 28px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-      width: 100%;
-    }
-    .progress-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .progress-title { font-size: 1.5rem; font-weight: bold; color: #1a202c; }
-    .progress-stats { font-size: 0.95rem; font-weight: bold; color: #007bff; }
-    .progress-bar-bg {
-      width: 100%;
-      height: 12px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .progress-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #007bff, #10b981);
-      transition: width 0.4s ease;
-    }
-
-    /* 講義リスト（横長カードで①②③への直通リンクを見やすく配置） */
-    .lesson-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      width: 100%;
-    }
-    .lesson-row {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 16px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      width: 100%;
-      transition: border-color 0.2s;
-    }
-    .lesson-row:hover { border-color: #93c5fd; }
-    .lesson-info { flex: 1; min-width: 240px; text-align: left; }
-    .lesson-num {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: bold;
-      color: #007bff;
-      background: #ebf8ff;
-      padding: 2px 10px;
-      border-radius: 12px;
-      margin-bottom: 4px;
-    }
-    .lesson-name {
-      font-size: 1.05rem;
-      font-weight: bold;
-      color: #1e293b;
-      text-decoration: none;
-      display: block;
-    }
-    .lesson-name:hover { color: #007bff; }
-
-    /* ①②③ ダイレクトジャンプボタン群 */
-    .step-links {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .step-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: bold;
-      text-decoration: none;
-      background: #f1f5f9;
-      color: #475569;
-      border: 1px solid #cbd5e1;
-      transition: 0.15s;
-      white-space: nowrap;
-    }
-    .step-btn:hover {
-      background: #e2e8f0;
-      color: #1e293b;
-    }
-    /* 完了時のスタイル（緑） */
-    .step-btn.done {
-      background: #dcfce7;
-      color: #15803d;
-      border-color: #86efac;
-    }
-    /* クイズ一部不正解ありのスタイル（黄） */
-    .step-btn.partial {
-      background: #fef3c7;
-      color: #b45309;
-      border-color: #fcd34d;
-    }
-  </style>
-</head>
-<body>
-
-  <nav class="global-nav">
-    <button class="menu-toggle btn-subject-toggle" onclick="toggleSubjectSidebar()">📚 他科目へ</button>
-    <a href="/otamesi/index.html" class="nav-portal-title">🏠 大学院受験予備校</a>
-    <button class="menu-toggle" onclick="toggleLessonSidebar()">☰ 講義一覧</button>
-  </nav>
-
-  <div class="overlay" id="overlay" onclick="closeAllSidebars()"></div>
-  <aside class="sidebar sidebar-left" id="subjectSidebar"></aside>
-  <aside class="sidebar sidebar-right" id="lessonSidebar"></aside>
-
-  <div class="container">
-    <!-- 学習進捗ダッシュボード -->
-    <div class="progress-box">
-      <div class="progress-header">
-        <h1 class="progress-title">📘 解析学Ⅰ</h1>
-        <span class="progress-stats" id="overallStats">進捗率: 0%（0 / 45 ステップ完了）</span>
-      </div>
-      <div class="progress-bar-bg">
-        <div class="progress-bar-fill" id="overallBar"></div>
-      </div>
-    </div>
-
-    <!-- JavaScriptで全15講のリストと①②③ダイレクトリンクを自動生成 -->
-    <main class="lesson-list" id="lessonListContainer"></main>
-  </div>
-
-  <script>
+<script>
     const STORAGE_KEY = 'edu_progress_kaiseki1';
+    const LESSON_ID = 'lesson01';
 
-    // 講義データ一覧
-    const LESSONS = [
-      { id: 'lesson01', num: '第1講', title: '極限、挟み撃ちの原理', file: 'lesson01.html', quizTotal: 2 },
-      { id: 'lesson02', num: '第2講', title: '連続関数、逆関数、逆三角関数', file: 'lesson02.html', quizTotal: 2 },
-      { id: 'lesson03', num: '第3講', title: '微分、対数微分法', file: 'lesson03.html', quizTotal: 2 },
-      { id: 'lesson04', num: '第4講', title: '逆関数や逆三角関数の微分', file: 'lesson04.html', quizTotal: 2 },
-      { id: 'lesson05', num: '第5講', title: '平均値の定理', file: 'lesson05.html', quizTotal: 2 },
-      { id: 'lesson06', num: '第6講', title: 'ライプニッツの公式', file: 'lesson06.html', quizTotal: 2 },
-      { id: 'lesson07', num: '第7講', title: 'テイラー、マクローリンの定理①', file: 'lesson07.html', quizTotal: 2 },
-      { id: 'lesson08', num: '第8講', title: 'テイラー、マクローリンの定理②', file: 'lesson08.html', quizTotal: 2 },
-      { id: 'lesson09', num: '第9講', title: 'ロピタルの定理、マクローリン展開', file: 'lesson09.html', quizTotal: 2 },
-      { id: 'lesson10', num: '第10講', title: '積分', file: 'lesson10.html', quizTotal: 2 },
-      { id: 'lesson11', num: '第11講', title: '有理式や根号を含む式の積分', file: 'lesson11.html', quizTotal: 2 },
-      { id: 'lesson12', num: '第12講', title: '広義積分', file: 'lesson12.html', quizTotal: 2 },
-      { id: 'lesson13', num: '第13講', title: 'ガンマ関数、ベータ関数', file: 'lesson13.html', quizTotal: 2 },
-      { id: 'lesson14', num: '第14講', title: '曲線の長さ、区分求積法', file: 'lesson14.html', quizTotal: 2 },
-      { id: 'lesson15', num: '第15講', title: '期末試験対策', file: 'lesson15.html', quizTotal: 2 }
-    ];
+    // 3ページ（タブ）切り替え処理
+    function switchPage(pageNum) {
+      for (let i = 1; i <= 3; i++) {
+        document.getElementById('page-' + i).classList.remove('active');
+        document.getElementById('tab-' + i).classList.remove('active');
+      }
+      document.getElementById('page-' + pageNum).classList.add('active');
+      document.getElementById('tab-' + pageNum).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-    function renderDashboard() {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      const progressData = raw ? JSON.parse(raw) : {};
-      const container = document.getElementById('lessonListContainer');
-      container.innerHTML = '';
+    // URLの #lecture / #exercise / #quiz に応じて初期タブを開く
+    function openTabFromHash() {
+      const hash = window.location.hash;
+      if (hash === '#exercise') switchPage(2);
+      else if (hash === '#quiz') switchPage(3);
+      else switchPage(1);
+    }
 
-      let completedSteps = 0;
-      const totalSteps = LESSONS.length * 3; // 各講 3ステップ（①講義・②演習・③理解度チェック）
+    function loadAllProgress() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch (e) {
+        return {};
+      }
+    }
 
-      LESSONS.forEach(lesson => {
-        const state = progressData[lesson.id] || { lecture: false, exercise: false, quiz: {} };
+    function getLessonState() {
+      const all = loadAllProgress();
+      if (!all[LESSON_ID]) {
+        all[LESSON_ID] = { lecture: false, exercise: false, quiz: {} };
+      }
+      if (!all[LESSON_ID].quiz) {
+        all[LESSON_ID].quiz = {};
+      }
+      return { all, state: all[LESSON_ID] };
+    }
 
-        // ① 講義動画ステータス
-        if (state.lecture) completedSteps++;
-        const lecClass = state.lecture ? 'step-btn done' : 'step-btn';
-        const lecMark = state.lecture ? '✓' : '▶';
+    function saveLessonState(all, state) {
+      all[LESSON_ID] = state;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+    }
 
-        // ② 演習解説ステータス
-        if (state.exercise) completedSteps++;
-        const exClass = state.exercise ? 'step-btn done' : 'step-btn';
-        const exMark = state.exercise ? '✓' : '▶';
+    // Page 1（lecture）・Page 2（exercise）の「理解した！」切り替え
+    function togglePageComplete(pageKey) {
+      const { all, state } = getLessonState();
+      if (pageKey === 'page1') state.lecture = !state.lecture;
+      if (pageKey === 'page2') state.exercise = !state.exercise;
+      saveLessonState(all, state);
+      renderResults();
+    }
 
-        // ③ 理解度チェックステータス（正解・不正解の集計）
-        const quizResults = Object.values(state.quiz || {});
-        const correctCount = quizResults.filter(v => (typeof v === 'object' ? v.status : v) === 'correct').length;
-        const answeredCount = quizResults.length;
-        let quizClass = 'step-btn';
-        let quizLabel = '③ 理解度チェック';
-        if (answeredCount > 0) {
-          quizLabel = `③ チェック (${correctCount}/${lesson.quizTotal}正解)`;
-          if (correctCount === lesson.quizTotal) {
-            quizClass = 'step-btn done';
-            completedSteps++;
-          } else {
-            quizClass = 'step-btn partial';
-          }
+    // Page 3（quiz）の正解・不正解記録
+    function recordResult(qid, status) {
+      const { all, state } = getLessonState();
+      if (state.quiz[qid] === status) {
+        delete state.quiz[qid];
+      } else {
+        state.quiz[qid] = status;
+      }
+      saveLessonState(all, state);
+      renderResults();
+    }
+
+    // 演習問題の記録のみリセット
+    function resetResults() {
+      if (!confirm('この講義の演習問題の記録をリセットしますか？')) return;
+      const { all, state } = getLessonState();
+      state.quiz = {};
+      saveLessonState(all, state);
+      renderResults();
+    }
+
+    // 保存済みデータを画面全体に反映
+    function renderResults() {
+      const { state } = getLessonState();
+
+      // --- Page 1・2 のボタンとタブ表示 ---
+      const pageConfigs = [
+        { done: Boolean(state.lecture), btnId: 'btn-complete-page1', tabId: 'tab-1', defaultText: '☐ このページを理解した！', doneText: '✅ 理解済み！' },
+        { done: Boolean(state.exercise), btnId: 'btn-complete-page2', tabId: 'tab-2', defaultText: '☐ 例題を理解した！', doneText: '✅ 理解済み！' }
+      ];
+
+      pageConfigs.forEach(cfg => {
+        const btn = document.getElementById(cfg.btnId);
+        const tab = document.getElementById(cfg.tabId);
+        if (btn) {
+          btn.classList.toggle('completed', cfg.done);
+          btn.textContent = cfg.done ? cfg.doneText : cfg.defaultText;
         }
-
-        const row = document.createElement('div');
-        row.className = 'lesson-row';
-        row.innerHTML = `
-          <div class="lesson-info">
-            <span class="lesson-num">${lesson.num}</span>
-            <a href="${lesson.file}" class="lesson-name">${lesson.title}</a>
-          </div>
-          <div class="step-links">
-            <a href="${lesson.file}#lecture" class="${lecClass}">${lecMark} ① 講義動画</a>
-            <a href="${lesson.file}#exercise" class="${exClass}">${exMark} ② 演習解説</a>
-            <a href="${lesson.file}#quiz" class="${quizClass}">${quizLabel}</a>
-          </div>
-        `;
-        container.appendChild(row);
+        if (tab) {
+          tab.classList.toggle('completed', cfg.done);
+        }
       });
 
-      // 全体進捗率の更新
-      const percent = Math.round((completedSteps / totalSteps) * 100);
-      document.getElementById('overallStats').textContent = `進捗率: ${percent}%（${completedSteps} / ${totalSteps} ステップ完了）`;
-      document.getElementById('overallBar').style.width = percent + '%';
+      // --- Page 3 の演習問題とタブ表示 ---
+      const blocks = document.querySelectorAll('#page-3 .problem-block[data-qid]');
+      let correctCount = 0;
+      let wrongCount = 0;
+
+      blocks.forEach(block => {
+        const qid = block.getAttribute('data-qid');
+        const rawVal = state.quiz[qid];
+        const status = typeof rawVal === 'object' ? rawVal.status : rawVal;
+        const btnCorrect = block.querySelector('.btn-correct');
+        const btnWrong = block.querySelector('.btn-wrong');
+        const pill = document.getElementById('status-' + qid);
+
+        btnCorrect.classList.remove('selected');
+        btnWrong.classList.remove('selected');
+        pill.className = 'status-pill';
+        pill.textContent = '';
+
+        if (status === 'correct') {
+          btnCorrect.classList.add('selected');
+          pill.classList.add('is-correct');
+          pill.textContent = '✅ 正解済み';
+          correctCount++;
+        } else if (status === 'wrong') {
+          btnWrong.classList.add('selected');
+          pill.classList.add('is-wrong');
+          pill.textContent = '🔁 要復習';
+          wrongCount++;
+        }
+      });
+
+      const summary = document.getElementById('scoreSummaryText');
+      if (summary) {
+        summary.innerHTML =
+          `記録状況：正解 <span class="score-correct">${correctCount}</span> / ${blocks.length} 問` +
+          `（要復習：<span class="score-wrong">${wrongCount}</span> 問）`;
+      }
+
+      const tab3 = document.getElementById('tab-3');
+      if (tab3 && blocks.length > 0) {
+        tab3.classList.toggle('completed', correctCount === blocks.length);
+      }
     }
 
-    window.addEventListener('DOMContentLoaded', renderDashboard);
+    document.addEventListener('DOMContentLoaded', () => {
+      openTabFromHash();
+      renderResults();
+    });
+    window.addEventListener('hashchange', openTabFromHash);
 
-    // サイドバー読み込み
+    // 左サイドバー（全科目）読み込み
     fetch('/otamesi/sidebar-left.html').then(r => r.text()).then(d => {
       document.getElementById('subjectSidebar').innerHTML = d;
+      const curPath = window.location.pathname;
       document.querySelectorAll('#subjectSidebar a').forEach(a => {
-        if (a.getAttribute('href')?.includes('kaiseki1')) a.classList.add('active');
+        const href = a.getAttribute('href');
+        if (href && href !== '#' && curPath.includes(href.replace('index.html', ''))) {
+          a.classList.add('active');
+        }
       });
     });
+
+    // 右サイドバー（同フォルダの講義一覧）読み込み
     fetch('sidebar-lesson.html').then(r => r.text()).then(d => {
       document.getElementById('lessonSidebar').innerHTML = d;
       const cur = window.location.pathname.split('/').pop() || 'index.html';
@@ -436,9 +168,19 @@
       });
     });
 
-    function toggleSubjectSidebar() { closeAllSidebars(); document.getElementById('subjectSidebar').classList.add('open'); document.getElementById('overlay').classList.add('open'); }
-    function toggleLessonSidebar() { closeAllSidebars(); document.getElementById('lessonSidebar').classList.add('open'); document.getElementById('overlay').classList.add('open'); }
-    function closeAllSidebars() { document.getElementById('subjectSidebar').classList.remove('open'); document.getElementById('lessonSidebar').classList.remove('open'); document.getElementById('overlay').classList.remove('open'); }
+    function toggleSubjectSidebar() {
+      closeAllSidebars();
+      document.getElementById('subjectSidebar').classList.add('open');
+      document.getElementById('overlay').classList.add('open');
+    }
+    function toggleLessonSidebar() {
+      closeAllSidebars();
+      document.getElementById('lessonSidebar').classList.add('open');
+      document.getElementById('overlay').classList.add('open');
+    }
+    function closeAllSidebars() {
+      document.getElementById('subjectSidebar').classList.remove('open');
+      document.getElementById('lessonSidebar').classList.remove('open');
+      document.getElementById('overlay').classList.remove('open');
+    }
   </script>
-</body>
-</html>
