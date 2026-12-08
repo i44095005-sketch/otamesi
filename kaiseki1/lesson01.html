@@ -4,42 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>第1講 極限、挟み撃ちの原理 - 解析学Ⅰ</title>
-
-  <!-- MathJax（LaTeX数式表示用） -->
-  <script>
-    window.MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']]
-      }
-    };
-  </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
+  <title>解析学Ⅰ - 講義一覧と学習進捗</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { width: 100%; overflow-x: hidden; }
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+    }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", sans-serif;
-      line-height: 1.75;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
       color: #333;
       background-color: #f8f9fa;
       padding-top: 60px;
       text-align: left;
     }
 
-    /* 🌐 グローバルナビ */
+    /* グローバルナビ（上部固定ヘッダー） */
     .global-nav {
       position: fixed;
-      top: 0; left: 0; right: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
       height: 56px;
       background-color: #1a202c;
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 24px 0 16px;
+      padding: 0 15px;
       z-index: 1000;
       box-shadow: 0 2px 8px rgba(0,0,0,0.15);
     }
@@ -52,6 +46,8 @@
       transition: opacity 0.2s;
     }
     .nav-portal-title:hover { opacity: 0.8; }
+
+    /* メニュー切替ボタン */
     .menu-toggle {
       background: #007bff;
       color: #fff;
@@ -66,7 +62,7 @@
     .btn-subject-toggle { background: #4a5568; }
     .btn-subject-toggle:hover { background: #718096; }
 
-    /* サイドバー共通 */
+    /* 共通サイドバー設定 */
     .sidebar {
       position: fixed;
       top: 0;
@@ -85,6 +81,7 @@
     .sidebar-left.open { left: 0; }
     .sidebar-right { right: -300px; }
     .sidebar-right.open { right: 0; }
+
     .sidebar-header {
       display: flex;
       justify-content: space-between;
@@ -93,23 +90,55 @@
       padding-bottom: 12px;
       margin-bottom: 16px;
     }
-    .sidebar-title { font-size: 1.15rem; font-weight: bold; color: #1a202c; }
+    .sidebar-title {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #1a202c;
+    }
     .close-btn {
-      background: none; border: none; font-size: 1.6rem;
-      cursor: pointer; color: #a0aec0; padding: 0 8px; line-height: 1;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: #a0aec0;
+      padding: 0 8px;
+      line-height: 1;
     }
     .close-btn:hover { color: #4a5568; }
-    .sidebar-list { display: block !important; list-style: none !important; padding-left: 0 !important; }
-    .sidebar-list li { display: block !important; width: 100% !important; margin-bottom: 6px !important; }
+
+    .sidebar-list {
+      list-style: none;
+      padding-left: 0;
+      margin-left: 0;
+    }
+    .sidebar-list li {
+      display: block !important;
+      width: 100% !important;
+      margin-bottom: 6px !important;
+    }
     .sidebar-category-head {
-      font-size: 0.82rem; font-weight: bold; color: #334155;
-      background-color: #f1f5f9; padding: 6px 10px; border-radius: 6px;
-      margin-top: 16px; margin-bottom: 8px; display: block; border-left: 3px solid #007bff;
+      font-size: 0.82rem;
+      font-weight: bold;
+      color: #334155;
+      background-color: #f1f5f9;
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-top: 16px;
+      margin-bottom: 8px;
+      display: block;
+      border-left: 3px solid #007bff;
     }
     .sidebar-list a {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 12px; border-radius: 8px; color: #334155;
-      text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: #334155;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: all 0.2s;
     }
     #lessonSidebar .sidebar-list a {
       display: block;
@@ -120,367 +149,161 @@
     }
     .sidebar-list a:hover { background: #f1f5f9; color: #007bff; }
     .sidebar-list a.active {
-      background: #ebf8ff; color: #007bff; font-weight: bold; border: 1px solid #bae6fd;
+      background: #ebf8ff;
+      color: #007bff;
+      font-weight: bold;
+      border: 1px solid #bae6fd;
     }
     .sidebar-btn-home {
-      background: #f1f5f9 !important; border: 1px solid #cbd5e1 !important;
-      font-weight: bold !important; color: #334155 !important; margin-bottom: 12px;
+      background: #f1f5f9 !important;
+      border: 1px solid #cbd5e1 !important;
+      font-weight: bold !important;
+      color: #334155 !important;
+      margin-bottom: 12px;
     }
+    .sidebar-btn-home:hover { background: #e2e8f0 !important; color: #007bff !important; }
     .sidebar-list a.disabled-link { color: #94a3b8; pointer-events: none; }
     .badge-prep {
-      font-size: 0.75rem; color: #94a3b8; background: #f1f5f9;
-      padding: 2px 6px; border-radius: 4px; font-weight: normal;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: normal;
     }
+
+    /* 背景オーバーレイ */
     .overlay {
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0,0,0,0.4); z-index: 1000; display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.4);
+      z-index: 1000;
+      display: none;
     }
     .overlay.open { display: block; }
 
     /* メインコンテナ */
-    .container { max-width: 960px; width: 92%; margin: 0 auto; padding: 28px 0 64px; }
-
-    /* 講義ヘッダー */
-    .lesson-header { margin-bottom: 22px; }
-    .breadcrumb-badge {
-      display: inline-block; font-size: 0.85rem; font-weight: bold;
-      color: #007bff; background: #ebf8ff; padding: 4px 12px;
-      border-radius: 6px; margin-bottom: 8px;
-    }
-    .lesson-main-title { font-size: 1.7rem; font-weight: bold; color: #1a202c; }
-
-    /* 3ページ切り替えタブ */
-    .step-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-    .step-tab {
-      background: #ffffff;
-      border: 2px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 14px 12px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s;
-      color: #475569;
-    }
-    .step-tab:hover { border-color: #93c5fd; background: #f8fafc; }
-    .step-tab.active {
-      border-color: #007bff;
-      background: #ebf8ff;
-      color: #0056b3;
-      box-shadow: 0 2px 8px rgba(0,123,255,0.12);
-    }
-    .step-tab.completed {
-      border-color: #86efac;
-      background: #f0fdf4;
-    }
-    .step-tab.completed.active {
-      border-color: #007bff;
-      background: #ebf8ff;
-    }
-    .step-tab .tab-num {
-      display: block; font-size: 0.78rem; font-weight: bold; opacity: 0.8; margin-bottom: 2px;
-    }
-    .step-tab .tab-done-badge {
-      display: none;
-      margin-left: 4px;
-      color: #16a34a;
-      font-weight: bold;
-    }
-    .step-tab.completed .tab-done-badge {
-      display: inline;
-    }
-    .step-tab .tab-label {
-      display: block; font-size: 0.96rem; font-weight: bold;
+    .container {
+      max-width: 1000px;
+      width: 92%;
+      margin: 0 auto;
+      padding: 30px 0 60px;
     }
 
-    /* 各ページコンテンツカード */
-    .page-panel { display: none; }
-    .page-panel.active { display: block; }
-
-    .content-card {
-      background: #ffffff;
+    /* 学習進捗サマリーバー */
+    .progress-box {
+      background: #fff;
       border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 32px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-      margin-bottom: 24px;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      width: 100%;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .progress-title { font-size: 1.5rem; font-weight: bold; color: #1a202c; }
+    .progress-stats { font-size: 0.95rem; font-weight: bold; color: #007bff; }
+    .progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #007bff, #10b981);
+      transition: width 0.4s ease;
     }
 
-    /* 見出し・テキスト装飾 */
-    .section-title {
-      font-size: 1.3rem;
-      font-weight: bold;
-      color: #1e293b;
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 8px;
-      margin: 28px 0 16px;
+    /* 講義リスト */
+    .lesson-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
     }
-    .section-title:first-child { margin-top: 0; }
-
-    .sub-title {
-      font-size: 1.08rem;
-      font-weight: bold;
-      color: #0f172a;
-      margin: 20px 0 10px;
-    }
-    p { margin-bottom: 14px; }
-    ul, ol { padding-left: 24px; margin-bottom: 16px; }
-    li { margin-bottom: 6px; }
-
-    /* 目的・ゴールボックス */
-    .goal-box {
-      background: #f0f9ff;
-      border: 1px solid #bae6fd;
-      border-left: 5px solid #0284c7;
-      border-radius: 8px;
-      padding: 18px 20px;
-      margin-bottom: 24px;
-    }
-    .goal-box-title {
-      font-weight: bold; color: #0369a1; margin-bottom: 8px; font-size: 1rem;
-    }
-    .goal-box ul { margin-bottom: 0; }
-
-    /* 定理・重要公式ボックス */
-    .theorem-box {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-left: 5px solid #007bff;
-      border-radius: 8px;
-      padding: 18px 20px;
-      margin: 20px 0;
-    }
-    .theorem-title {
-      font-weight: bold; color: #0056b3; font-size: 1.02rem; margin-bottom: 10px;
-    }
-
-    /* ポイント・注意ボックス */
-    .tip-box {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-left: 5px solid #f59e0b;
-      border-radius: 8px;
-      padding: 16px 20px;
-      margin: 18px 0;
-    }
-    .tip-title { font-weight: bold; color: #b45309; margin-bottom: 6px; }
-
-    /* 例題・演習カード */
-    .problem-block {
-      border: 1px solid #cbd5e1;
+    .lesson-row {
+      background: #fff;
+      border: 1px solid #e2e8f0;
       border-radius: 10px;
-      padding: 20px 22px;
-      margin-bottom: 22px;
-      background: #ffffff;
-    }
-    .problem-header {
+      padding: 16px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 16px;
+      width: 100%;
+      transition: border-color 0.2s;
     }
-    .problem-badge {
+    .lesson-row:hover { border-color: #93c5fd; }
+    .lesson-info { flex: 1; min-width: 240px; text-align: left; }
+    .lesson-num {
       display: inline-block;
-      background: #1e293b;
-      color: #ffffff;
       font-size: 0.8rem;
-      font-weight: bold;
-      padding: 3px 10px;
-      border-radius: 4px;
-      margin-bottom: 10px;
-    }
-    .problem-header .problem-badge { margin-bottom: 0; }
-    .problem-badge.exercise { background: #007bff; }
-    .problem-statement {
-      font-size: 1.03rem;
-      font-weight: 500;
-      margin-bottom: 14px;
-    }
-
-    /* 開閉式の解答解説 */
-    details.solution-details {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 12px 16px;
-      margin-top: 12px;
-    }
-    details.solution-details summary {
-      cursor: pointer;
       font-weight: bold;
       color: #007bff;
-      list-style: none;
+      background: #ebf8ff;
+      padding: 2px 10px;
+      border-radius: 12px;
+      margin-bottom: 4px;
+    }
+    .lesson-name {
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: #1e293b;
+      text-decoration: none;
+      display: block;
+    }
+    .lesson-name:hover { color: #007bff; }
+
+    /* ①②③ ダイレクトジャンプボタン群 */
+    .step-links {
       display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .step-btn {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-    }
-    details.solution-details summary::-webkit-details-marker { display: none; }
-    details.solution-details summary::before {
-      content: "▶";
-      font-size: 0.78rem;
-      transition: transform 0.2s;
-      display: inline-block;
-    }
-    details.solution-details[open] summary::before { transform: rotate(90deg); }
-    .solution-body {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px dashed #cbd5e1;
-    }
-    .math-scroll { overflow-x: auto; padding: 4px 0; }
-
-    /* Page 1・2 の「理解した！」ボタン枠 */
-    .complete-box {
-      margin-top: 28px;
-      padding: 18px 20px;
-      background: #f8fafc;
-      border: 1px dashed #cbd5e1;
-      border-radius: 10px;
-      text-align: center;
-    }
-    .complete-box-text {
-      font-size: 0.9rem;
-      color: #475569;
-      margin-bottom: 12px;
-    }
-    .btn-complete {
-      background: #ffffff;
-      color: #15803d;
-      border: 2px solid #22c55e;
-      padding: 11px 28px;
-      border-radius: 999px;
-      font-size: 0.95rem;
-      font-weight: bold;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .btn-complete:hover {
-      background: #f0fdf4;
-    }
-    .btn-complete.completed {
-      background: #16a34a;
-      border-color: #16a34a;
-      color: #ffffff;
-      box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25);
-    }
-
-    /* Page 3 演習問題のスコアサマリー＆記録ボタン */
-    .score-summary {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 14px 18px;
-      margin-bottom: 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .score-text { font-size: 0.95rem; font-weight: bold; color: #1e293b; }
-    .score-correct { color: #16a34a; }
-    .score-wrong { color: #dc2626; }
-    .btn-reset-score {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      color: #64748b;
-      font-size: 0.8rem;
-      padding: 5px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .btn-reset-score:hover { background: #f1f5f9; color: #334155; }
-
-    .status-pill {
-      font-size: 0.78rem;
-      font-weight: bold;
-      padding: 3px 10px;
-      border-radius: 999px;
-      display: none;
-    }
-    .status-pill.is-correct { display: inline-block; background: #dcfce7; color: #15803d; }
-    .status-pill.is-wrong { display: inline-block; background: #fee2e2; color: #b91c1c; }
-
-    .judge-buttons {
-      display: flex;
-      gap: 10px;
-      margin-top: 14px;
-      flex-wrap: wrap;
-    }
-    .btn-judge {
-      flex: 1;
-      min-width: 120px;
-      padding: 9px 14px;
+      padding: 8px 12px;
       border-radius: 8px;
-      border: 1.5px solid #cbd5e1;
-      background: #ffffff;
-      color: #334155;
+      font-size: 0.85rem;
       font-weight: bold;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .btn-judge:hover { background: #f8fafc; }
-    .btn-judge.btn-correct.selected {
-      background: #16a34a;
-      border-color: #16a34a;
-      color: #ffffff;
-    }
-    .btn-judge.btn-wrong.selected {
-      background: #dc2626;
-      border-color: #dc2626;
-      color: #ffffff;
-    }
-
-    /* 下部ページ移動ボタン */
-    .page-nav-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-top: 24px;
-      flex-wrap: wrap;
-    }
-    .btn-nav {
-      display: inline-block;
-      padding: 12px 24px;
-      border-radius: 8px;
-      font-weight: bold;
-      font-size: 0.95rem;
-      cursor: pointer;
-      border: none;
       text-decoration: none;
-      transition: all 0.2s;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      transition: 0.15s;
+      white-space: nowrap;
     }
-    .btn-next { background: #007bff; color: #ffffff; margin-left: auto; }
-    .btn-next:hover { background: #0056b3; }
-    .btn-prev { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
-    .btn-prev:hover { background: #e2e8f0; }
-
-    /* フッター注意書き */
-    .site-footer {
-      margin-top: 32px;
-      padding-top: 16px;
-      border-top: 1px solid #e2e8f0;
-      text-align: center;
-      font-size: 0.8rem;
-      color: #64748b;
-      line-height: 1.6;
+    .step-btn:hover {
+      background: #e2e8f0;
+      color: #1e293b;
     }
-
-    @media (max-width: 640px) {
-      .step-tabs { grid-template-columns: 1fr; }
-      .content-card { padding: 20px 18px; }
+    .step-btn.done {
+      background: #dcfce7;
+      color: #15803d;
+      border-color: #86efac;
+    }
+    .step-btn.partial {
+      background: #fef3c7;
+      color: #b45309;
+      border-color: #fcd34d;
     }
   </style>
 </head>
 <body>
 
-  <!-- グローバルナビ -->
   <nav class="global-nav">
     <button class="menu-toggle btn-subject-toggle" onclick="toggleSubjectSidebar()">📚 他科目へ</button>
     <a href="/otamesi/index.html" class="nav-portal-title">🏠 大学院受験予備校</a>
@@ -492,382 +315,131 @@
   <aside class="sidebar sidebar-right" id="lessonSidebar"></aside>
 
   <div class="container">
-    <!-- ヘッダー -->
-    <div class="lesson-header">
-      <span class="breadcrumb-badge">解析学Ⅰ / 第1講</span>
-      <h1 class="lesson-main-title">極限、挟み撃ちの原理</h1>
+    <div class="progress-box">
+      <div class="progress-header">
+        <h1 class="progress-title">📘 解析学Ⅰ</h1>
+        <span class="progress-stats" id="overallStats">進捗率: 0%（0 / 45 ステップ完了）</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="overallBar"></div>
+      </div>
     </div>
 
-    <!-- 3ページ切り替えタブ -->
-    <div class="step-tabs">
-      <button class="step-tab active" onclick="switchPage(1)" id="tab-1">
-        <span class="tab-num">Page 1 <span class="tab-done-badge">✅</span></span>
-        <span class="tab-label">① 重要性と基本概念</span>
-      </button>
-      <button class="step-tab" onclick="switchPage(2)" id="tab-2">
-        <span class="tab-num">Page 2 <span class="tab-done-badge">✅</span></span>
-        <span class="tab-label">② 例題と解説（2問）</span>
-      </button>
-      <button class="step-tab" onclick="switchPage(3)" id="tab-3">
-        <span class="tab-num">Page 3 <span class="tab-done-badge">✅</span></span>
-        <span class="tab-label">③ 演習問題（4問）</span>
-      </button>
-    </div>
-
-    <!-- ==========================================
-         Page 1：なぜこれが重要なのか・基本概念
-         ========================================== -->
-    <section class="page-panel active" id="page-1">
-      <div class="content-card">
-        <h2 class="section-title">1. なぜ「極限」と「挟み撃ちの原理」が重要なのか？</h2>
-        <p>
-          微分・積分・テイラー展開・広義積分・微分方程式など、大学数学（解析学）のあらゆる概念は<strong>「極限」</strong>という土台の上に成り立っています。
-        </p>
-        <p>
-          大学院入試の計算問題では、単純に値を代入するだけでは求まらない<strong>不定形</strong>（$\frac{0}{0}$ や $\frac{\infty}{\infty}$、$\infty - \infty$ など）や、$\sin\frac{1}{x}$ のように激しく振動して直接極限が追えない関数が頻出します。そのような複雑な式を「わかりやすい2つの式で上下から挟んで評価する」ための最強の道具が<strong>挟み撃ちの原理</strong>です。
-        </p>
-
-        <div class="goal-box">
-          <div class="goal-box-title">🎯 今回の単元で理解すべきこと</div>
-          <ul>
-            <li>極限の基本的な性質（四則演算が成り立つ条件）を確認する</li>
-            <li><strong>挟み撃ちの原理</strong>（数列版・関数版）の主張と使いどころを説明できる</li>
-            <li>三角関数・最大項・ガウス記号などを使った典型的な不等式評価を自力で立てられる</li>
-          </ul>
-        </div>
-
-        <h2 class="section-title">2. 極限の基本概念</h2>
-        <p>
-          関数 $f(x)$ において、$x$ が $a$ と異なる値をとりながら $a$ に限りなく近づくとき、$f(x)$ の値が一定の値 $\alpha$ に限りなく近づくならば、これを
-        </p>
-        <div class="math-scroll">
-          $$\lim_{x \to a} f(x) = \alpha$$
-        </div>
-        <p>
-          と書き、$f(x)$ は $\alpha$ に<strong>収束する</strong>といいます。数列 $\{a_n\}$ についても同様に、$n$ を限りなく大きくしたとき $a_n$ が $\alpha$ に近づくことを $\lim_{n \to \infty} a_n = \alpha$ と表します。
-        </p>
-
-        <div class="theorem-box">
-          <div class="theorem-title">📘 極限の四則演算（収束する場合）</div>
-          <p>
-            $\lim_{x \to a} f(x) = \alpha$、$\lim_{x \to a} g(x) = \beta$ がともに<strong>有限の値として存在する（収束する）</strong>とき、次が成り立ちます。
-          </p>
-          <div class="math-scroll">
-            $$\lim_{x \to a} \{ k f(x) + l g(x) \} = k\alpha + l\beta \quad (k, l \text{ は定数})$$
-            $$\lim_{x \to a} f(x)g(x) = \alpha\beta, \qquad \lim_{x \to a} \frac{f(x)}{g(x)} = \frac{\alpha}{\beta} \quad (\text{ただし } \beta \neq 0)$$
-          </div>
-        </div>
-
-        <h2 class="section-title">3. 挟み撃ちの原理（Squeeze Theorem）</h2>
-        <p>
-          直接は極限を求めにくい数列や関数でも、それより「小さいもの」と「大きいもの」が同じ値に収束すれば、間に挟まれたものも同じ値に収束せざるを得ません。
-        </p>
-
-        <div class="theorem-box">
-          <div class="theorem-title">📘 定理：挟み撃ちの原理</div>
-          <p><strong>【数列の場合】</strong><br>
-            ある番号以降のすべての自然数 $n$ に対して $a_n \le b_n \le c_n$ が成り立ち、かつ
-            $$\lim_{n \to \infty} a_n = \lim_{n \to \infty} c_n = \alpha$$
-            であるならば、$\lim_{n \to \infty} b_n = \alpha$ である。
-          </p>
-          <p style="margin-bottom:0;"><strong>【関数の場合】</strong><br>
-            $a$ の十分近く（$x \neq a$）で常に $f(x) \le g(x) \le h(x)$ が成り立ち、かつ
-            $$\lim_{x \to a} f(x) = \lim_{x \to a} h(x) = \alpha$$
-            であるならば、$\lim_{x \to a} g(x) = \alpha$ である。
-          </p>
-        </div>
-
-        <div class="tip-box">
-          <div class="tip-title">💡 実戦でよく使う「不等式評価」の定番パターン</div>
-          <ul style="margin-bottom:0;">
-            <li><strong>三角関数の有界性：</strong> $-1 \le \sin\theta \le 1$、$-1 \le \cos\theta \le 1$</li>
-            <li><strong>ガウス記号（床関数）：</strong> $x - 1 < [x] \le x$</li>
-            <li><strong>和の最大・最小評価：</strong> 項数が $n$ 個の和なら、$(\text{最小の項}) \times n \le \text{和} \le (\text{最大の項}) \times n$</li>
-          </ul>
-        </div>
-
-        <div class="complete-box">
-          <div class="complete-box-text">基本概念と挟み撃ちの原理の考え方がわかったらチェックしましょう</div>
-          <button class="btn-complete" id="btn-complete-page1" onclick="togglePageComplete('page1')">
-            ☐ このページを理解した！
-          </button>
-        </div>
-
-        <div class="page-nav-footer">
-          <button class="btn-nav btn-next" onclick="switchPage(2)">Page 2：例題と解説へ進む →</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================
-         Page 2：例題と解説（2問）
-         ========================================== -->
-    <section class="page-panel" id="page-2">
-      <div class="content-card">
-        <h2 class="section-title">例題と解説</h2>
-        <p>まずは自分で不等式を立ててみてから、「解答・解説を見る」を開いて確認しましょう。</p>
-
-        <!-- 例題1 -->
-        <div class="problem-block">
-          <span class="problem-badge">例題 1</span>
-          <div class="problem-statement">
-            次の極限を求めよ。
-            <div class="math-scroll">
-              $$\lim_{x \to 0} x^2 \sin\left(\frac{1}{x}\right)$$
-            </div>
-          </div>
-
-          <details class="solution-details">
-            <summary>解答・解説を見る</summary>
-            <div class="solution-body">
-              <p><strong>【考え方】</strong><br>
-                $x \to 0$ のとき $\frac{1}{x} \to \pm\infty$ となるため、$\sin\left(\frac{1}{x}\right)$ は $-1$ と $1$ の間を激しく振動し、単独では収束しません。そこで、三角関数の有界性 $-1 \le \sin\theta \le 1$ を使って挟み撃ちの原理を適用します。
-              </p>
-              <p><strong>【解答】</strong><br>
-                $x \neq 0$ であるすべての実数 $x$ に対して、
-                $$-1 \le \sin\left(\frac{1}{x}\right) \le 1$$
-                が成り立つ。$x^2 > 0$ より、各辺に $x^2$ を掛けても不等号の向きは変わらないため、
-                $$-x^2 \le x^2 \sin\left(\frac{1}{x}\right) \le x^2$$
-                ここで、両端の極限は
-                $$\lim_{x \to 0} (-x^2) = 0, \qquad \lim_{x \to 0} x^2 = 0$$
-                であるから、挟み撃ちの原理より、
-                $$\lim_{x \to 0} x^2 \sin\left(\frac{1}{x}\right) = 0$$
-              </p>
-            </div>
-          </details>
-        </div>
-
-        <!-- 例題2 -->
-        <div class="problem-block">
-          <span class="problem-badge">例題 2</span>
-          <div class="problem-statement">
-            次の数列の極限を求めよ。
-            <div class="math-scroll">
-              $$\lim_{n \to \infty} \sqrt[n]{2^n + 3^n}$$
-            </div>
-          </div>
-
-          <details class="solution-details">
-            <summary>解答・解説を見る</summary>
-            <div class="solution-body">
-              <p><strong>【考え方】</strong><br>
-                $2^n + 3^n$ の中で最も成長が速い項は $3^n$ です。下からは「小さい項 $2^n$ を捨てたもの」、上からは「すべての項を最大の項 $3^n$ で置き換えたもの」で挟むのが定石です。
-              </p>
-              <p><strong>【解答】</strong><br>
-                すべての自然数 $n$ に対して、
-                $$3^n < 2^n + 3^n < 3^n + 3^n = 2 \cdot 3^n$$
-                が成り立つ。各辺の $n$ 乗根をとると、
-                $$3 < \sqrt[n]{2^n + 3^n} < 3 \cdot 2^{\frac{1}{n}}$$
-                ここで、$\lim_{n \to \infty} \frac{1}{n} = 0$ より $\lim_{n \to \infty} 2^{\frac{1}{n}} = 2^0 = 1$ であるから、右辺は
-                $$\lim_{n \to \infty} \left(3 \cdot 2^{\frac{1}{n}}\right) = 3 \cdot 1 = 3$$
-                に収束する。左辺も定数 $3$ であるため、挟み撃ちの原理より、
-                $$\lim_{n \to \infty} \sqrt[n]{2^n + 3^n} = 3$$
-              </p>
-            </div>
-          </details>
-        </div>
-
-        <div class="complete-box">
-          <div class="complete-box-text">2つの例題の解法が理解できたらチェックして演習に進みましょう</div>
-          <button class="btn-complete" id="btn-complete-page2" onclick="togglePageComplete('page2')">
-            ☐ 例題を理解した！
-          </button>
-        </div>
-
-        <div class="page-nav-footer">
-          <button class="btn-nav btn-prev" onclick="switchPage(1)">← Page 1 へ戻る</button>
-          <button class="btn-nav btn-next" onclick="switchPage(3)">Page 3：演習問題へ進む →</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================
-         Page 3：演習問題（4問）
-         ========================================== -->
-    <section class="page-panel" id="page-3">
-      <div class="content-card">
-        <h2 class="section-title">演習問題</h2>
-        <p>例題で学んだ不等式評価を使って、以下の4問に挑戦してみましょう。解答を確認したら、下のボタンで結果を記録できます。</p>
-
-        <!-- 成績サマリー -->
-        <div class="score-summary">
-          <div class="score-text" id="scoreSummaryText">
-            記録状況：正解 <span class="score-correct">0</span> / 4 問（要復習：<span class="score-wrong">0</span> 問）
-          </div>
-          <button class="btn-reset-score" onclick="resetResults()">記録をリセット</button>
-        </div>
-
-        <!-- 問1 -->
-        <div class="problem-block" data-qid="q1">
-          <div class="problem-header">
-            <span class="problem-badge exercise">問 1（基本）</span>
-            <span class="status-pill" id="status-q1"></span>
-          </div>
-          <div class="problem-statement">
-            次の極限を求めよ。
-            <div class="math-scroll">
-              $$\lim_{n \to \infty} \frac{\cos n}{n}$$
-            </div>
-          </div>
-          <details class="solution-details">
-            <summary>解答・解説を見る</summary>
-            <div class="solution-body">
-              <p>
-                すべての自然数 $n$ に対して $-1 \le \cos n \le 1$ が成り立つ。$n > 0$ で各辺を割ると、
-                $$-\frac{1}{n} \le \frac{\cos n}{n} \le \frac{1}{n}$$
-                $\lim_{n \to \infty} \left(-\frac{1}{n}\right) = 0$、$\lim_{n \to \infty} \frac{1}{n} = 0$ より、挟み撃ちの原理から
-                $$\lim_{n \to \infty} \frac{\cos n}{n} = 0$$
-              </p>
-            </div>
-          </details>
-          <div class="judge-buttons">
-            <button class="btn-judge btn-correct" onclick="recordResult('q1', 'correct')">⭕ 正解した</button>
-            <button class="btn-judge btn-wrong" onclick="recordResult('q1', 'wrong')">❌ 不正解（要復習）</button>
-          </div>
-        </div>
-
-        <!-- 問2 -->
-        <div class="problem-block" data-qid="q2">
-          <div class="problem-header">
-            <span class="problem-badge exercise">問 2（ガウス記号）</span>
-            <span class="status-pill" id="status-q2"></span>
-          </div>
-          <div class="problem-statement">
-            実数 $x$ を超えない最大の整数を $[x]$ と表すとき、次の極限を求めよ。
-            <div class="math-scroll">
-              $$\lim_{x \to \infty} \frac{[x]}{x}$$
-            </div>
-          </div>
-          <details class="solution-details">
-            <summary>解答・解説を見る</summary>
-            <div class="solution-body">
-              <p>
-                ガウス記号の定義より、任意の実数 $x$ に対して
-                $$x - 1 < [x] \le x$$
-                が成り立つ。$x > 0$ のとき各辺を $x$ で割ると、
-                $$1 - \frac{1}{x} < \frac{[x]}{x} \le 1$$
-                $\lim_{x \to \infty} \left(1 - \frac{1}{x}\right) = 1$ であり右辺も $1$ なので、挟み撃ちの原理より、
-                $$\lim_{x \to \infty} \frac{[x]}{x} = 1$$
-              </p>
-            </div>
-          </details>
-          <div class="judge-buttons">
-            <button class="btn-judge btn-correct" onclick="recordResult('q2', 'correct')">⭕ 正解した</button>
-            <button class="btn-judge btn-wrong" onclick="recordResult('q2', 'wrong')">❌ 不正解（要復習）</button>
-          </div>
-        </div>
-
-        <!-- 問3 -->
-        <div class="problem-block" data-qid="q3">
-          <div class="problem-header">
-            <span class="problem-badge exercise">問 3（和の評価・院試頻出）</span>
-            <span class="status-pill" id="status-q3"></span>
-          </div>
-          <div class="problem-statement">
-            次の極限を求めよ。
-            <div class="math-scroll">
-              $$\lim_{n \to \infty} \left( \frac{1}{\sqrt{n^2+1}} + \frac{1}{\sqrt{n^2+2}} + \dots + \frac{1}{\sqrt{n^2+n}} \right)$$
-            </div>
-          </div>
-          <details class="solution-details">
-            <summary>解答・解説を見る</summary>
-            <div class="solution-body">
-              <p>
-                括弧内の和を $S_n$ とおく。各項は全部で $n$ 個あり、分母が一番大きい最後の項 $\frac{1}{\sqrt{n^2+n}}$ が最小、分母が一番小さい最初の項 $\frac{1}{\sqrt{n^2+1}}$ が最大である。
-              </p>
-              <p>
-                したがって、すべての項を最小の項または最大の項で置き換えることで次が成り立つ。
-                $$\frac{n}{\sqrt{n^2+n}} \le S_n \le \frac{n}{\sqrt{n^2+1}}$$
-                ここで、左辺と右辺の分子・分母を $n$ で割ると、
-                $$\lim_{n \to \infty} \frac{n}{\sqrt{n^2+n}} = \lim_{n \to \infty} \frac{1}{\sqrt{1 + \frac{1}{n}}} = 1$$
-                $$\lim_{n \to \infty} \frac{n}{\sqrt{n^2+1}} = \lim_{n \to \infty} \frac{1}{\sqrt{1 + \frac{1}{n^2}}} = 1$$
-                よって、挟み撃ちの原理より、
-                $$\lim_{n \to \infty} S_n = 1$$
-              </p>
-            </div>
-          </details>
-          <div class="judge-buttons">
-            <button class="btn-judge btn-correct" onclick="recordResult('q3', 'correct')">⭕ 正解した</button>
-            <button class="btn-judge btn-wrong" onclick="recordResult('q3', 'wrong')">❌ 不正解（要復習）</button>
-          </div>
-        </div>
-
-        <!-- 問4 -->
-        <div class="problem-block" data-qid="q4">
-          <div class="problem-header">
-            <span class="problem-badge exercise">問 4（指数と階乗・発展）</span>
-            <span class="status-pill" id="status-q4"></span>
-          </div>
-          <div class="problem-statement">
-            次の極限を求めよ。
-            <div class="math-scroll">
-              $$\lim_{n \to \infty} \frac{2^n}{n!}$$
-            </div>
-          </div>
-          <details class="solution-details">
-            <summary>解答・解説を見る</summary>
-            <div class="solution-body">
-              <p>
-                $n \ge 3$ のとき、分母と分子を積の形に書き下すと、
-                $$\frac{2^n}{n!} = \frac{2}{1} \cdot \frac{2}{2} \cdot \underbrace{\frac{2}{3} \cdot \frac{2}{4} \cdots \frac{2}{n-1}}_{\text{すべて } 1 \text{ より小さい}} \cdot \frac{2}{n}$$
-                途中の $\frac{2}{3}, \frac{2}{4}, \dots, \frac{2}{n-1}$ はすべて $1$ 以下なので、これらを $1$ で置き換えて上から評価すると、
-                $$0 < \frac{2^n}{n!} \le 2 \cdot 1 \cdot 1 \cdot \frac{2}{n} = \frac{4}{n}$$
-                $\lim_{n \to \infty} \frac{4}{n} = 0$ であるから、挟み撃ちの原理より、
-                $$\lim_{n \to \infty} \frac{2^n}{n!} = 0$$
-              </p>
-            </div>
-          </details>
-          <div class="judge-buttons">
-            <button class="btn-judge btn-correct" onclick="recordResult('q4', 'correct')">⭕ 正解した</button>
-            <button class="btn-judge btn-wrong" onclick="recordResult('q4', 'wrong')">❌ 不正解（要復習）</button>
-          </div>
-        </div>
-
-        <div class="page-nav-footer">
-          <button class="btn-nav btn-prev" onclick="switchPage(2)">← Page 2 へ戻る</button>
-          <a href="lesson02.html" class="nav-btn nav-btn-next">第2講へ進む →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- フッター -->
-    <footer class="site-footer">
-      本ページの一部は生成AIを活用して構成・作成しています。内容の正確性には十分注意を払っていますが、誤植や計算ミスにお気づきの際は、お知らせいただけますと幸いです。
-    </footer>
+    <main class="lesson-list" id="lessonListContainer"></main>
   </div>
 
   <script>
-    // 3ページ（タブ）切り替え処理
-    function switchPage(pageNum) {
-      for (let i = 1; i <= 3; i++) {
-        document.getElementById('page-' + i).classList.remove('active');
-        document.getElementById('tab-' + i).classList.remove('active');
+    const STORAGE_KEY = 'edu_progress_kaiseki1';
+
+    const LESSONS = [
+      { id: 'lesson01', num: '第1講', title: '極限、挟み撃ちの原理', file: 'lesson01.html', quizTotal: 4 },
+      { id: 'lesson02', num: '第2講', title: '連続関数、逆関数、逆三角関数', file: 'lesson02.html', quizTotal: 2 },
+      { id: 'lesson03', num: '第3講', title: '微分、対数微分法', file: 'lesson03.html', quizTotal: 2 },
+      { id: 'lesson04', num: '第4講', title: '逆関数や逆三角関数の微分', file: 'lesson04.html', quizTotal: 2 },
+      { id: 'lesson05', num: '第5講', title: '平均値の定理', file: 'lesson05.html', quizTotal: 2 },
+      { id: 'lesson06', num: '第6講', title: 'ライプニッツの公式', file: 'lesson06.html', quizTotal: 2 },
+      { id: 'lesson07', num: '第7講', title: 'テイラー、マクローリンの定理①', file: 'lesson07.html', quizTotal: 2 },
+      { id: 'lesson08', num: '第8講', title: 'テイラー、マクローリンの定理②', file: 'lesson08.html', quizTotal: 2 },
+      { id: 'lesson09', num: '第9講', title: 'ロピタルの定理、マクローリン展開', file: 'lesson09.html', quizTotal: 2 },
+      { id: 'lesson10', num: '第10講', title: '積分', file: 'lesson10.html', quizTotal: 2 },
+      { id: 'lesson11', num: '第11講', title: '有理式や根号を含む式の積分', file: 'lesson11.html', quizTotal: 2 },
+      { id: 'lesson12', num: '第12講', title: '広義積分', file: 'lesson12.html', quizTotal: 2 },
+      { id: 'lesson13', num: '第13講', title: 'ガンマ関数、ベータ関数', file: 'lesson13.html', quizTotal: 2 },
+      { id: 'lesson14', num: '第14講', title: '曲線の長さ、区分求積法', file: 'lesson14.html', quizTotal: 2 },
+      { id: 'lesson15', num: '第15講', title: '期末試験対策', file: 'lesson15.html', quizTotal: 2 }
+    ];
+
+    function loadProgressSafely() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return (parsed && typeof parsed === 'object') ? parsed : {};
+      } catch (e) {
+        return {};
       }
-      document.getElementById('page-' + pageNum).classList.add('active');
-      document.getElementById('tab-' + pageNum).classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 左サイドバー（全科目）読み込み
-    fetch('/otamesi/sidebar-left.html').then(r => r.text()).then(d => {
-      document.getElementById('subjectSidebar').innerHTML = d;
-      const curPath = window.location.pathname;
-      document.querySelectorAll('#subjectSidebar a').forEach(a => {
-        const href = a.getAttribute('href');
-        if (href && href !== '#' && curPath.includes(href.replace('index.html', ''))) {
-          a.classList.add('active');
-        }
-      });
-    });
+    function renderDashboard() {
+      const progressData = loadProgressSafely();
+      const container = document.getElementById('lessonListContainer');
+      if (!container) return;
+      container.innerHTML = '';
 
-    // 右サイドバー（同フォルダの講義一覧）読み込み
-    fetch('sidebar-lesson.html').then(r => r.text()).then(d => {
-      document.getElementById('lessonSidebar').innerHTML = d;
-      const cur = window.location.pathname.split('/').pop() || 'index.html';
-      document.querySelectorAll('#lessonSidebar a').forEach(a => {
-        if (a.getAttribute('href') === cur) a.classList.add('active');
+      let completedSteps = 0;
+      const totalSteps = LESSONS.length * 3;
+
+      LESSONS.forEach(lesson => {
+        const state = progressData[lesson.id] || { lecture: false, exercise: false, quiz: {} };
+
+        if (state.lecture) completedSteps++;
+        const lecClass = state.lecture ? 'step-btn done' : 'step-btn';
+        const lecMark = state.lecture ? '✓' : '📖';
+
+        if (state.exercise) completedSteps++;
+        const exClass = state.exercise ? 'step-btn done' : 'step-btn';
+        const exMark = state.exercise ? '✓' : '📝';
+
+        const quizResults = Object.values(state.quiz || {});
+        const correctCount = quizResults.filter(v => (typeof v === 'object' && v !== null ? v.status : v) === 'correct').length;
+        const answeredCount = quizResults.length;
+        let quizClass = 'step-btn';
+        let quizLabel = '✏️ ③ 演習問題';
+        if (answeredCount > 0) {
+          quizLabel = `③ 演習 (${correctCount}/${lesson.quizTotal}正解)`;
+          if (correctCount === lesson.quizTotal) {
+            quizClass = 'step-btn done';
+            completedSteps++;
+          } else {
+            quizClass = 'step-btn partial';
+          }
+        }
+
+        const row = document.createElement('div');
+        row.className = 'lesson-row';
+        row.innerHTML = `
+          <div class="lesson-info">
+            <span class="lesson-num">${lesson.num}</span>
+            <a href="${lesson.file}" class="lesson-name">${lesson.title}</a>
+          </div>
+          <div class="step-links">
+            <a href="${lesson.file}#lecture" class="${lecClass}">${lecMark} ① 基本概念</a>
+            <a href="${lesson.file}#exercise" class="${exClass}">${exMark} ② 例題と解説</a>
+            <a href="${lesson.file}#quiz" class="${quizClass}">${quizLabel}</a>
+          </div>
+        `;
+        container.appendChild(row);
       });
-    });
+
+      const percent = Math.round((completedSteps / totalSteps) * 100);
+      document.getElementById('overallStats').textContent = `進捗率: ${percent}%（${completedSteps} / ${totalSteps} ステップ完了）`;
+      document.getElementById('overallBar').style.width = percent + '%';
+    }
+
+    document.addEventListener('DOMContentLoaded', renderDashboard);
+    window.addEventListener('pageshow', renderDashboard);
+    window.addEventListener('storage', renderDashboard);
+
+    // サイドバー読み込み（ファイル不在時でもページに影響しないよう保護）
+    fetch('/otamesi/sidebar-left.html')
+      .then(r => { if (!r.ok) throw new Error(); return r.text(); })
+      .then(d => {
+        document.getElementById('subjectSidebar').innerHTML = d;
+        document.querySelectorAll('#subjectSidebar a').forEach(a => {
+          if (a.getAttribute('href')?.includes('kaiseki1')) a.classList.add('active');
+        });
+      })
+      .catch(() => {});
+
+    fetch('sidebar-lesson.html')
+      .then(r => { if (!r.ok) throw new Error(); return r.text(); })
+      .then(d => {
+        document.getElementById('lessonSidebar').innerHTML = d;
+        const cur = window.location.pathname.split('/').pop() || 'index.html';
+        document.querySelectorAll('#lessonSidebar a').forEach(a => {
+          if (a.getAttribute('href') === cur) a.classList.add('active');
+        });
+      })
+      .catch(() => {});
 
     function toggleSubjectSidebar() {
       closeAllSidebars();
@@ -884,124 +456,6 @@
       document.getElementById('lessonSidebar').classList.remove('open');
       document.getElementById('overlay').classList.remove('open');
     }
-
-    // ==========================================
-    // 学習進捗（Page1・2の理解＆Page3の演習結果）を localStorage に保存
-    // ==========================================
-    const LESSON_STORAGE_KEY = 'kaiseki1_lesson01_results';
-
-    function loadResults() {
-      try {
-        return JSON.parse(localStorage.getItem(LESSON_STORAGE_KEY)) || {};
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function saveResults(results) {
-      localStorage.setItem(LESSON_STORAGE_KEY, JSON.stringify(results));
-    }
-
-    // Page 1・Page 2 の「理解した！」切り替え
-    function togglePageComplete(pageKey) {
-      const results = loadResults();
-      results[pageKey] = !results[pageKey];
-      saveResults(results);
-      renderResults();
-    }
-
-    // Page 3 の正解・不正解記録
-    function recordResult(qid, status) {
-      const results = loadResults();
-      if (results[qid] === status) {
-        delete results[qid];
-      } else {
-        results[qid] = status;
-      }
-      saveResults(results);
-      renderResults();
-    }
-
-    // 演習問題の記録のみリセット（Page 1・2 の理解チェックは残す）
-    function resetResults() {
-      if (!confirm('この講義の演習問題の記録をリセットしますか？')) return;
-      const results = loadResults();
-      document.querySelectorAll('#page-3 .problem-block[data-qid]').forEach(block => {
-        delete results[block.getAttribute('data-qid')];
-      });
-      saveResults(results);
-      renderResults();
-    }
-
-    // 保存済みデータを画面全体に反映
-    function renderResults() {
-      const results = loadResults();
-
-      // --- Page 1・2 のボタンとタブ表示 ---
-      const pageConfigs = [
-        { key: 'page1', btnId: 'btn-complete-page1', tabId: 'tab-1', defaultText: '☐ このページを理解した！', doneText: '✅ 理解済み！' },
-        { key: 'page2', btnId: 'btn-complete-page2', tabId: 'tab-2', defaultText: '☐ 例題を理解した！', doneText: '✅ 理解済み！' }
-      ];
-
-      pageConfigs.forEach(cfg => {
-        const btn = document.getElementById(cfg.btnId);
-        const tab = document.getElementById(cfg.tabId);
-        const isDone = Boolean(results[cfg.key]);
-
-        if (btn) {
-          btn.classList.toggle('completed', isDone);
-          btn.textContent = isDone ? cfg.doneText : cfg.defaultText;
-        }
-        if (tab) {
-          tab.classList.toggle('completed', isDone);
-        }
-      });
-
-      // --- Page 3 の演習問題とタブ表示 ---
-      const blocks = document.querySelectorAll('#page-3 .problem-block[data-qid]');
-      let correctCount = 0;
-      let wrongCount = 0;
-
-      blocks.forEach(block => {
-        const qid = block.getAttribute('data-qid');
-        const status = results[qid];
-        const btnCorrect = block.querySelector('.btn-correct');
-        const btnWrong = block.querySelector('.btn-wrong');
-        const pill = document.getElementById('status-' + qid);
-
-        btnCorrect.classList.remove('selected');
-        btnWrong.classList.remove('selected');
-        pill.className = 'status-pill';
-        pill.textContent = '';
-
-        if (status === 'correct') {
-          btnCorrect.classList.add('selected');
-          pill.classList.add('is-correct');
-          pill.textContent = '✅ 正解済み';
-          correctCount++;
-        } else if (status === 'wrong') {
-          btnWrong.classList.add('selected');
-          pill.classList.add('is-wrong');
-          pill.textContent = '🔁 要復習';
-          wrongCount++;
-        }
-      });
-
-      const summary = document.getElementById('scoreSummaryText');
-      if (summary) {
-        summary.innerHTML =
-          `記録状況：正解 <span class="score-correct">${correctCount}</span> / ${blocks.length} 問` +
-          `（要復習：<span class="score-wrong">${wrongCount}</span> 問）`;
-      }
-
-      // 演習問題が全問正解ならタブ3にも完了マークを付ける
-      const tab3 = document.getElementById('tab-3');
-      if (tab3 && blocks.length > 0) {
-        tab3.classList.toggle('completed', correctCount === blocks.length);
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', renderResults);
   </script>
 </body>
 </html>
