@@ -301,13 +301,45 @@
       margin-bottom: 14px;
     }
 
-    /* 開閉式の解答解説 */
+    /* 開閉式のヒント・解答解説 */
+    details.hint-details {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 11px 16px;
+      margin-top: 12px;
+    }
+    details.hint-details summary {
+      cursor: pointer;
+      font-weight: bold;
+      color: #b45309;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    details.hint-details summary::-webkit-details-marker { display: none; }
+    details.hint-details summary::before {
+      content: "▶";
+      font-size: 0.78rem;
+      transition: transform 0.2s;
+      display: inline-block;
+    }
+    details.hint-details[open] summary::before { transform: rotate(90deg); }
+    .hint-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #fcd34d;
+      color: #78350f;
+    }
+    .hint-body p:last-child { margin-bottom: 0; }
+
     details.solution-details {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 8px;
       padding: 12px 16px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
     details.solution-details summary {
       cursor: pointer;
@@ -331,6 +363,7 @@
       padding-top: 14px;
       border-top: 1px dashed #cbd5e1;
     }
+    .solution-body p:last-child { margin-bottom: 0; }
     .math-scroll { overflow-x: auto; padding: 4px 0; }
 
     /* Page 1・2 の「理解した！」ボタン枠 */
@@ -605,7 +638,7 @@
     <section class="page-panel" id="page-2">
       <div class="content-card">
         <h2 class="section-title">例題と解説</h2>
-        <p>まずは自分で不等式を立ててみてから、「解答・解説を見る」を開いて確認しましょう。</p>
+        <p>まずは自分で不等式を立ててみましょう。方針に迷ったら「考え方のヒントを見る」を開いてから、「解答・解説を見る」で確認しましょう。</p>
 
         <!-- 例題1 -->
         <div class="problem-block">
@@ -617,12 +650,19 @@
             </div>
           </div>
 
+          <details class="hint-details">
+            <summary>💡 考え方のヒントを見る</summary>
+            <div class="hint-body">
+              <p>
+                $x \to 0$ のとき $\frac{1}{x} \to \pm\infty$ となるため、$\sin\left(\frac{1}{x}\right)$ は $-1$ と $1$ の間を激しく振動し、単独では収束しません。<br>
+                そこで、三角関数の有界性 <strong>$-1 \le \sin\theta \le 1$</strong> の各辺に $x^2$（$> 0$）を掛けて、上下から挟んでみましょう。
+              </p>
+            </div>
+          </details>
+
           <details class="solution-details">
             <summary>解答・解説を見る</summary>
             <div class="solution-body">
-              <p><strong>【考え方】</strong><br>
-                $x \to 0$ のとき $\frac{1}{x} \to \pm\infty$ となるため、$\sin\left(\frac{1}{x}\right)$ は $-1$ と $1$ の間を激しく振動し、単独では収束しません。そこで、三角関数の有界性 $-1 \le \sin\theta \le 1$ を使って挟み撃ちの原理を適用します。
-              </p>
               <p><strong>【解答】</strong><br>
                 $x \neq 0$ であるすべての実数 $x$ に対して、
                 $$-1 \le \sin\left(\frac{1}{x}\right) \le 1$$
@@ -647,12 +687,19 @@
             </div>
           </div>
 
+          <details class="hint-details">
+            <summary>💡 考え方のヒントを見る</summary>
+            <div class="hint-body">
+              <p>
+                $2^n + 3^n$ の中で最も成長が速い項は <strong>$3^n$</strong> です。<br>
+                下からは「小さい項 $2^n$ を捨てたもの（$3^n$）」、上からは「すべての項を最大の項 $3^n$ で置き換えたもの（$3^n + 3^n = 2 \cdot 3^n$）」で挟み、各辺の $n$ 乗根をとってみましょう。
+              </p>
+            </div>
+          </details>
+
           <details class="solution-details">
             <summary>解答・解説を見る</summary>
             <div class="solution-body">
-              <p><strong>【考え方】</strong><br>
-                $2^n + 3^n$ の中で最も成長が速い項は $3^n$ です。下からは「小さい項 $2^n$ を捨てたもの」、上からは「すべての項を最大の項 $3^n$ で置き換えたもの」で挟むのが定石です。
-              </p>
               <p><strong>【解答】</strong><br>
                 すべての自然数 $n$ に対して、
                 $$3^n < 2^n + 3^n < 3^n + 3^n = 2 \cdot 3^n$$
@@ -687,7 +734,7 @@
     <section class="page-panel" id="page-3">
       <div class="content-card">
         <h2 class="section-title">演習問題</h2>
-        <p>例題で学んだ不等式評価を使って、以下の4問に挑戦してみましょう。解答を確認したら、下のボタンで結果を記録できます。</p>
+        <p>例題で学んだ不等式評価を使って、以下の4問に挑戦してみましょう。手が止まったらヒントを活用し、解答を確認したら下のボタンで結果を記録できます。</p>
 
         <!-- 成績サマリー -->
         <div class="score-summary">
@@ -709,6 +756,14 @@
               $$\lim_{n \to \infty} \frac{\cos n}{n}$$
             </div>
           </div>
+          <details class="hint-details">
+            <summary>💡 考え方のヒントを見る</summary>
+            <div class="hint-body">
+              <p>
+                $n \to \infty$ のとき分子の $\cos n$ は振動して収束しません。三角関数の有界性 <strong>$-1 \le \cos n \le 1$</strong> の各辺を $n$（$> 0$）で割って、上下から挟んでみましょう。
+              </p>
+            </div>
+          </details>
           <details class="solution-details">
             <summary>解答・解説を見る</summary>
             <div class="solution-body">
@@ -738,6 +793,14 @@
               $$\lim_{x \to \infty} \frac{[x]}{x}$$
             </div>
           </div>
+          <details class="hint-details">
+            <summary>💡 考え方のヒントを見る</summary>
+            <div class="hint-body">
+              <p>
+                ガウス記号の基本不等式 <strong>$x - 1 < [x] \le x$</strong> を使います。$x > 0$ のとき、この不等式の各辺を $x$ で割ってみましょう。
+              </p>
+            </div>
+          </details>
           <details class="solution-details">
             <summary>解答・解説を見る</summary>
             <div class="solution-body">
@@ -769,6 +832,16 @@
               $$\lim_{n \to \infty} \left( \frac{1}{\sqrt{n^2+1}} + \frac{1}{\sqrt{n^2+2}} + \dots + \frac{1}{\sqrt{n^2+n}} \right)$$
             </div>
           </div>
+          <details class="hint-details">
+            <summary>💡 考え方のヒントを見る</summary>
+            <div class="hint-body">
+              <p>
+                項数が全部で <strong>$n$ 個</strong> ある和なので、定番パターンの
+                $$(\text{最小の項}) \times n \le \text{和} \le (\text{最大の項}) \times n$$
+                を使います。$n$ 個の分数のうち「分母が一番大きい項（最小）」と「分母が一番小さい項（最大）」をそれぞれ見つけて挟んでみましょう。
+              </p>
+            </div>
+          </details>
           <details class="solution-details">
             <summary>解答・解説を見る</summary>
             <div class="solution-body">
@@ -804,6 +877,16 @@
               $$\lim_{n \to \infty} \frac{2^n}{n!}$$
             </div>
           </div>
+          <details class="hint-details">
+            <summary>💡 考え方のヒントを見る</summary>
+            <div class="hint-body">
+              <p>
+                $n \ge 3$ のとき、分母と分子を積の形に書き下すと
+                $$\frac{2^n}{n!} = \frac{2}{1} \cdot \frac{2}{2} \cdot \frac{2}{3} \cdot \frac{2}{4} \cdots \frac{2}{n-1} \cdot \frac{2}{n}$$
+                となります。真ん中の $\frac{2}{3}, \frac{2}{4}, \dots, \frac{2}{n-1}$ はすべて <strong>$1$ 以下</strong> なので、これらをすべて $1$ に置き換えると上からシンプルな式で押さえられます（下からは $0$ で挟めます）。
+              </p>
+            </div>
+          </details>
           <details class="solution-details">
             <summary>解答・解説を見る</summary>
             <div class="solution-body">
@@ -919,8 +1002,8 @@
 
       // --- Page 1・2 のボタンとタブ表示 ---
       const pageConfigs = [
-        { done: Boolean(state.lecture), btnId: 'btn-complete-page1', tabId: 'tab-1', defaultText: '☐ このページを理解した！', doneText: '✅ 理解済み！' },
-        { done: Boolean(state.exercise), btnId: 'btn-complete-page2', tabId: 'tab-2', defaultText: '☐ 例題を理解した！', doneText: '✅ 理解済み！' }
+        { done: Boolean(state.lecture), btnId: 'btn-complete-page1', tabId: 'tab-1', defaultText: '☐ このページをなんとなく理解した！', doneText: '✅ 理解済み！' },
+        { done: Boolean(state.exercise), btnId: 'btn-complete-page2', tabId: 'tab-2', defaultText: '☐ 例題をなんとなく理解した！', doneText: '✅ 理解済み！' }
       ];
 
       pageConfigs.forEach(cfg => {
