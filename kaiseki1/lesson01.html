@@ -837,6 +837,9 @@
   </div>
 
   <script>
+    const STORAGE_KEY = 'edu_progress_kaiseki1';
+    const LESSON_ID = 'lesson01';
+
     // 3ページ（タブ）切り替え処理
     function switchPage(pageNum) {
       for (let i = 1; i <= 3; i++) {
@@ -847,6 +850,140 @@
       document.getElementById('tab-' + pageNum).classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    // URLの #lecture / #exercise / #quiz に応じて初期タブを開く
+    function openTabFromHash() {
+      const hash = window.location.hash;
+      if (hash === '#exercise') switchPage(2);
+      else if (hash === '#quiz') switchPage(3);
+      else switchPage(1);
+    }
+
+    function loadAllProgress() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function getLessonState() {
+      const all = loadAllProgress();
+      if (!all[LESSON_ID]) {
+        all[LESSON_ID] = { lecture: false, exercise: false, quiz: {} };
+      }
+      if (!all[LESSON_ID].quiz) {
+        all[LESSON_ID].quiz = {};
+      }
+      return { all, state: all[LESSON_ID] };
+    }
+
+    function saveLessonState(all, state) {
+      all[LESSON_ID] = state;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+    }
+
+    // Page 1（lecture）・Page 2（exercise）の「理解した！」切り替え
+    function togglePageComplete(pageKey) {
+      const { all, state } = getLessonState();
+      if (pageKey === 'page1') state.lecture = !state.lecture;
+      if (pageKey === 'page2') state.exercise = !state.exercise;
+      saveLessonState(all, state);
+      renderResults();
+    }
+
+    // Page 3（quiz）の正解・不正解記録
+    function recordResult(qid, status) {
+      const { all, state } = getLessonState();
+      if (state.quiz[qid] === status) {
+        delete state.quiz[qid];
+      } else {
+        state.quiz[qid] = status;
+      }
+      saveLessonState(all, state);
+      renderResults();
+    }
+
+    // 演習問題の記録のみリセット
+    function resetResults() {
+      if (!confirm('この講義の演習問題の記録をリセットしますか？')) return;
+      const { all, state } = getLessonState();
+      state.quiz = {};
+      saveLessonState(all, state);
+      renderResults();
+    }
+
+    // 保存済みデータを画面全体に反映
+    function renderResults() {
+      const { state } = getLessonState();
+
+      // --- Page 1・2 のボタンとタブ表示 ---
+      const pageConfigs = [
+        { done: Boolean(state.lecture), btnId: 'btn-complete-page1', tabId: 'tab-1', defaultText: '☐ このページを理解した！', doneText: '✅ 理解済み！' },
+        { done: Boolean(state.exercise), btnId: 'btn-complete-page2', tabId: 'tab-2', defaultText: '☐ 例題を理解した！', doneText: '✅ 理解済み！' }
+      ];
+
+      pageConfigs.forEach(cfg => {
+        const btn = document.getElementById(cfg.btnId);
+        const tab = document.getElementById(cfg.tabId);
+        if (btn) {
+          btn.classList.toggle('completed', cfg.done);
+          btn.textContent = cfg.done ? cfg.doneText : cfg.defaultText;
+        }
+        if (tab) {
+          tab.classList.toggle('completed', cfg.done);
+        }
+      });
+
+      // --- Page 3 の演習問題とタブ表示 ---
+      const blocks = document.querySelectorAll('#page-3 .problem-block[data-qid]');
+      let correctCount = 0;
+      let wrongCount = 0;
+
+      blocks.forEach(block => {
+        const qid = block.getAttribute('data-qid');
+        const rawVal = state.quiz[qid];
+        const status = typeof rawVal === 'object' && rawVal !== null ? rawVal.status : rawVal;
+        const btnCorrect = block.querySelector('.btn-correct');
+        const btnWrong = block.querySelector('.btn-wrong');
+        const pill = document.getElementById('status-' + qid);
+
+        btnCorrect.classList.remove('selected');
+        btnWrong.classList.remove('selected');
+        pill.className = 'status-pill';
+        pill.textContent = '';
+
+        if (status === 'correct') {
+          btnCorrect.classList.add('selected');
+          pill.classList.add('is-correct');
+          pill.textContent = '✅ 正解済み';
+          correctCount++;
+        } else if (status === 'wrong') {
+          btnWrong.classList.add('selected');
+          pill.classList.add('is-wrong');
+          pill.textContent = '🔁 要復習';
+          wrongCount++;
+        }
+      });
+
+      const summary = document.getElementById('scoreSummaryText');
+      if (summary) {
+        summary.innerHTML =
+          `記録状況：正解 <span class="score-correct">${correctCount}</span> / ${blocks.length} 問` +
+          `（要復習：<span class="score-wrong">${wrongCount}</span> 問）`;
+      }
+
+      const tab3 = document.getElementById('tab-3');
+      if (tab3 && blocks.length > 0) {
+        tab3.classList.toggle('completed', correctCount === blocks.length);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      openTabFromHash();
+      renderResults();
+    });
+    window.addEventListener('hashchange', openTabFromHash);
 
     // 左サイドバー（全科目）読み込み
     fetch('/otamesi/sidebar-left.html').then(r => r.text()).then(d => {
@@ -884,124 +1021,6 @@
       document.getElementById('lessonSidebar').classList.remove('open');
       document.getElementById('overlay').classList.remove('open');
     }
-
-    // ==========================================
-    // 学習進捗（Page1・2の理解＆Page3の演習結果）を localStorage に保存
-    // ==========================================
-    const LESSON_STORAGE_KEY = 'kaiseki1_lesson01_results';
-
-    function loadResults() {
-      try {
-        return JSON.parse(localStorage.getItem(LESSON_STORAGE_KEY)) || {};
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function saveResults(results) {
-      localStorage.setItem(LESSON_STORAGE_KEY, JSON.stringify(results));
-    }
-
-    // Page 1・Page 2 の「理解した！」切り替え
-    function togglePageComplete(pageKey) {
-      const results = loadResults();
-      results[pageKey] = !results[pageKey];
-      saveResults(results);
-      renderResults();
-    }
-
-    // Page 3 の正解・不正解記録
-    function recordResult(qid, status) {
-      const results = loadResults();
-      if (results[qid] === status) {
-        delete results[qid];
-      } else {
-        results[qid] = status;
-      }
-      saveResults(results);
-      renderResults();
-    }
-
-    // 演習問題の記録のみリセット（Page 1・2 の理解チェックは残す）
-    function resetResults() {
-      if (!confirm('この講義の演習問題の記録をリセットしますか？')) return;
-      const results = loadResults();
-      document.querySelectorAll('#page-3 .problem-block[data-qid]').forEach(block => {
-        delete results[block.getAttribute('data-qid')];
-      });
-      saveResults(results);
-      renderResults();
-    }
-
-    // 保存済みデータを画面全体に反映
-    function renderResults() {
-      const results = loadResults();
-
-      // --- Page 1・2 のボタンとタブ表示 ---
-      const pageConfigs = [
-        { key: 'page1', btnId: 'btn-complete-page1', tabId: 'tab-1', defaultText: '☐ このページを理解した！', doneText: '✅ 理解済み！' },
-        { key: 'page2', btnId: 'btn-complete-page2', tabId: 'tab-2', defaultText: '☐ 例題を理解した！', doneText: '✅ 理解済み！' }
-      ];
-
-      pageConfigs.forEach(cfg => {
-        const btn = document.getElementById(cfg.btnId);
-        const tab = document.getElementById(cfg.tabId);
-        const isDone = Boolean(results[cfg.key]);
-
-        if (btn) {
-          btn.classList.toggle('completed', isDone);
-          btn.textContent = isDone ? cfg.doneText : cfg.defaultText;
-        }
-        if (tab) {
-          tab.classList.toggle('completed', isDone);
-        }
-      });
-
-      // --- Page 3 の演習問題とタブ表示 ---
-      const blocks = document.querySelectorAll('#page-3 .problem-block[data-qid]');
-      let correctCount = 0;
-      let wrongCount = 0;
-
-      blocks.forEach(block => {
-        const qid = block.getAttribute('data-qid');
-        const status = results[qid];
-        const btnCorrect = block.querySelector('.btn-correct');
-        const btnWrong = block.querySelector('.btn-wrong');
-        const pill = document.getElementById('status-' + qid);
-
-        btnCorrect.classList.remove('selected');
-        btnWrong.classList.remove('selected');
-        pill.className = 'status-pill';
-        pill.textContent = '';
-
-        if (status === 'correct') {
-          btnCorrect.classList.add('selected');
-          pill.classList.add('is-correct');
-          pill.textContent = '✅ 正解済み';
-          correctCount++;
-        } else if (status === 'wrong') {
-          btnWrong.classList.add('selected');
-          pill.classList.add('is-wrong');
-          pill.textContent = '🔁 要復習';
-          wrongCount++;
-        }
-      });
-
-      const summary = document.getElementById('scoreSummaryText');
-      if (summary) {
-        summary.innerHTML =
-          `記録状況：正解 <span class="score-correct">${correctCount}</span> / ${blocks.length} 問` +
-          `（要復習：<span class="score-wrong">${wrongCount}</span> 問）`;
-      }
-
-      // 演習問題が全問正解ならタブ3にも完了マークを付ける
-      const tab3 = document.getElementById('tab-3');
-      if (tab3 && blocks.length > 0) {
-        tab3.classList.toggle('completed', correctCount === blocks.length);
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', renderResults);
   </script>
 </body>
 </html>
