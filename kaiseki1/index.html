@@ -23,7 +23,7 @@
       overflow-x: hidden;
     }
 
-    /* 🌐 グローバルナビ（開講科目一覧と統一した固定ヘッダー） */
+    /* 🌐 グローバルナビ（固定ヘッダー） */
     .global-nav {
       position: fixed;
       top: 0;
@@ -71,51 +71,69 @@
       padding: 20px 15px 60px;
     }
 
-    /* 中央揃えヘッダー（開講科目一覧と統一） */
-    header {
-      margin-bottom: 24px;
-      text-align: center;
-    }
-    header h1 {
-      font-size: 2.2rem;
-      color: #1a1a1a;
-      margin-bottom: 8px;
-    }
-    header p {
-      font-size: 0.95rem;
-      font-weight: 300;
-      color: #64748b;
-    }
-
-    /* コンパクトな全体進捗バー */
-    .progress-summary {
-      max-width: 560px;
-      margin: 0 auto 20px;
+    /* 📘 科目ヘッダー＆進捗サマリー（カード型） */
+    .subject-hero {
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 12px 18px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      border-radius: 14px;
+      padding: 26px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .subject-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .subject-main-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    .subject-sub-desc {
+      font-size: 0.92rem;
+      color: #64748b;
+    }
+    .subject-meta-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* 全体進捗バー */
+    .progress-wrap {
+      padding-top: 16px;
+      border-top: 1px solid #f1f5f9;
     }
     .progress-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 12px;
       margin-bottom: 8px;
-      font-size: 0.85rem;
+      gap: 12px;
+      flex-wrap: wrap;
     }
     .progress-label {
-      font-weight: bold;
+      font-size: 0.88rem;
+      font-weight: 700;
       color: #334155;
     }
     .progress-stats {
-      font-weight: bold;
-      color: #2b6cb0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #007bff;
     }
     .progress-bar-bg {
       width: 100%;
-      height: 8px;
+      height: 10px;
       background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
@@ -128,13 +146,12 @@
       transition: width 0.4s ease;
     }
 
-    /* 章ジャンプナビ（中央揃え） */
+    /* 章ジャンプナビ */
     .chapter-nav {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
       gap: 8px;
-      margin-bottom: 36px;
+      margin-bottom: 34px;
     }
     .chapter-chip {
       display: inline-block;
@@ -180,14 +197,12 @@
       white-space: nowrap;
     }
 
-    /* 単元カード（グリッド配置・開講科目一覧と統一） */
+    /* 単元カード（開講科目一覧と統一） */
     .subject-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 16px;
     }
-
-    /* 各単元カード */
     .subject-card {
       display: flex;
       align-items: center;
@@ -206,7 +221,6 @@
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
       border-color: #007bff;
     }
-    /* 準備中カード */
     .subject-card.disabled {
       pointer-events: none;
       background: #f8fafc;
@@ -220,7 +234,6 @@
       gap: 5px;
       min-width: 0;
     }
-
     .tag-row {
       display: flex;
       align-items: center;
@@ -322,15 +335,18 @@
       color: #b91c1c;
     }
 
-    /* 💻 レスポンシブ対応（開講科目一覧と統一） */
+    /* 💻 レスポンシブ対応 */
     @media (min-width: 650px) {
       .subject-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
-    @media (max-width: 500px) {
-      header h1 {
-        font-size: 1.8rem;
+    @media (max-width: 600px) {
+      .subject-hero {
+        padding: 20px;
+      }
+      .subject-main-title {
+        font-size: 1.45rem;
       }
       .nav-back-link {
         font-size: 0.78rem;
@@ -348,22 +364,26 @@
   </nav>
 
   <div class="container">
-    <!-- ヘッダー -->
-    <header>
-      <h1>解析学Ⅰ</h1>
-      <p>一変数関数の極限、微分法・積分法とその応用（全5章・33項目）</p>
-    </header>
+    <!-- 📘 科目ヘッダー＆全体進捗 -->
+    <section class="subject-hero">
+      <div class="subject-hero-top">
+        <div>
+          <h1 class="subject-main-title">📘 解析学Ⅰ</h1>
+          <p class="subject-sub-desc">1変数関数の極限・微分法・積分法とその応用を体系的に学びます。</p>
+        </div>
+        <span class="subject-meta-badge">全5章・33項目</span>
+      </div>
 
-    <!-- 全体進捗バー -->
-    <div class="progress-summary">
-      <div class="progress-header">
-        <span class="progress-label">学習進捗</span>
-        <span class="progress-stats" id="overallProgressText">0%（0 / 0 ステップ完了）</span>
+      <div class="progress-wrap">
+        <div class="progress-header">
+          <span class="progress-label">公開中単元の学習進捗</span>
+          <span class="progress-stats" id="overallProgressText">0%（0 / 0 ステップ完了）</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="overallProgressBar"></div>
+        </div>
       </div>
-      <div class="progress-bar-bg">
-        <div class="progress-bar-fill" id="overallProgressBar"></div>
-      </div>
-    </div>
+    </section>
 
     <!-- 章クイックジャンプ -->
     <nav class="chapter-nav" aria-label="章メニュー">
@@ -786,6 +806,8 @@
 
       let overallDone = 0;
       let overallTotal = 0;
+      let completedUnits = 0;
+      let readyUnits = 0;
 
       CHAPTERS.forEach(chapter => {
         const section = document.createElement('section');
@@ -802,6 +824,7 @@
 
         chapter.items.forEach(item => {
           if (item.ready) {
+            readyUnits++;
             overallTotal += item.totalSteps;
             const { done, touched } = getItemProgress(allProgress[item.id], item.totalSteps);
             overallDone += done;
@@ -811,6 +834,7 @@
             if (done >= item.totalSteps && item.totalSteps > 0) {
               tagClass += ' completed';
               tagText = '✅ 完了';
+              completedUnits++;
             } else if (touched || done > 0) {
               tagClass += ' in-progress';
               tagText = `学習中（${done} / ${item.totalSteps}）`;
@@ -855,7 +879,7 @@
       const percent = overallTotal > 0 ? Math.round((overallDone / overallTotal) * 100) : 0;
       document.getElementById('overallProgressBar').style.width = percent + '%';
       document.getElementById('overallProgressText').textContent =
-        `${percent}%（${overallDone} / ${overallTotal} ステップ完了）`;
+        `${percent}%（${overallDone} / ${overallTotal} ステップ完了・${completedUnits} / ${readyUnits} 公開単元完了）`;
     }
 
     function resetAllProgress() {
