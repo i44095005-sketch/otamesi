@@ -220,11 +220,11 @@
     }
     .overlay.open { display: block; }
 
-    /* メインコンテンツ領域 */
+    /* メインコンテンツ領域（下部固定バー分の余白を確保） */
     .main-area {
       flex: 1;
       margin-left: 268px;
-      padding: 28px 24px 64px;
+      padding: 28px 24px 96px;
       min-width: 0;
     }
     .main-inner {
@@ -476,34 +476,45 @@
       color: #ffffff;
     }
 
-    /* 下部ページ移動ボタン */
-    .page-nav-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-top: 26px;
-      padding-top: 20px;
+    /* 下部固定ナビゲーションバー */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 268px;
+      right: 0;
+      height: 64px;
+      background-color: #ffffff;
       border-top: 1px solid #e2e8f0;
-      flex-wrap: wrap;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      z-index: 900;
     }
-    .btn-nav {
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+    .btn-nav-next {
       display: inline-block;
-      padding: 11px 22px;
+      padding: 11px 24px;
       border-radius: 8px;
       font-weight: bold;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       cursor: pointer;
       border: none;
-      text-decoration: none;
-      transition: all 0.2s;
+      background: #007bff;
+      color: #ffffff;
+      transition: background 0.2s, transform 0.1s;
     }
-    .btn-next { background: #007bff; color: #ffffff; margin-left: auto; }
-    .btn-next:hover { background: #0056b3; }
-    .btn-finish { background: #16a34a; color: #ffffff; margin-left: auto; }
-    .btn-finish:hover { background: #15803d; }
-    .btn-prev { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
-    .btn-prev:hover { background: #e2e8f0; }
+    .btn-nav-next:hover { background: #0056b3; }
+    .btn-nav-next:active { transform: translateY(1px); }
+    .btn-nav-next.is-finish { background: #16a34a; }
+    .btn-nav-next.is-finish:hover { background: #15803d; }
 
     /* フッター */
     .site-footer {
@@ -527,10 +538,18 @@
       .step-sidebar.open { transform: translateX(0); }
       .main-area {
         margin-left: 0;
-        padding: 20px 14px 48px;
+        padding: 20px 14px 88px;
       }
       .content-card { padding: 22px 18px; }
       .nav-unit-badge { display: none; }
+      .bottom-nav {
+        left: 0;
+        padding: 0 14px;
+      }
+      .btn-nav-next {
+        width: 100%;
+        text-align: center;
+      }
     }
   </style>
 </head>
@@ -703,10 +722,6 @@
                 ☐ このページをなんとなく理解した！
               </button>
             </div>
-
-            <div class="page-nav-footer">
-              <button class="btn-nav btn-next" onclick="goToStep(1)">次へ：例題 1 →</button>
-            </div>
           </div>
         </section>
 
@@ -758,11 +773,6 @@
               <button class="btn-complete" id="btn-complete-ex1" onclick="toggleExampleComplete('ex1')">
                 ☐ 例題 1 を理解した！
               </button>
-            </div>
-
-            <div class="page-nav-footer">
-              <button class="btn-nav btn-prev" onclick="goToStep(0)">← 基本概念へ</button>
-              <button class="btn-nav btn-next" onclick="goToStep(2)">次へ：例題 2 →</button>
             </div>
           </div>
         </section>
@@ -816,11 +826,6 @@
                 ☐ 例題 2 を理解した！
               </button>
             </div>
-
-            <div class="page-nav-footer">
-              <button class="btn-nav btn-prev" onclick="goToStep(1)">← 例題 1 へ</button>
-              <button class="btn-nav btn-next" onclick="goToStep(3)">次へ：演習 1 →</button>
-            </div>
           </div>
         </section>
 
@@ -871,11 +876,6 @@
                 <button class="btn-judge btn-correct" onclick="recordResult('q1', 'correct')">⭕ 正解した</button>
                 <button class="btn-judge btn-wrong" onclick="recordResult('q1', 'wrong')">❌ 不正解（要復習）</button>
               </div>
-            </div>
-
-            <div class="page-nav-footer">
-              <button class="btn-nav btn-prev" onclick="goToStep(2)">← 例題 2 へ</button>
-              <button class="btn-nav btn-next" onclick="goToStep(4)">次へ：演習 2 →</button>
             </div>
           </div>
         </section>
@@ -929,11 +929,6 @@
                 <button class="btn-judge btn-correct" onclick="recordResult('q2', 'correct')">⭕ 正解した</button>
                 <button class="btn-judge btn-wrong" onclick="recordResult('q2', 'wrong')">❌ 不正解（要復習）</button>
               </div>
-            </div>
-
-            <div class="page-nav-footer">
-              <button class="btn-nav btn-prev" onclick="goToStep(3)">← 演習 1 へ</button>
-              <button class="btn-nav btn-next" onclick="goToStep(5)">次へ：演習 3 →</button>
             </div>
           </div>
         </section>
@@ -994,11 +989,6 @@
                 <button class="btn-judge btn-wrong" onclick="recordResult('q3', 'wrong')">❌ 不正解（要復習）</button>
               </div>
             </div>
-
-            <div class="page-nav-footer">
-              <button class="btn-nav btn-prev" onclick="goToStep(4)">← 演習 2 へ</button>
-              <button class="btn-nav btn-next" onclick="goToStep(6)">次へ：演習 4 →</button>
-            </div>
           </div>
         </section>
 
@@ -1054,11 +1044,6 @@
                 <button class="btn-judge btn-wrong" onclick="recordResult('q4', 'wrong')">❌ 不正解（要復習）</button>
               </div>
             </div>
-
-            <div class="page-nav-footer">
-              <button class="btn-nav btn-prev" onclick="goToStep(5)">← 演習 3 へ</button>
-              <a href="index.html" class="btn-nav btn-finish">学習を終えて単元一覧へ ✓</a>
-            </div>
           </div>
         </section>
 
@@ -1070,14 +1055,34 @@
     </main>
   </div>
 
+  <!-- 下部固定バー -->
+  <div class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="btn-nav-next" id="bottomNextBtn" onclick="goNextStep()">次へ：例題 1 →</button>
+    </div>
+  </div>
+
   <script>
     const STORAGE_KEY = 'edu_progress_kaiseki1';
     const LESSON_ID = 'lesson01';
     const EXAMPLE_IDS = ['ex1', 'ex2'];
     const TOTAL_STEPS = 7;
 
+    const NEXT_STEP_LABELS = [
+      '次へ：例題 1 →',
+      '次へ：例題 2 →',
+      '次へ：演習 1 →',
+      '次へ：演習 2 →',
+      '次へ：演習 3 →',
+      '次へ：演習 4 →',
+      '学習を終えて単元一覧へ ✓'
+    ];
+
+    let currentStep = 0;
+
     // ステップ切り替え
     function goToStep(stepIndex) {
+      currentStep = stepIndex;
       for (let i = 0; i < TOTAL_STEPS; i++) {
         const panel = document.getElementById('step-' + i);
         if (panel) panel.classList.toggle('active', i === stepIndex);
@@ -1085,8 +1090,25 @@
       document.querySelectorAll('.step-nav-item').forEach(btn => {
         btn.classList.toggle('active', Number(btn.getAttribute('data-step')) === stepIndex);
       });
+
+      // 下部固定ボタンのラベルとスタイル更新
+      const nextBtn = document.getElementById('bottomNextBtn');
+      if (nextBtn) {
+        nextBtn.textContent = NEXT_STEP_LABELS[stepIndex] || '次へ →';
+        nextBtn.classList.toggle('is-finish', stepIndex === TOTAL_STEPS - 1);
+      }
+
       closeStepSidebar();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 下部固定バーの「次へ」ボタン処理
+    function goNextStep() {
+      if (currentStep < TOTAL_STEPS - 1) {
+        goToStep(currentStep + 1);
+      } else {
+        window.location.href = 'index.html';
+      }
     }
 
     // URLのハッシュに応じて初期ステップを開く
@@ -1116,7 +1138,6 @@
     }
 
     function saveLessonState(all, state) {
-      // 全例題が完了しているかを exercise フラグにも同期
       state.exercise = EXAMPLE_IDS.every(id => Boolean(state.examples[id]));
       all[LESSON_ID] = state;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
