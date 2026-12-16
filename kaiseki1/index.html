@@ -4,215 +4,113 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>解析学Ⅰ - 講義一覧と学習進捗</title>
+  <title>解析学Ⅰ 単元・項目一覧 | リコ・ゼミ</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      width: 100%;
-      overflow-x: hidden;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       line-height: 1.6;
       color: #333;
       background-color: #f8f9fa;
       padding-top: 60px;
-      text-align: left;
+      padding-bottom: 50px;
     }
 
-    /* グローバルナビ（上部固定ヘッダー） */
+    /* 🌐 グローバルナビ（固定ヘッダー） */
     .global-nav {
       position: fixed;
       top: 0;
       left: 0;
-      right: 0;
       width: 100%;
       height: 56px;
       background-color: #1a202c;
       color: #ffffff;
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
       padding: 0 15px;
       z-index: 1000;
       box-shadow: 0 2px 8px rgba(0,0,0,0.15);
     }
-    .nav-portal-title {
+    .nav-left {
+      justify-self: start;
+    }
+    .nav-back-btn {
+      display: inline-block;
+      background: #4a5568;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.84rem;
       font-weight: bold;
-      font-size: 1rem;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .nav-back-btn:hover {
+      background: #718096;
+    }
+    .nav-portal-title {
+      justify-self: center;
+      font-weight: bold;
+      font-size: 1.05rem;
       color: #ffffff;
       text-decoration: none;
       white-space: nowrap;
-      transition: opacity 0.2s;
     }
-    .nav-portal-title:hover { opacity: 0.8; }
-
-    /* メニュー切替ボタン */
-    .menu-toggle {
-      background: #007bff;
-      color: #fff;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: bold;
-      white-space: nowrap;
-    }
-    .btn-subject-toggle { background: #4a5568; }
-    .btn-subject-toggle:hover { background: #718096; }
-
-    /* 共通サイドバー設定 */
-    .sidebar {
-      position: fixed;
-      top: 0;
-      width: 300px;
-      height: 100%;
-      background: #ffffff;
-      box-shadow: 0 0 16px rgba(0,0,0,0.2);
-      z-index: 1001;
-      transition: all 0.3s ease;
-      overflow-y: auto;
-      padding: 20px 16px;
-      visibility: hidden;
-    }
-    .sidebar.open { visibility: visible; }
-    .sidebar-left { left: -300px; }
-    .sidebar-left.open { left: 0; }
-    .sidebar-right { right: -300px; }
-    .sidebar-right.open { right: 0; }
-
-    .sidebar-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-    .sidebar-title {
-      font-size: 1.15rem;
-      font-weight: bold;
-      color: #1a202c;
-    }
-    .close-btn {
-      background: none;
-      border: none;
-      font-size: 1.6rem;
-      cursor: pointer;
-      color: #a0aec0;
-      padding: 0 8px;
-      line-height: 1;
-    }
-    .close-btn:hover { color: #4a5568; }
-
-    .sidebar-list {
-      list-style: none;
-      padding-left: 0;
-      margin-left: 0;
-    }
-    .sidebar-list li {
-      display: block !important;
-      width: 100% !important;
-      margin-bottom: 6px !important;
-    }
-    .sidebar-category-head {
-      font-size: 0.82rem;
-      font-weight: bold;
-      color: #334155;
-      background-color: #f1f5f9;
-      padding: 6px 10px;
-      border-radius: 6px;
-      margin-top: 16px;
-      margin-bottom: 8px;
-      display: block;
-      border-left: 3px solid #007bff;
-    }
-    .sidebar-list a {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      border-radius: 8px;
-      color: #334155;
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: all 0.2s;
-    }
-    #lessonSidebar .sidebar-list a {
-      display: block;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      font-size: 0.88rem;
-    }
-    .sidebar-list a:hover { background: #f1f5f9; color: #007bff; }
-    .sidebar-list a.active {
-      background: #ebf8ff;
-      color: #007bff;
-      font-weight: bold;
-      border: 1px solid #bae6fd;
-    }
-    .sidebar-btn-home {
-      background: #f1f5f9 !important;
-      border: 1px solid #cbd5e1 !important;
-      font-weight: bold !important;
-      color: #334155 !important;
-      margin-bottom: 12px;
-    }
-    .sidebar-btn-home:hover { background: #e2e8f0 !important; color: #007bff !important; }
-    .sidebar-list a.disabled-link { color: #94a3b8; pointer-events: none; }
-    .badge-prep {
-      font-size: 0.75rem;
-      color: #94a3b8;
-      background: #f1f5f9;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-weight: normal;
-    }
-
-    /* 背景オーバーレイ */
-    .overlay {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0,0,0,0.4);
-      z-index: 1000;
-      display: none;
-    }
-    .overlay.open { display: block; }
 
     /* メインコンテナ */
     .container {
-      max-width: 1000px;
-      width: 92%;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 30px 0 60px;
+      padding: 20px 15px;
     }
 
-    /* 学習進捗サマリーバー */
-    .progress-box {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 20px 24px;
+    header {
       margin-bottom: 28px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-      width: 100%;
+      text-align: center;
     }
-    .progress-header {
+    header h1 {
+      font-size: 2.1rem;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+    }
+    header p {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: #64748b;
+    }
+
+    /* 学習進捗バー（コンパクト版） */
+    .progress-summary {
+      max-width: 680px;
+      margin: 18px auto 0;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 18px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      text-align: left;
+    }
+    .progress-meta {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #475569;
+      margin-bottom: 6px;
     }
-    .progress-title { font-size: 1.5rem; font-weight: bold; color: #1a202c; }
-    .progress-stats { font-size: 0.95rem; font-weight: bold; color: #007bff; }
+    .progress-percent {
+      color: #007bff;
+    }
     .progress-bar-bg {
       width: 100%;
-      height: 12px;
+      height: 8px;
       background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
@@ -221,132 +119,294 @@
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, #007bff, #10b981);
-      transition: width 0.4s ease;
+      transition: width 0.35s ease;
     }
 
-    /* 講義リスト */
-    .lesson-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      width: 100%;
+    /* 🏷️ 単元（章）セクション */
+    .category-section {
+      margin-bottom: 36px;
     }
-    .lesson-row {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 16px 20px;
+    .category-title {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #1a202c;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid #cbd5e1;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      width: 100%;
-      transition: border-color 0.2s;
-    }
-    .lesson-row:hover { border-color: #93c5fd; }
-    .lesson-info { flex: 1; min-width: 240px; text-align: left; }
-    .lesson-num {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: bold;
-      color: #007bff;
-      background: #ebf8ff;
-      padding: 2px 10px;
-      border-radius: 12px;
-      margin-bottom: 4px;
-    }
-    .lesson-name {
-      font-size: 1.05rem;
-      font-weight: bold;
-      color: #1e293b;
-      text-decoration: none;
-      display: block;
-    }
-    .lesson-name:hover { color: #007bff; }
-
-    /* ①②③ ダイレクトジャンプボタン群 */
-    .step-links {
-      display: flex;
       gap: 8px;
-      flex-wrap: wrap;
     }
-    .step-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 0.85rem;
+    .category-count {
+      font-size: 0.82rem;
       font-weight: bold;
+      color: #64748b;
+    }
+
+    /* 項目カード（グリッド配置） */
+    .subject-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    /* 項目カード本体 */
+    .subject-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      padding: 20px 24px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
       text-decoration: none;
-      background: #f1f5f9;
-      color: #475569;
-      border: 1px solid #cbd5e1;
-      transition: 0.15s;
-      white-space: nowrap;
+      color: #2d3748;
+      transition: all 0.2s ease;
     }
-    .step-btn:hover {
-      background: #e2e8f0;
-      color: #1e293b;
+    .subject-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      border-color: #007bff;
     }
-    .step-btn.done {
-      background: #dcfce7;
-      color: #15803d;
+    .subject-card.is-done {
       border-color: #86efac;
     }
-    .step-btn.partial {
-      background: #fef3c7;
+    .subject-card.disabled {
+      pointer-events: none;
+      background: #f8fafc;
+      border-color: #e2e8f0;
+      opacity: 0.7;
+    }
+
+    .subject-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tag-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .subject-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: bold;
+      color: #2b6cb0;
+      background-color: #ebf8ff;
+      padding: 2px 10px;
+      border-radius: 12px;
+      border: 1px solid #bee3f8;
+    }
+    .subject-tag.tag-progress {
       color: #b45309;
+      background-color: #fef3c7;
       border-color: #fcd34d;
+    }
+    .subject-tag.tag-done {
+      color: #15803d;
+      background-color: #dcfce7;
+      border-color: #86efac;
+    }
+    .subject-tag.disabled-tag {
+      color: #64748b;
+      background-color: #e2e8f0;
+      border-color: #cbd5e1;
+    }
+
+    .subject-title {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #1a202c;
+    }
+
+    .subject-desc {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: #64748b;
+    }
+
+    .arrow-icon {
+      font-size: 1.3rem;
+      color: #a0aec0;
+      margin-left: 16px;
+      flex-shrink: 0;
+    }
+    .subject-card:hover .arrow-icon {
+      color: #007bff;
+    }
+
+    /* 💻 レスポンシブ対応 */
+    @media (min-width: 650px) {
+      .subject-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 520px) {
+      .nav-portal-title {
+        font-size: 0.9rem;
+      }
     }
   </style>
 </head>
 <body>
 
+  <!-- 🌐 固定上部ナビゲーション -->
   <nav class="global-nav">
-    <button class="menu-toggle btn-subject-toggle" onclick="toggleSubjectSidebar()">📚 他科目へ</button>
-    <a href="/otamesi/index.html" class="nav-portal-title">🏠 大学院受験予備校</a>
-    <button class="menu-toggle" onclick="toggleLessonSidebar()">☰ 講義一覧</button>
+    <div class="nav-left">
+      <a href="../index.html" class="nav-back-btn">← 科目一覧</a>
+    </div>
+    <a href="../index.html" class="nav-portal-title">📚「リコ・ゼミ」</a>
+    <div></div>
   </nav>
 
-  <div class="overlay" id="overlay" onclick="closeAllSidebars()"></div>
-  <aside class="sidebar sidebar-left" id="subjectSidebar"></aside>
-  <aside class="sidebar sidebar-right" id="lessonSidebar"></aside>
-
   <div class="container">
-    <div class="progress-box">
-      <div class="progress-header">
-        <h1 class="progress-title">📘 解析学Ⅰ</h1>
-        <span class="progress-stats" id="overallStats">進捗率: 0%（0 / 45 ステップ完了）</span>
-      </div>
-      <div class="progress-bar-bg">
-        <div class="progress-bar-fill" id="overallBar"></div>
-      </div>
-    </div>
+    <header>
+      <h1>解析学Ⅰ</h1>
+      <p>一変数関数の極限、微分法、積分法を単元ごとに学びます。</p>
 
-    <main class="lesson-list" id="lessonListContainer"></main>
+      <div class="progress-summary">
+        <div class="progress-meta">
+          <span>学習進捗</span>
+          <span class="progress-percent" id="overallStats">0%（0 / 18 項目完了）</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="overallBar"></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="chapterContainer"></main>
   </div>
 
   <script>
     const STORAGE_KEY = 'edu_progress_kaiseki1';
 
-    const LESSONS = [
-      { id: 'lesson01', num: '第1講', title: '極限、挟み撃ちの原理', file: 'lesson01.html', quizTotal: 4 },
-      { id: 'lesson02', num: '第2講', title: '連続関数、逆関数、逆三角関数', file: 'lesson02.html', quizTotal: 2 },
-      { id: 'lesson03', num: '第3講', title: '微分、対数微分法', file: 'lesson03.html', quizTotal: 2 },
-      { id: 'lesson04', num: '第4講', title: '逆関数や逆三角関数の微分', file: 'lesson04.html', quizTotal: 2 },
-      { id: 'lesson05', num: '第5講', title: '平均値の定理', file: 'lesson05.html', quizTotal: 2 },
-      { id: 'lesson06', num: '第6講', title: 'ライプニッツの公式', file: 'lesson06.html', quizTotal: 2 },
-      { id: 'lesson07', num: '第7講', title: 'テイラー、マクローリンの定理①', file: 'lesson07.html', quizTotal: 2 },
-      { id: 'lesson08', num: '第8講', title: 'テイラー、マクローリンの定理②', file: 'lesson08.html', quizTotal: 2 },
-      { id: 'lesson09', num: '第9講', title: 'ロピタルの定理、マクローリン展開', file: 'lesson09.html', quizTotal: 2 },
-      { id: 'lesson10', num: '第10講', title: '積分', file: 'lesson10.html', quizTotal: 2 },
-      { id: 'lesson11', num: '第11講', title: '有理式や根号を含む式の積分', file: 'lesson11.html', quizTotal: 2 },
-      { id: 'lesson12', num: '第12講', title: '広義積分', file: 'lesson12.html', quizTotal: 2 },
-      { id: 'lesson13', num: '第13講', title: 'ガンマ関数、ベータ関数', file: 'lesson13.html', quizTotal: 2 },
-      { id: 'lesson14', num: '第14講', title: '曲線の長さ、区分求積法', file: 'lesson14.html', quizTotal: 2 },
-      { id: 'lesson15', num: '第15講', title: '期末試験対策', file: 'lesson15.html', quizTotal: 2 }
+    const CHAPTERS = [
+      {
+        title: '第1章：極限と連続関数',
+        units: [
+          {
+            id: 'lesson01', num: '1-1', title: '極限と挟み撃ちの原理',
+            desc: '極限の基本性質と、不等式で上下から挟む評価法',
+            file: 'lesson01.html', exTotal: 2, quizTotal: 4, ready: true
+          },
+          {
+            id: 'lesson02', num: '1-2', title: '連続関数と中間値の定理',
+            desc: '関数の連続性、解の存在証明に使う中間値の定理',
+            file: 'lesson02.html', exTotal: 2, quizTotal: 4, ready: false
+          },
+          {
+            id: 'lesson03', num: '1-3', title: '逆関数と逆三角関数',
+            desc: '逆関数の定義域・値域と arcsin, arccos, arctan',
+            file: 'lesson03.html', exTotal: 2, quizTotal: 4, ready: false
+          }
+        ]
+      },
+      {
+        title: '第2章：微分法',
+        units: [
+          {
+            id: 'lesson04', num: '2-1', title: '微分の基本と対数微分法',
+            desc: '導関数の定義、合成関数・対数微分法の計算',
+            file: 'lesson04.html', exTotal: 2, quizTotal: 4, ready: false
+          },
+          {
+            id: 'lesson05', num: '2-2', title: '逆関数・逆三角関数の微分',
+            desc: '逆関数の微分公式と逆三角関数の導関数',
+            file: 'lesson05.html', exTotal: 2, quizTotal: 4, ready: false
+          },
+          {
+            id: 'lesson06', num: '2-3', title: '平均値の定理',
+            desc: 'ロルの定理・平均値の定理と不等式の証明',
+            file: 'lesson06.html', exTotal: 2, quizTotal: 4, ready: false
+          },
+          {
+            id: 'lesson07', num: '2-4', title: '高次導関数とライプニッツの公式',
+            desc: 'n次導関数の求め方と積のn階微分',
+            file: 'lesson07.html', exTotal: 2, quizTotal: 4, ready: false
+          }
+        ]
+      },
+      {
+        title: '第3章：テイラー展開と極限の応用',
+        units: [
+          {
+            id: 'lesson08', num: '3-1', title: 'テイラーの定理とマクローリンの定理',
+            desc: '多項式近似の考え方と剰余項の意味',
+            file: 'lesson08.html', exTotal: 2, quizTotal: 4, ready: false
+          },
+          {
+            id: 'lesson09', num: '3-2', title: 'テイラーの定理の応用',
+            desc: '近似値の計算と誤差評価',
+            file: 'lesson09.html', exTotal: 2, quizTotal: 4, ready: false
+          },
+          {
+            id: 'lesson10', num: '3-3', title: '主要な関数のマクローリン展開',
+            desc: 'e^x, sin x, cos x, log(1+x), (1+x)^α の展開',
+            file: 'lesson10.html', exTotal: 2, quizTotal: 4, ready: false
+          },
+          {
+            id: 'lesson11', num: '3-4', title: 'ロピタルの定理',
+            desc: '不定形の極限計算と適用条件の注意点',
+            file: 'lesson11.html', exTotal: 2, quizTotal: 4, ready: false
+          }
+        ]
+      },
+      {
+        title: '第4章：積分法',
+        units: [
+          {
+            id: 'lesson12', num: '4-1', title: '置換積分・部分積分の基礎',
+            desc: '不定積分・定積分の基本テクニック',
+            file: 'lesson12.html', exTotal: 2, quizTotal: 4, ready: false
+          },
+          {
+            id: 'lesson13', num: '4-2', title: '有理関数の積分',
+            desc: '部分分数分解を用いた系統的な積分計算',
+            file: 'lesson13.html', exTotal: 2, quizTotal: 4, ready: false
+          },
+          {
+            id: 'lesson14', num: '4-3', title: '根号・三角関数を含む式の積分',
+            desc: '三角置換・tan(x/2)=t の置換による積分',
+            file: 'lesson14.html', exTotal: 2, quizTotal: 4, ready: false
+          }
+        ]
+      },
+      {
+        title: '第5章：広義積分と積分の応用',
+        units: [
+          {
+            id: 'lesson15', num: '5-1', title: '広義積分',
+            desc: '無限区間・非有界関数の積分と収束・発散',
+            file: 'lesson15.html', exTotal: 2, quizTotal: 4, ready: false
+          },
+          {
+            id: 'lesson16', num: '5-2', title: 'ガンマ関数とベータ関数',
+            desc: '定義・基本性質と定積分への応用',
+            file: 'lesson16.html', exTotal: 2, quizTotal: 4, ready: false
+          },
+          {
+            id: 'lesson17', num: '5-3', title: '区分求積法と曲線の長さ',
+            desc: '和の極限を定積分で求める・曲線の長さの公式',
+            file: 'lesson17.html', exTotal: 2, quizTotal: 4, ready: false
+          }
+        ]
+      },
+      {
+        title: '総合演習',
+        units: [
+          {
+            id: 'lesson18', num: '総合', title: '解析学Ⅰ 確認問題',
+            desc: '期末試験・院試レベルの総合演習',
+            file: 'lesson18.html', exTotal: 2, quizTotal: 4, ready: false
+          }
+        ]
+      }
     ];
 
     function loadProgressSafely() {
@@ -359,103 +419,118 @@
       }
     }
 
-    function renderDashboard() {
+    function calcUnitProgress(unit, state) {
+      const total = 1 + unit.exTotal + unit.quizTotal;
+      if (!state) return { done: 0, total, isDone: false, started: false };
+
+      let done = 0;
+      if (state.lecture) done++;
+
+      const exMap = state.examples || {};
+      const exDone = Object.values(exMap).filter(Boolean).length;
+      if (exDone > 0) {
+        done += Math.min(exDone, unit.exTotal);
+      } else if (state.exercise === true) {
+        done += unit.exTotal;
+      }
+
+      const quizVals = Object.values(state.quiz || {});
+      const quizCorrect = quizVals.filter(v => (typeof v === 'object' && v !== null ? v.status : v) === 'correct').length;
+      done += Math.min(quizCorrect, unit.quizTotal);
+
+      const started = done > 0 || quizVals.length > 0;
+      return { done, total, isDone: done >= total, started };
+    }
+
+    function renderUnits() {
       const progressData = loadProgressSafely();
-      const container = document.getElementById('lessonListContainer');
-      if (!container) return;
+      const container = document.getElementById('chapterContainer');
       container.innerHTML = '';
 
-      let completedSteps = 0;
-      const totalSteps = LESSONS.length * 3;
+      let totalUnits = 0;
+      let completedUnits = 0;
 
-      LESSONS.forEach(lesson => {
-        const state = progressData[lesson.id] || { lecture: false, exercise: false, quiz: {} };
+      CHAPTERS.forEach(chapter => {
+        let chapterDone = 0;
+        totalUnits += chapter.units.length;
 
-        if (state.lecture) completedSteps++;
-        const lecClass = state.lecture ? 'step-btn done' : 'step-btn';
-        const lecMark = state.lecture ? '✓' : '📖';
+        const section = document.createElement('section');
+        section.className = 'category-section';
 
-        if (state.exercise) completedSteps++;
-        const exClass = state.exercise ? 'step-btn done' : 'step-btn';
-        const exMark = state.exercise ? '✓' : '📝';
+        const grid = document.createElement('div');
+        grid.className = 'subject-grid';
 
-        const quizResults = Object.values(state.quiz || {});
-        const correctCount = quizResults.filter(v => (typeof v === 'object' && v !== null ? v.status : v) === 'correct').length;
-        const answeredCount = quizResults.length;
-        let quizClass = 'step-btn';
-        let quizLabel = '✏️ ③ 演習問題';
-        if (answeredCount > 0) {
-          quizLabel = `③ 演習 (${correctCount}/${lesson.quizTotal}正解)`;
-          if (correctCount === lesson.quizTotal) {
-            quizClass = 'step-btn done';
-            completedSteps++;
-          } else {
-            quizClass = 'step-btn partial';
+        chapter.units.forEach(unit => {
+          if (!unit.ready) {
+            const card = document.createElement('div');
+            card.className = 'subject-card disabled';
+            card.innerHTML = `
+              <div class="subject-info">
+                <div class="tag-row">
+                  <span class="subject-tag disabled-tag">${unit.num}</span>
+                  <span class="subject-tag disabled-tag">準備中</span>
+                </div>
+                <span class="subject-title">${unit.title}</span>
+                <span class="subject-desc">${unit.desc}</span>
+              </div>
+            `;
+            grid.appendChild(card);
+            return;
           }
-        }
 
-        const row = document.createElement('div');
-        row.className = 'lesson-row';
-        row.innerHTML = `
-          <div class="lesson-info">
-            <span class="lesson-num">${lesson.num}</span>
-            <a href="${lesson.file}" class="lesson-name">${lesson.title}</a>
-          </div>
-          <div class="step-links">
-            <a href="${lesson.file}#lecture" class="${lecClass}">${lecMark} ① 基本概念</a>
-            <a href="${lesson.file}#exercise" class="${exClass}">${exMark} ② 例題と解説</a>
-            <a href="${lesson.file}#quiz" class="${quizClass}">${quizLabel}</a>
-          </div>
+          const prog = calcUnitProgress(unit, progressData[unit.id]);
+          if (prog.isDone) {
+            chapterDone++;
+            completedUnits++;
+          }
+
+          let statusTag = '';
+          let cardClass = 'subject-card';
+          if (prog.isDone) {
+            statusTag = `<span class="subject-tag tag-done">✅ 完了</span>`;
+            cardClass += ' is-done';
+          } else if (prog.started) {
+            statusTag = `<span class="subject-tag tag-progress">学習中 (${prog.done}/${prog.total})</span>`;
+          }
+
+          const card = document.createElement('a');
+          card.href = unit.file;
+          card.className = cardClass;
+          card.innerHTML = `
+            <div class="subject-info">
+              <div class="tag-row">
+                <span class="subject-tag">${unit.num}</span>
+                ${statusTag}
+              </div>
+              <span class="subject-title">${unit.title}</span>
+              <span class="subject-desc">${unit.desc}</span>
+            </div>
+            <span class="arrow-icon">→</span>
+          `;
+          grid.appendChild(card);
+        });
+
+        const h2 = document.createElement('h2');
+        h2.className = 'category-title';
+        h2.innerHTML = `
+          <span>${chapter.title}</span>
+          <span class="category-count">${chapterDone} / ${chapter.units.length} 完了</span>
         `;
-        container.appendChild(row);
+
+        section.appendChild(h2);
+        section.appendChild(grid);
+        container.appendChild(section);
       });
 
-      const percent = Math.round((completedSteps / totalSteps) * 100);
-      document.getElementById('overallStats').textContent = `進捗率: ${percent}%（${completedSteps} / ${totalSteps} ステップ完了）`;
+      const percent = totalUnits > 0 ? Math.round((completedUnits / totalUnits) * 100) : 0;
+      document.getElementById('overallStats').textContent = `${percent}%（${completedUnits} / ${totalUnits} 項目完了）`;
       document.getElementById('overallBar').style.width = percent + '%';
     }
 
-    document.addEventListener('DOMContentLoaded', renderDashboard);
-    window.addEventListener('pageshow', renderDashboard);
-    window.addEventListener('storage', renderDashboard);
-
-    // サイドバー読み込み（ファイル不在時でもページに影響しないよう保護）
-    fetch('/otamesi/sidebar-left.html')
-      .then(r => { if (!r.ok) throw new Error(); return r.text(); })
-      .then(d => {
-        document.getElementById('subjectSidebar').innerHTML = d;
-        document.querySelectorAll('#subjectSidebar a').forEach(a => {
-          if (a.getAttribute('href')?.includes('kaiseki1')) a.classList.add('active');
-        });
-      })
-      .catch(() => {});
-
-    fetch('sidebar-lesson.html')
-      .then(r => { if (!r.ok) throw new Error(); return r.text(); })
-      .then(d => {
-        document.getElementById('lessonSidebar').innerHTML = d;
-        const cur = window.location.pathname.split('/').pop() || 'index.html';
-        document.querySelectorAll('#lessonSidebar a').forEach(a => {
-          if (a.getAttribute('href') === cur) a.classList.add('active');
-        });
-      })
-      .catch(() => {});
-
-    function toggleSubjectSidebar() {
-      closeAllSidebars();
-      document.getElementById('subjectSidebar').classList.add('open');
-      document.getElementById('overlay').classList.add('open');
-    }
-    function toggleLessonSidebar() {
-      closeAllSidebars();
-      document.getElementById('lessonSidebar').classList.add('open');
-      document.getElementById('overlay').classList.add('open');
-    }
-    function closeAllSidebars() {
-      document.getElementById('subjectSidebar').classList.remove('open');
-      document.getElementById('lessonSidebar').classList.remove('open');
-      document.getElementById('overlay').classList.remove('open');
-    }
+    document.addEventListener('DOMContentLoaded', renderUnits);
+    window.addEventListener('pageshow', renderUnits);
+    window.addEventListener('storage', renderUnits);
   </script>
+
 </body>
 </html>
