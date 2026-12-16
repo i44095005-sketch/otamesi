@@ -4,106 +4,274 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>1-1 極限と挟み撃ちの原理 - 解析学Ⅰ</title>
+  <title>1-1 数列の極限と実数の連続性 - 解析学Ⅰ</title>
 
-  <!-- MathJax（LaTeX数式表示用） -->
+  <!-- MathJax v3 -->
   <script>
     window.MathJax = {
       tex: {
         inlineMath: [['$', '$'], ['\\(', '\\)']],
         displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
       }
     };
   </script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { width: 100%; overflow-x: hidden; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      height: 100%;
+    }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
       line-height: 1.75;
-      color: #333;
-      background-color: #f8f9fa;
+      color: #1e293b;
+      background-color: #f8fafc;
       padding-top: 56px;
-      text-align: left;
+      overflow-x: hidden;
     }
 
-    /* 上部固定ヘッダー */
+    /* ==========================================
+       🌐 上部固定ナビ
+       ========================================== */
     .global-nav {
       position: fixed;
-      top: 0; left: 0; right: 0;
+      top: 0;
+      left: 0;
+      width: 100%;
       height: 56px;
       background-color: #1a202c;
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 16px;
-      gap: 12px;
+      padding: 0 14px;
       z-index: 1000;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+      gap: 10px;
     }
     .nav-left {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-width: 0;
+      min-width: 96px;
     }
-    .btn-step-menu {
-      display: none;
-      background: #4a5568;
-      color: #ffffff;
-      border: none;
+    .btn-menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
       padding: 6px 11px;
       border-radius: 6px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: bold;
       cursor: pointer;
       white-space: nowrap;
+      transition: background 0.2s;
     }
-    .btn-step-menu:hover { background: #718096; }
-    .nav-unit-title {
+    .btn-menu-toggle:hover {
+      background: #475569;
+    }
+    body.mode-intro .btn-menu-toggle {
+      display: none !important;
+    }
+    .nav-title {
+      font-size: 0.96rem;
       font-weight: bold;
-      font-size: 0.98rem;
       color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      text-align: center;
+      flex: 1;
     }
-    .nav-unit-badge {
-      font-size: 0.78rem;
-      background: #2d3748;
-      color: #90cdf4;
-      padding: 2px 8px;
-      border-radius: 4px;
-      margin-right: 6px;
+    .nav-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      min-width: 96px;
     }
     .btn-abort {
-      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.1);
       color: #e2e8f0;
-      border: 1px solid #718096;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.2);
       padding: 6px 12px;
       border-radius: 6px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: bold;
-      text-decoration: none;
       white-space: nowrap;
       transition: all 0.2s;
     }
     .btn-abort:hover {
-      background: #e53e3e;
-      border-color: #e53e3e;
+      background: #dc2626;
+      border-color: #dc2626;
       color: #ffffff;
     }
 
-    /* 2カラムレイアウト（PCは左バー常時表示） */
-    .app-layout {
+    /* ==========================================
+       🚀 導入画面（スタート画面）
+       ========================================== */
+    .intro-wrapper {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 16px 60px;
+    }
+    body.mode-study .intro-wrapper {
+      display: none;
+    }
+    .intro-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 32px 30px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .intro-badges {
       display: flex;
-      min-height: calc(100vh - 56px);
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .badge-subject {
+      font-size: 0.78rem;
+      font-weight: bold;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+    .badge-unit {
+      font-size: 0.78rem;
+      font-weight: bold;
+      color: #475569;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+    .intro-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.35;
+      margin-bottom: 22px;
+    }
+    .intro-block {
+      margin-bottom: 22px;
+    }
+    .intro-block-title {
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: #0f172a;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .intro-block p {
+      color: #334155;
+      font-size: 0.96rem;
+    }
+    .goal-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 4px solid #0284c7;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+    .goal-box-title {
+      font-size: 0.96rem;
+      font-weight: bold;
+      color: #0369a1;
+      margin-bottom: 8px;
+    }
+    .goal-box ul {
+      padding-left: 20px;
+      color: #1e293b;
+      font-size: 0.94rem;
+    }
+    .goal-box li {
+      margin-bottom: 4px;
+    }
+    .intro-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 26px;
+      font-size: 0.88rem;
+      color: #475569;
+    }
+    .intro-progress-pill {
+      font-weight: bold;
+      color: #007bff;
+    }
+    .intro-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-start-main {
+      width: 100%;
+      max-width: 340px;
+      background: #007bff;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 15px 24px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 123, 255, 0.25);
+      transition: all 0.2s;
+    }
+    .btn-start-main:hover {
+      background: #0062cc;
+      transform: translateY(-1px);
+    }
+    .btn-start-sub {
+      background: none;
+      border: none;
+      color: #64748b;
+      font-size: 0.86rem;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+    .btn-start-sub:hover {
+      color: #007bff;
     }
 
-    /* 左ステップサイドバー */
+    /* ==========================================
+       📚 学習画面レイアウト（左サイドバー + メイン）
+       ========================================== */
+    .study-layout {
+      display: none;
+    }
+    body.mode-study .study-layout {
+      display: block;
+    }
+
+    /* 左サイドバー（PC常時表示 / スマホ開閉） */
     .step-sidebar {
       position: fixed;
       top: 56px;
@@ -113,1146 +281,1561 @@
       background: #ffffff;
       border-right: 1px solid #e2e8f0;
       overflow-y: auto;
-      padding: 18px 14px 28px;
       z-index: 950;
+      padding: 16px 12px 28px;
       transition: transform 0.25s ease;
     }
-    .sidebar-head {
+    .sidebar-progress-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .sidebar-progress-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-      border-bottom: 2px solid #e2e8f0;
-    }
-    .sidebar-head-title {
-      font-size: 0.92rem;
+      font-size: 0.8rem;
       font-weight: bold;
-      color: #1e293b;
+      color: #334155;
+      margin-bottom: 6px;
     }
-    .sidebar-close-btn {
-      display: none;
-      background: none;
-      border: none;
-      font-size: 1.5rem;
-      color: #94a3b8;
+    .sidebar-progress-bar {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .sidebar-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #007bff, #10b981);
+      transition: width 0.3s ease;
+    }
+    .sidebar-intro-btn {
+      width: 100%;
+      text-align: left;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      font-weight: bold;
+      color: #334155;
       cursor: pointer;
-      line-height: 1;
-      padding: 0 4px;
+      margin-bottom: 14px;
+      transition: all 0.15s;
     }
-    .step-group-label {
-      font-size: 0.75rem;
+    .sidebar-intro-btn:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .sidebar-group-label {
+      font-size: 0.74rem;
       font-weight: bold;
       color: #64748b;
-      margin: 14px 4px 6px;
-      text-transform: uppercase;
+      padding: 8px 8px 4px;
       letter-spacing: 0.03em;
     }
-    .step-group-label:first-of-type { margin-top: 4px; }
     .step-nav-list {
       list-style: none;
-      padding: 0;
-      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
     }
     .step-nav-item {
       width: 100%;
       display: flex;
       align-items: center;
-      gap: 9px;
-      padding: 9px 11px;
-      margin-bottom: 4px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: #334155;
-      font-size: 0.9rem;
-      font-weight: 500;
+      justify-content: space-between;
+      gap: 8px;
       text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      color: #334155;
       cursor: pointer;
       transition: all 0.15s;
+      line-height: 1.35;
     }
     .step-nav-item:hover {
       background: #f1f5f9;
-      color: #007bff;
     }
     .step-nav-item.active {
       background: #ebf8ff;
-      color: #0056b3;
       border-color: #93c5fd;
+      color: #0056b3;
       font-weight: bold;
     }
-    .step-nav-item .step-status-icon {
-      font-size: 0.95rem;
-      width: 20px;
-      text-align: center;
-      flex-shrink: 0;
-    }
-    .step-nav-item .step-name {
+    .step-nav-text {
       flex: 1;
+      min-width: 0;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    .sidebar-footer-actions {
-      margin-top: 20px;
-      padding-top: 14px;
-      border-top: 1px solid #e2e8f0;
+    .step-nav-status {
+      font-size: 0.82rem;
+      flex-shrink: 0;
     }
-    .btn-reset-quiz {
-      width: 100%;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      color: #64748b;
-      font-size: 0.8rem;
-      padding: 7px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .btn-reset-quiz:hover { background: #f1f5f9; color: #334155; }
 
-    /* オーバーレイ（スマホ用） */
-    .overlay {
-      position: fixed;
-      top: 56px; left: 0; right: 0; bottom: 0;
-      background: rgba(0,0,0,0.4);
-      z-index: 940;
+    /* スマホ用オーバーレイ */
+    .sidebar-overlay {
       display: none;
+      position: fixed;
+      top: 56px;
+      left: 0;
+      width: 100%;
+      height: calc(100vh - 56px);
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 940;
     }
-    .overlay.open { display: block; }
+    .sidebar-overlay.open {
+      display: block;
+    }
 
-    /* メインコンテンツ領域（下部固定バー分の余白を確保） */
-    .main-area {
-      flex: 1;
+    /* メインコンテンツエリア */
+    .study-main {
       margin-left: 268px;
-      padding: 28px 24px 96px;
-      min-width: 0;
+      padding: 24px 20px 104px;
     }
-    .main-inner {
+    .study-inner {
       max-width: 820px;
       margin: 0 auto;
     }
 
     /* ステップパネル */
-    .step-panel { display: none; }
-    .step-panel.active { display: block; }
-
+    .step-panel {
+      display: none;
+    }
+    .step-panel.active {
+      display: block;
+    }
     .content-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 14px;
-      padding: 32px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      padding: 28px 30px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
 
-    /* 見出し・テキスト装飾 */
-    .step-header-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .problem-badge {
-      display: inline-block;
-      background: #1e293b;
-      color: #ffffff;
-      font-size: 0.8rem;
-      font-weight: bold;
-      padding: 3px 10px;
-      border-radius: 4px;
-    }
-    .problem-badge.lecture { background: #0284c7; }
-    .problem-badge.exercise { background: #007bff; }
-    .step-counter {
-      font-size: 0.82rem;
-      color: #64748b;
-      font-weight: bold;
-    }
-
-    .section-title {
-      font-size: 1.28rem;
-      font-weight: bold;
-      color: #1e293b;
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 8px;
-      margin: 26px 0 16px;
-    }
-    .section-title:first-of-type { margin-top: 4px; }
-    p { margin-bottom: 14px; }
-    ul, ol { padding-left: 24px; margin-bottom: 16px; }
-    li { margin-bottom: 6px; }
-
-    /* ボックス類 */
-    .goal-box {
-      background: #f0f9ff;
-      border: 1px solid #bae6fd;
-      border-left: 5px solid #0284c7;
-      border-radius: 8px;
-      padding: 16px 20px;
+    /* ステップ見出し */
+    .step-header {
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 14px;
       margin-bottom: 22px;
     }
-    .goal-box-title { font-weight: bold; color: #0369a1; margin-bottom: 8px; }
-    .goal-box ul { margin-bottom: 0; }
+    .step-type-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .badge-concept {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .badge-example {
+      background: #ede9fe;
+      color: #6d28d9;
+    }
+    .badge-exercise {
+      background: #fef3c7;
+      color: #b45309;
+    }
+    .step-heading {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.35;
+    }
 
+    /* 本文タイポグラフィ */
+    .sub-title {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #0f172a;
+      margin: 24px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid #007bff;
+    }
+    .sub-title:first-of-type {
+      margin-top: 4px;
+    }
+    .content-card p {
+      margin-bottom: 14px;
+      font-size: 0.97rem;
+      color: #1e293b;
+    }
+    .content-card ul, .content-card ol {
+      padding-left: 22px;
+      margin-bottom: 14px;
+      font-size: 0.96rem;
+    }
+    .content-card li {
+      margin-bottom: 6px;
+    }
+
+    /* 数式横スクロール対応 */
+    .math-scroll {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 6px 0;
+      margin: 10px 0;
+    }
+
+    /* 定理・ポイント・注意ボックス */
     .theorem-box {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
-      border-left: 5px solid #007bff;
-      border-radius: 8px;
+      border-left: 4px solid #2563eb;
+      border-radius: 10px;
       padding: 16px 20px;
       margin: 18px 0;
     }
-    .theorem-title { font-weight: bold; color: #0056b3; margin-bottom: 8px; }
-
+    .theorem-title {
+      font-weight: bold;
+      font-size: 0.96rem;
+      color: #1d4ed8;
+      margin-bottom: 8px;
+    }
     .tip-box {
       background: #fffbeb;
       border: 1px solid #fde68a;
-      border-left: 5px solid #f59e0b;
-      border-radius: 8px;
+      border-left: 4px solid #d97706;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 18px 0;
+    }
+    .tip-title {
+      font-weight: bold;
+      font-size: 0.94rem;
+      color: #b45309;
+      margin-bottom: 6px;
+    }
+    .def-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-left: 4px solid #059669;
+      border-radius: 10px;
       padding: 16px 20px;
       margin: 18px 0;
     }
-    .tip-title { font-weight: bold; color: #b45309; margin-bottom: 6px; }
+    .def-title {
+      font-weight: bold;
+      font-size: 0.96rem;
+      color: #047857;
+      margin-bottom: 8px;
+    }
 
-    /* 問題文 */
+    /* 問題文ボックス */
     .problem-statement {
-      font-size: 1.06rem;
-      font-weight: 500;
       background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #cbd5e1;
       border-radius: 10px;
       padding: 18px 20px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+      font-size: 1rem;
+      color: #0f172a;
     }
-    .math-scroll { overflow-x: auto; padding: 4px 0; }
 
-    /* 開閉式のヒント・解答解説 */
-    details.hint-details {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 8px;
-      padding: 12px 16px;
-      margin-top: 12px;
-    }
-    details.hint-details summary {
-      cursor: pointer;
-      font-weight: bold;
-      color: #b45309;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    details.hint-details summary::-webkit-details-marker { display: none; }
-    details.hint-details summary::before {
-      content: "▶";
-      font-size: 0.78rem;
-      transition: transform 0.2s;
-      display: inline-block;
-    }
-    details.hint-details[open] summary::before { transform: rotate(90deg); }
-    .hint-body {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed #fcd34d;
-      color: #78350f;
-    }
-    .hint-body p:last-child { margin-bottom: 0; }
-
-    details.solution-details {
-      background: #f8fafc;
+    /* ヒント・解答折りたたみ */
+    details.fold-box {
       border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 12px 16px;
-      margin-top: 10px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      background: #ffffff;
+      overflow: hidden;
     }
-    details.solution-details summary {
-      cursor: pointer;
+    details.fold-box summary {
+      padding: 12px 16px;
       font-weight: bold;
-      color: #007bff;
+      font-size: 0.94rem;
+      cursor: pointer;
       list-style: none;
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      user-select: none;
+      transition: background 0.15s;
     }
-    details.solution-details summary::-webkit-details-marker { display: none; }
-    details.solution-details summary::before {
-      content: "▶";
-      font-size: 0.78rem;
-      transition: transform 0.2s;
-      display: inline-block;
-    }
-    details.solution-details[open] summary::before { transform: rotate(90deg); }
-    .solution-body {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px dashed #cbd5e1;
-    }
-    .solution-body p:last-child { margin-bottom: 0; }
-
-    /* 「理解した！」ボタン枠 */
-    .complete-box {
-      margin-top: 24px;
-      padding: 16px 20px;
-      background: #f8fafc;
-      border: 1px dashed #cbd5e1;
-      border-radius: 10px;
-      text-align: center;
-    }
-    .complete-box-text {
-      font-size: 0.88rem;
-      color: #475569;
-      margin-bottom: 10px;
-    }
-    .btn-complete {
-      background: #ffffff;
-      color: #15803d;
-      border: 2px solid #22c55e;
-      padding: 10px 26px;
-      border-radius: 999px;
-      font-size: 0.94rem;
-      font-weight: bold;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .btn-complete:hover { background: #f0fdf4; }
-    .btn-complete.completed {
-      background: #16a34a;
-      border-color: #16a34a;
-      color: #ffffff;
-      box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25);
-    }
-
-    /* 演習の正誤記録ボタン */
-    .status-pill {
-      font-size: 0.78rem;
-      font-weight: bold;
-      padding: 3px 10px;
-      border-radius: 999px;
+    details.fold-box summary::-webkit-details-marker {
       display: none;
     }
-    .status-pill.is-correct { display: inline-block; background: #dcfce7; color: #15803d; }
-    .status-pill.is-wrong { display: inline-block; background: #fee2e2; color: #b91c1c; }
+    details.fold-box summary::after {
+      content: "＋ 開く";
+      font-size: 0.8rem;
+      color: #64748b;
+      font-weight: normal;
+    }
+    details.fold-box[open] summary::after {
+      content: "－ 閉じる";
+    }
+    details.hint-box summary {
+      background: #fffbeb;
+      color: #b45309;
+    }
+    details.hint-box summary:hover {
+      background: #fef3c7;
+    }
+    details.solution-box summary {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+    details.solution-box summary:hover {
+      background: #dbeafe;
+    }
+    .fold-body {
+      padding: 16px 20px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.95rem;
+    }
+    .fold-body p:last-child {
+      margin-bottom: 0;
+    }
 
-    .judge-box {
+    /* 演習の自己採点エリア */
+    .judge-area {
       margin-top: 22px;
-      padding-top: 16px;
+      padding-top: 18px;
       border-top: 1px solid #e2e8f0;
     }
     .judge-label {
-      font-size: 0.86rem;
-      color: #64748b;
-      margin-bottom: 10px;
+      font-size: 0.88rem;
       font-weight: bold;
+      color: #475569;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .judge-status-pill {
+      font-size: 0.78rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #64748b;
+    }
+    .judge-status-pill.correct {
+      background: #dcfce7;
+      color: #15803d;
+    }
+    .judge-status-pill.wrong {
+      background: #fee2e2;
+      color: #b91c1c;
     }
     .judge-buttons {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      flex-wrap: wrap;
     }
     .btn-judge {
-      flex: 1;
-      min-width: 130px;
-      padding: 10px 14px;
+      padding: 11px 14px;
       border-radius: 8px;
-      border: 1.5px solid #cbd5e1;
+      border: 2px solid #cbd5e1;
       background: #ffffff;
-      color: #334155;
+      font-size: 0.92rem;
       font-weight: bold;
-      font-size: 0.9rem;
+      color: #334155;
       cursor: pointer;
       transition: all 0.15s;
     }
-    .btn-judge:hover { background: #f8fafc; }
+    .btn-judge.btn-correct:hover,
     .btn-judge.btn-correct.selected {
-      background: #16a34a;
-      border-color: #16a34a;
-      color: #ffffff;
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #15803d;
     }
+    .btn-judge.btn-wrong:hover,
     .btn-judge.btn-wrong.selected {
-      background: #dc2626;
-      border-color: #dc2626;
-      color: #ffffff;
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #b91c1c;
     }
 
-    /* 下部固定ナビゲーションバー */
-    .bottom-nav {
+    /* ==========================================
+       ⬇️ 下部固定バー（「次へ」専用・戻るなし）
+       ========================================== */
+    .bottom-bar {
       position: fixed;
       bottom: 0;
       left: 268px;
       right: 0;
-      height: 64px;
-      background-color: #ffffff;
+      height: 68px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
       border-top: 1px solid #e2e8f0;
-      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
       display: flex;
       align-items: center;
+      justify-content: space-between;
       padding: 0 24px;
       z-index: 900;
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.05);
     }
-    .bottom-nav-inner {
-      width: 100%;
-      max-width: 820px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-    }
-    .btn-nav-next {
-      display: inline-block;
-      padding: 11px 24px;
-      border-radius: 8px;
+    .bottom-step-indicator {
+      font-size: 0.88rem;
       font-weight: bold;
-      font-size: 0.95rem;
-      cursor: pointer;
-      border: none;
+      color: #64748b;
+    }
+    .btn-next-fixed {
       background: #007bff;
       color: #ffffff;
-      transition: background 0.2s, transform 0.1s;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 22px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+      white-space: nowrap;
+      max-width: 72vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .btn-nav-next:hover { background: #0056b3; }
-    .btn-nav-next:active { transform: translateY(1px); }
-    .btn-nav-next.is-finish { background: #16a34a; }
-    .btn-nav-next.is-finish:hover { background: #15803d; }
-
-    /* フッター */
-    .site-footer {
-      margin-top: 28px;
-      padding-top: 16px;
-      border-top: 1px solid #e2e8f0;
-      text-align: center;
-      font-size: 0.8rem;
-      color: #64748b;
-      line-height: 1.6;
+    .btn-next-fixed:hover {
+      background: #0062cc;
+    }
+    .btn-next-fixed.btn-finish {
+      background: #10b981;
+    }
+    .btn-next-fixed.btn-finish:hover {
+      background: #059669;
     }
 
-    /* スマホ・タブレット対応（840px以下は左バーをスライド開閉に切替） */
-    @media (max-width: 840px) {
-      .btn-step-menu { display: inline-block; }
-      .sidebar-close-btn { display: inline-block; }
+    /* ==========================================
+       📱 レスポンシブ対応
+       ========================================== */
+    @media (min-width: 901px) {
+      .btn-menu-toggle {
+        display: none;
+      }
+    }
+    @media (max-width: 900px) {
       .step-sidebar {
         transform: translateX(-100%);
-        box-shadow: 4px 0 16px rgba(0,0,0,0.18);
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.18);
       }
-      .step-sidebar.open { transform: translateX(0); }
-      .main-area {
+      .step-sidebar.open {
+        transform: translateX(0);
+      }
+      .study-main {
         margin-left: 0;
-        padding: 20px 14px 88px;
+        padding: 16px 12px 96px;
       }
-      .content-card { padding: 22px 18px; }
-      .nav-unit-badge { display: none; }
-      .bottom-nav {
+      .bottom-bar {
         left: 0;
         padding: 0 14px;
       }
-      .btn-nav-next {
-        width: 100%;
-        text-align: center;
+      .content-card {
+        padding: 20px 18px;
+      }
+      .intro-card {
+        padding: 24px 18px;
+      }
+      .intro-title {
+        font-size: 1.42rem;
+      }
+      .step-heading {
+        font-size: 1.2rem;
+      }
+      .nav-left, .nav-right {
+        min-width: auto;
+      }
+      .judge-buttons {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
-<body>
+<body class="mode-intro">
 
-  <!-- 上部固定ヘッダー -->
-  <nav class="global-nav">
+  <!-- 🌐 上部固定ナビ -->
+  <header class="global-nav">
     <div class="nav-left">
-      <button class="btn-step-menu" onclick="openStepSidebar()">☰ ステップ</button>
-      <div class="nav-unit-title">
-        <span class="nav-unit-badge">解析学Ⅰ / 1-1</span>極限と挟み撃ちの原理
+      <button type="button" class="btn-menu-toggle" onclick="toggleSidebar()">☰ ステップ</button>
+    </div>
+    <div class="nav-title">1-1 数列の極限と実数の連続性</div>
+    <div class="nav-right">
+      <a href="index.html" class="btn-abort">✕ 学習を中断</a>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       🚀 導入画面（スタート画面）
+       ========================================== -->
+  <main class="intro-wrapper" id="introScreen">
+    <div class="intro-card">
+      <div class="intro-badges">
+        <span class="badge-subject">解析学Ⅰ</span>
+        <span class="badge-unit">1章 極限 / 1-1</span>
+      </div>
+
+      <h1 class="intro-title">数列の極限と実数の連続性</h1>
+
+      <div class="intro-block">
+        <h2 class="intro-block-title">💡 なぜこの単元が重要なのか？</h2>
+        <p>
+          微分・積分・テイラー展開・広義積分など、解析学のあらゆる計算と理論は<strong>「極限」</strong>を土台にしています。大学数学では、単に極限値を計算するだけでなく、「直接計算できない極限を不等式で求める方法（<strong>挟み撃ちの原理</strong>）」や、「極限値そのものが存在する理由（<strong>実数の連続性</strong>）」を押さえることが最初のステップになります。
+        </p>
+      </div>
+
+      <div class="goal-box">
+        <div class="goal-box-title">🎯 この単元のゴール</div>
+        <ul>
+          <li>数列の収束・発散・振動を正しく区別できる</li>
+          <li>極限の四則演算と、不定形の基本的な対処法を使える</li>
+          <li>挟み撃ちの原理を用いて、数列の極限を求められる</li>
+          <li>数列の単調性・有界性・実数の連続性を理解し、自然対数の底 $e$ の定義と計算ができる</li>
+        </ul>
+      </div>
+
+      <div class="intro-meta-bar">
+        <span>構成：基本概念 3 ／ 例題 4 ／ 演習 8（全15ステップ）</span>
+        <span class="intro-progress-pill" id="introProgressText">進捗：0 / 15 完了</span>
+      </div>
+
+      <div class="intro-actions">
+        <button type="button" class="btn-start-main" id="btnStartMain" onclick="startLesson(false)">▶ 学習をスタート</button>
+        <button type="button" class="btn-start-sub" id="btnStartFromBeginning" onclick="startLesson(true)" style="display:none;">最初からやり直す（Step 1へ）</button>
       </div>
     </div>
-    <a href="index.html" class="btn-abort">✕ 学習を中断</a>
-  </nav>
+  </main>
 
-  <div class="overlay" id="overlay" onclick="closeStepSidebar()"></div>
+  <!-- ==========================================
+       📚 学習画面（左サイドバー + メイン + 下部バー）
+       ========================================== -->
+  <div class="study-layout" id="studyLayout">
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 
-  <div class="app-layout">
-    <!-- 左バー：この項目内のステップ一覧 -->
-    <aside class="step-sidebar" id="stepSidebar">
-      <div class="sidebar-head">
-        <span class="sidebar-head-title">学習ステップ</span>
-        <button class="sidebar-close-btn" onclick="closeStepSidebar()">×</button>
+    <!-- 左サイドバー -->
+    <aside class="step-sidebar" id="stepSidebar" aria-label="学習ステップ一覧">
+      <div class="sidebar-progress-box">
+        <div class="sidebar-progress-top">
+          <span>この単元の進捗</span>
+          <span id="sidebarProgressText">0 / 15</span>
+        </div>
+        <div class="sidebar-progress-bar">
+          <div class="sidebar-progress-fill" id="sidebarProgressFill"></div>
+        </div>
       </div>
 
-      <div class="step-group-label">① 基本概念</div>
-      <ul class="step-nav-list">
-        <li>
-          <button class="step-nav-item" data-step="0" onclick="goToStep(0)">
-            <span class="step-status-icon" id="nav-icon-lecture">☐</span>
-            <span class="step-name">重要性と基本概念</span>
-          </button>
-        </li>
-      </ul>
+      <button type="button" class="sidebar-intro-btn" onclick="showIntro()">📌 単元の概要・ゴールを見る</button>
 
-      <div class="step-group-label">② 例題と解説</div>
-      <ul class="step-nav-list">
-        <li>
-          <button class="step-nav-item" data-step="1" onclick="goToStep(1)">
-            <span class="step-status-icon" id="nav-icon-ex1">☐</span>
-            <span class="step-name">例題 1：三角関数の振動</span>
-          </button>
-        </li>
-        <li>
-          <button class="step-nav-item" data-step="2" onclick="goToStep(2)">
-            <span class="step-status-icon" id="nav-icon-ex2">☐</span>
-            <span class="step-name">例題 2：n乗根の極限</span>
-          </button>
-        </li>
-      </ul>
+      <div class="sidebar-group-label">📖 講義と例題</div>
+      <ul class="step-nav-list" id="navListLearn"></ul>
 
-      <div class="step-group-label">③ 演習問題</div>
-      <ul class="step-nav-list">
-        <li>
-          <button class="step-nav-item" data-step="3" onclick="goToStep(3)">
-            <span class="step-status-icon" id="nav-icon-q1">☐</span>
-            <span class="step-name">演習 1（基本）</span>
-          </button>
-        </li>
-        <li>
-          <button class="step-nav-item" data-step="4" onclick="goToStep(4)">
-            <span class="step-status-icon" id="nav-icon-q2">☐</span>
-            <span class="step-name">演習 2（ガウス記号）</span>
-          </button>
-        </li>
-        <li>
-          <button class="step-nav-item" data-step="5" onclick="goToStep(5)">
-            <span class="step-status-icon" id="nav-icon-q3">☐</span>
-            <span class="step-name">演習 3（和の評価）</span>
-          </button>
-        </li>
-        <li>
-          <button class="step-nav-item" data-step="6" onclick="goToStep(6)">
-            <span class="step-status-icon" id="nav-icon-q4">☐</span>
-            <span class="step-name">演習 4（指数と階乗）</span>
-          </button>
-        </li>
-      </ul>
-
-      <div class="sidebar-footer-actions">
-        <button class="btn-reset-quiz" onclick="resetQuizResults()">演習の記録をリセット</button>
-      </div>
+      <div class="sidebar-group-label">✏️ 演習問題（全8問）</div>
+      <ul class="step-nav-list" id="navListExercise"></ul>
     </aside>
 
-    <!-- メイン学習エリア -->
-    <main class="main-area">
-      <div class="main-inner">
+    <!-- メインコンテンツ -->
+    <main class="study-main">
+      <div class="study-inner">
 
-        <!-- ==========================================
-             Step 0：基本概念
-             ========================================== -->
-        <section class="step-panel" id="step-0">
+        <!-- Step 1: 基本概念① -->
+        <section class="step-panel" id="panel-c1">
           <div class="content-card">
-            <div class="step-header-meta">
-              <span class="problem-badge lecture">① 基本概念</span>
-              <span class="step-counter">ステップ 1 / 7</span>
+            <div class="step-header">
+              <span class="step-type-badge badge-concept">Step 1 / 15 ｜ 基本概念①</span>
+              <h1 class="step-heading">数列の収束・発散・振動と極限の性質</h1>
             </div>
 
-            <h2 class="section-title">1. なぜ「極限」と「挟み撃ちの原理」が重要なのか？</h2>
+            <h2 class="sub-title">1. 数列の収束・発散・振動</h2>
             <p>
-              微分・積分・テイラー展開・広義積分・微分方程式など、大学数学（解析学）のあらゆる概念は<strong>「極限」</strong>という土台の上に成り立っています。
+              自然数 $n = 1, 2, 3, \dots$ に対して実数 $a_n$ が1つずつ定まるとき、これを<strong>数列</strong>といい $\{a_n\}$ と表します。$n$ を限りなく大きくしたときの $a_n$ の振る舞いは、次の3つに分かれます。
             </p>
-            <p>
-              大学で解く計算問題は、単純に値を代入するだけでは求まらない<strong>不定形</strong>（$\frac{0}{0}$ や $\frac{\infty}{\infty}$、$\infty - \infty$ など）や、$\sin\frac{1}{x}$ のように激しく振動して直接極限が追えない関数が頻出します。そのような複雑な式を「わかりやすい2つの式で上下から挟んで評価する」ための最強の道具が<strong>挟み撃ちの原理</strong>です。
-            </p>
+            <ul>
+              <li>
+                <strong>収束</strong>：$a_n$ が一定の有限な実数 $\alpha$ に限りなく近づくとき、数列 $\{a_n\}$ は $\alpha$ に<strong>収束する</strong>といい、
+                <div class="math-scroll">$$\lim_{n \to \infty} a_n = \alpha \quad \text{または} \quad a_n \to \alpha \ \ (n \to \infty)$$</div>
+                と表します。この $\alpha$ を数列 $\{a_n\}$ の<strong>極限（極限値）</strong>といいます。
+              </li>
+              <li>
+                <strong>発散</strong>：
+                <ul>
+                  <li>$a_n$ が限りなく大きくなるとき、<strong>正の無限大に発散する</strong>といい、$\lim_{n \to \infty} a_n = +\infty$（または $\infty$）と書きます。</li>
+                  <li>$a_n$ が負の方向に限りなく大きくなるとき、<strong>負の無限大に発散する</strong>といい、$\lim_{n \to \infty} a_n = -\infty$ と書きます。</li>
+                </ul>
+              </li>
+              <li>
+                <strong>振動</strong>：収束もせず、$+\infty$ にも $-\infty$ にも発散しないとき、<strong>振動する</strong>といいます（例：$a_n = (-1)^n$、$a_n = \cos n$）。
+              </li>
+            </ul>
 
-            <div class="goal-box">
-              <div class="goal-box-title">🎯 この項目で理解すべきこと</div>
-              <ul>
-                <li>極限の基本的な性質（四則演算が成り立つ条件）を確認する</li>
-                <li><strong>挟み撃ちの原理</strong>（数列・関数）の主張と使いどころを説明できる</li>
-                <li>三角関数・最大項・ガウス記号などを使った典型的な不等式評価を自力で立てられる</li>
-              </ul>
-            </div>
-
-            <h2 class="section-title">2. 極限の基本概念</h2>
-            <p>
-              関数 $f(x)$ において、$x$ が $a$ と異なる値をとりながら $a$ に限りなく近づくとき、$f(x)$ の値が一定の値 $\alpha$ に限りなく近づくならば、これを
-            </p>
-            <div class="math-scroll">
-              $$\lim_{x \to a} f(x) = \alpha$$
-            </div>
-            <p>
-              と書き、$f(x)$ は $\alpha$ に<strong>収束する</strong>といいます。数列 $\{a_n\}$ についても同様に、$n$ を限りなく大きくしたとき $a_n$ が $\alpha$ に近づくことを $\lim_{n \to \infty} a_n = \alpha$ と表します。
-            </p>
-
+            <h2 class="sub-title">2. 極限の四則演算</h2>
             <div class="theorem-box">
-              <div class="theorem-title">📘 極限の四則演算（収束する場合）</div>
+              <div class="theorem-title">📘 極限の四則演算</div>
               <p>
-                $\lim_{x \to a} f(x) = \alpha$、$\lim_{x \to a} g(x) = \beta$ がともに<strong>有限の値として存在する（収束する）</strong>とき、次が成り立ちます。
+                2つの数列 $\{a_n\}, \{b_n\}$ がともに収束し、$\lim_{n \to \infty} a_n = \alpha$、$\lim_{n \to \infty} b_n = \beta$ とするとき、次が成り立ちます。
               </p>
               <div class="math-scroll">
-                $$\lim_{x \to a} \{ k f(x) + l g(x) \} = k\alpha + l\beta \quad (k, l \text{ は定数})$$
-                $$\lim_{x \to a} f(x)g(x) = \alpha\beta, \qquad \lim_{x \to a} \frac{f(x)}{g(x)} = \frac{\alpha}{\beta} \quad (\text{ただし } \beta \neq 0)$$
+                $$\lim_{n \to \infty} (k a_n + l b_n) = k\alpha + l\beta \quad (k, l \text{ は定数})$$
+                $$\lim_{n \to \infty} a_n b_n = \alpha \beta, \qquad \lim_{n \to \infty} \frac{a_n}{b_n} = \frac{\alpha}{\beta} \quad (\text{ただし } \beta \neq 0)$$
               </div>
             </div>
 
-            <h2 class="section-title">3. 挟み撃ちの原理（Squeeze Theorem）</h2>
+            <h2 class="sub-title">3. 不定形とその対処法</h2>
             <p>
-              直接は極限を求めにくい数列や関数でも、それより「小さいもの」と「大きいもの」が同じ値に収束すれば、間に挟まれたものも同じ値に収束せざるを得ません。
+              極限の四則演算は、<strong>それぞれの数列が有限の値に収束するとき</strong>にだけ使えます。$n \to \infty$ をそのまま当てはめたときに、
+            </p>
+            <div class="math-scroll">
+              $$\frac{\infty}{\infty}, \qquad \infty - \infty, \qquad 0 \times \infty, \qquad \frac{0}{0}$$
+            </div>
+            <p>
+              のような形になる場合、これだけでは極限値が1つに決まりません。このような形を<strong>不定形</strong>といいます。
+            </p>
+
+            <div class="tip-box">
+              <div class="tip-title">💡 不定形の基本対処法</div>
+              <p>不定形に出会ったら、四則演算が使える形（$\dfrac{1}{n} \to 0$ や $|r| < 1$ のとき $r^n \to 0$ が現れる形）に式変形するのが基本です。</p>
+              <ul>
+                <li><strong>$\dfrac{\infty}{\infty}$ 型（分数式）</strong>：分母で最も次数の高い項（または最も成長が速い項）で分子・分母を割る。</li>
+                <li><strong>$\infty - \infty$ 型（根号の差など）</strong>：分子を有理化して $\dfrac{\infty}{\infty}$ 型に持ち込み、最高次の項で割る（多項式なら最高次の項でくくる）。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 2: 例題1 -->
+        <section class="step-panel" id="panel-e1">
+          <div class="content-card">
+            <div class="step-header">
+              <span class="step-type-badge badge-example">Step 2 / 15 ｜ 例題 1</span>
+              <h1 class="step-heading">不定形の極限計算</h1>
+            </div>
+
+            <div class="problem-statement">
+              次の数列 $\{a_n\}$ の極限を求めよ。
+              <div class="math-scroll">
+                $$(1)\ a_n = \frac{2n^2 + 3n - 1}{n^2 + 4} \qquad\qquad (2)\ a_n = \sqrt{n^2 + 2n} - n$$
+              </div>
+            </div>
+
+            <details class="fold-box hint-box">
+              <summary>💡 考え方のヒント</summary>
+              <div class="fold-body">
+                <p>(1) は $\dfrac{\infty}{\infty}$ 型なので、分母の最高次 $n^2$ で分子・分母を割ります。</p>
+                <p>(2) は $\infty - \infty$ 型なので、$\sqrt{n^2 + 2n} + n$ を分子・分母に掛けて有理化しましょう。</p>
+              </div>
+            </details>
+
+            <details class="fold-box solution-box">
+              <summary>📘 解答・解説を見る</summary>
+              <div class="fold-body">
+                <p><strong>(1)</strong> 分子・分母を $n^2$ で割ると、</p>
+                <div class="math-scroll">
+                  $$a_n = \frac{2 + \frac{3}{n} - \frac{1}{n^2}}{1 + \frac{4}{n^2}}$$
+                </div>
+                <p>よって、</p>
+                <div class="math-scroll">
+                  $$\lim_{n \to \infty} a_n = \frac{2 + 0 - 0}{1 + 0} = 2$$
+                </div>
+
+                <p><strong>(2)</strong> 分子を有理化してから、分子・分母を $n$（$= \sqrt{n^2}$）で割ると、</p>
+                <div class="math-scroll">
+                  $$a_n = \frac{(n^2 + 2n) - n^2}{\sqrt{n^2 + 2n} + n} = \frac{2n}{\sqrt{n^2 + 2n} + n} = \frac{2}{\sqrt{1 + \frac{2}{n}} + 1}$$
+                </div>
+                <p>よって、</p>
+                <div class="math-scroll">
+                  $$\lim_{n \to \infty} a_n = \frac{2}{\sqrt{1 + 0} + 1} = 1$$
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- Step 3: 基本概念② -->
+        <section class="step-panel" id="panel-c2">
+          <div class="content-card">
+            <div class="step-header">
+              <span class="step-type-badge badge-concept">Step 3 / 15 ｜ 基本概念②</span>
+              <h1 class="step-heading">挟み撃ちの原理</h1>
+            </div>
+
+            <p>
+              $\cos n$ や $(-1)^n$ のように振動する項が含まれていると、式変形だけでは直接極限を求められません。そのようなとき、上下から同じ値に収束する2つの数列で挟んで極限を決定するのが<strong>挟み撃ちの原理</strong>です。
             </p>
 
             <div class="theorem-box">
-              <div class="theorem-title">📘 定理：挟み撃ちの原理</div>
-              <p><strong>【数列の場合】</strong><br>
-                ある番号以降のすべての自然数 $n$ に対して $a_n \le b_n \le c_n$ が成り立ち、かつ
-                $$\lim_{n \to \infty} a_n = \lim_{n \to \infty} c_n = \alpha$$
-                であるならば、$\lim_{n \to \infty} b_n = \alpha$ である。
+              <div class="theorem-title">📘 定理（挟み撃ちの原理）</div>
+              <p>
+                すべての自然数 $n$ に対して $a_n \le b_n \le c_n$ が成り立ち、かつ
               </p>
-              <p style="margin-bottom:0;"><strong>【関数の場合】</strong><br>
-                $a$ の十分近く（$x \neq a$）で常に $f(x) \le g(x) \le h(x)$ が成り立ち、かつ
-                $$\lim_{x \to a} f(x) = \lim_{x \to a} h(x) = \alpha$$
-                であるならば、$\lim_{x \to a} g(x) = \alpha$ である。
+              <div class="math-scroll">
+                $$\lim_{n \to \infty} a_n = \lim_{n \to \infty} c_n = \alpha$$
+              </div>
+              <p style="margin-bottom: 0;">
+                であるならば、数列 $\{b_n\}$ も収束し、$\lim_{n \to \infty} b_n = \alpha$ である。
               </p>
             </div>
 
             <div class="tip-box">
-              <div class="tip-title">💡 実戦でよく使う「不等式評価」の定番パターン</div>
-              <ul style="margin-bottom:0;">
-                <li><strong>三角関数の有界性：</strong> $-1 \le \sin\theta \le 1$、$-1 \le \cos\theta \le 1$</li>
-                <li><strong>ガウス記号（床関数）：</strong> $x - 1 < [x] \le x$</li>
-                <li><strong>和の最大・最小評価：</strong> 項数が $n$ 個の和なら、$(\text{最小の項}) \times n \le \text{和} \le (\text{最大の項}) \times n$</li>
+              <div class="tip-title">💡 よく使う不等式の定番</div>
+              <ul style="margin-bottom: 0;">
+                <li><strong>三角関数の有界性</strong>：$-1 \le \sin \theta \le 1$、$-1 \le \cos \theta \le 1$</li>
+                <li><strong>符号の交互変化</strong>：$-1 \le (-1)^n \le 1$</li>
               </ul>
             </div>
+          </div>
+        </section>
 
-            <div class="complete-box">
-              <div class="complete-box-text">挟み撃ちの原理の考え方がなんとなく分かったらチェックして例題へ進もう！</div>
-              <button class="btn-complete" id="btn-complete-lecture" onclick="toggleLectureComplete()">
-                ☐ このページをなんとなく理解した！
-              </button>
+        <!-- Step 4: 例題2 -->
+        <section class="step-panel" id="panel-e2">
+          <div class="content-card">
+            <div class="step-header">
+              <span class="step-type-badge badge-example">Step 4 / 15 ｜ 例題 2</span>
+              <h1 class="step-heading">挟み撃ちの原理</h1>
+            </div>
+
+            <div class="problem-statement">
+              $a_n = \dfrac{\cos n}{n}$ とするとき、数列 $\{a_n\}$ の極限を求めよ。
+            </div>
+
+            <details class="fold-box hint-box">
+              <summary>💡 考え方のヒント</summary>
+              <div class="fold-body">
+                <p>分子の $\cos n$ は振動して極限を持ちませんが、常に $-1$ 以上 $1$ 以下に収まっています。この不等式から出発しましょう。</p>
+              </div>
+            </details>
+
+            <details class="fold-box solution-box">
+              <summary>📘 解答・解説を見る</summary>
+              <div class="fold-body">
+                <p>すべての自然数 $n$ に対して、</p>
+                <div class="math-scroll">$$-1 \le \cos n \le 1$$</div>
+                <p>が成り立つ。$n > 0$ より各辺を $n$ で割ると、</p>
+                <div class="math-scroll">$$-\frac{1}{n} \le a_n \le \frac{1}{n}$$</div>
+                <p>ここで、両端の極限は</p>
+                <div class="math-scroll">$$\lim_{n \to \infty} \left(-\frac{1}{n}\right) = 0, \qquad \lim_{n \to \infty} \frac{1}{n} = 0$$</div>
+                <p>であるから、挟み撃ちの原理より、</p>
+                <div class="math-scroll">$$\lim_{n \to \infty} a_n = 0$$</div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- Step 5: 基本概念③ -->
+        <section class="step-panel" id="panel-c3">
+          <div class="content-card">
+            <div class="step-header">
+              <span class="step-type-badge badge-concept">Step 5 / 15 ｜ 基本概念③</span>
+              <h1 class="step-heading">数列の単調性・有界性と実数の連続性</h1>
+            </div>
+
+            <p>
+              極限の値がすぐには予想できない数列でも、「増え続けるか／減り続けるか（<strong>単調性</strong>）」と「上限や下限があるか（<strong>有界性</strong>）」を調べることで、収束するかどうかを判定できます。
+            </p>
+
+            <h2 class="sub-title">1. 数列の単調性</h2>
+            <ul>
+              <li>すべての自然数 $n$ で $a_n \le a_{n+1}$ が成り立つとき、$\{a_n\}$ は<strong>単調増加</strong>であるという（$a_n < a_{n+1}$ なら<strong>狭義単調増加</strong>）。</li>
+              <li>すべての自然数 $n$ で $a_n \ge a_{n+1}$ が成り立つとき、$\{a_n\}$ は<strong>単調減少</strong>であるという（$a_n > a_{n+1}$ なら<strong>狭義単調減少</strong>）。</li>
+            </ul>
+
+            <h2 class="sub-title">2. 数列の有界性</h2>
+            <ul>
+              <li>ある実数 $M$ が存在して、すべての自然数 $n$ で $a_n \le M$ が成り立つとき、$\{a_n\}$ は<strong>上に有界</strong>であるという（この $M$ を<strong>上界</strong>という）。</li>
+              <li>ある実数 $m$ が存在して、すべての自然数 $n$ で $m \le a_n$ が成り立つとき、$\{a_n\}$ は<strong>下に有界</strong>であるという（この $m$ を<strong>下界</strong>という）。</li>
+              <li>上にも下にも有界であるとき、単に<strong>有界</strong>であるという。</li>
+            </ul>
+
+            <h2 class="sub-title">3. 実数の連続性</h2>
+            <p>
+              「増え続けるのに、天井（上界）を突き破れない数列」は、ある実数に収束します。これは数直線上に一切の隙間（穴）がないという、実数ならではの性質です。
+            </p>
+
+            <div class="theorem-box">
+              <div class="theorem-title">📘 実数の連続性</div>
+              <ol style="margin-bottom: 0;">
+                <li><strong>上に有界な単調増加数列</strong>は<strong>ある実数に</strong>収束する。</li>
+                <li><strong>下に有界な単調減少数列</strong>は<strong>ある実数に</strong>収束する。</li>
+              </ol>
             </div>
           </div>
         </section>
 
-        <!-- ==========================================
-             Step 1：例題 1
-             ========================================== -->
-        <section class="step-panel" id="step-1">
+        <!-- Step 6: 例題3 -->
+        <section class="step-panel" id="panel-e3">
           <div class="content-card">
-            <div class="step-header-meta">
-              <span class="problem-badge">② 例題 1</span>
-              <span class="step-counter">ステップ 2 / 7</span>
+            <div class="step-header">
+              <span class="step-type-badge badge-example">Step 6 / 15 ｜ 例題 3</span>
+              <h1 class="step-heading">自然対数の底 $e$ の定義</h1>
             </div>
 
             <div class="problem-statement">
-              次の極限を求めよ。
-              <div class="math-scroll">
-                $$\lim_{x \to 0} x^2 \sin\left(\frac{1}{x}\right)$$
-              </div>
+              $a_n = \left(1 + \dfrac{1}{n}\right)^n$（$n = 1, 2, 3, \dots$）とするとき、数列 $\{a_n\}$ がある実数に収束することを示せ。
             </div>
 
-            <details class="hint-details">
-              <summary>💡 考え方のヒントを見る</summary>
-              <div class="hint-body">
+            <details class="fold-box hint-box">
+              <summary>💡 考え方のヒント</summary>
+              <div class="fold-body">
+                <p>実数の連続性を使うため、$a_n$ を二項定理で展開し、<strong>(1) 単調増加であること</strong>と <strong>(2) 上に有界であること</strong>の2つを示します。</p>
+              </div>
+            </details>
+
+            <details class="fold-box solution-box">
+              <summary>📘 解答・解説を見る</summary>
+              <div class="fold-body">
                 <p>
-                  $x \to 0$ のとき $\frac{1}{x} \to \pm\infty$ となるため、$\sin\left(\frac{1}{x}\right)$ は $-1$ と $1$ の間を激しく振動し、単独では収束しません。<br>
-                  そこで、三角関数の有界性 <strong>$-1 \le \sin\theta \le 1$</strong> の各辺に $x^2$（$> 0$）を掛けて、上下から挟んでみましょう。
+                  $n = 1, 2$ のとき $a_1 = 2$、$a_2 = \left(1 + \frac{1}{2}\right)^2 = \frac{9}{4} = 2.25$ なので $a_1 < a_2$ である。<br>
+                  $n \ge 2$ に対して、二項定理を用いて $a_n$ を展開すると、
+                </p>
+                <div class="math-scroll">
+                  $$a_n = \sum_{k=0}^{n} \binom{n}{k} \frac{1}{n^k} = 1 + n \cdot \frac{1}{n} + \sum_{k=2}^{n} \frac{n(n-1)\cdots(n-k+1)}{k!\, n^k}$$
+                </div>
+                <p>各項の分子を $n^k$ で割り振ると、</p>
+                <div class="math-scroll">
+                  $$a_n = 2 + \sum_{k=2}^{n} \frac{1}{k!} \left(1 - \frac{1}{n}\right)\left(1 - \frac{2}{n}\right)\cdots\left(1 - \frac{k-1}{n}\right)$$
+                </div>
+
+                <p><strong>(1) 単調増加であること</strong><br>
+                  $n$ を $n+1$ に増やすと、各 $k$（$2 \le k \le n$）に対して
+                </p>
+                <div class="math-scroll">
+                  $$0 < 1 - \frac{j}{n} < 1 - \frac{j}{n+1} \quad (j = 1, 2, \dots, k-1)$$
+                </div>
+                <p>
+                  となるため各項が大きくなり、さらに $k = n+1$ の正の項が1つ加わる。よって $a_n < a_{n+1}$ であり、$a_1 < a_2$ と合わせて $\{a_n\}$ は単調増加である。
+                </p>
+
+                <p><strong>(2) 上に有界であること</strong><br>
+                  $k \ge 2$ のとき $1 - \dfrac{j}{n} < 1$ であり、さらに $k! = 1 \cdot 2 \cdot 3 \cdots k \ge 2^{k-1}$ より $\dfrac{1}{k!} \le \dfrac{1}{2^{k-1}}$ が成り立つ。よって $n \ge 2$ で
+                </p>
+                <div class="math-scroll">
+                  $$a_n < 2 + \sum_{k=2}^{n} \frac{1}{k!} \le 2 + \sum_{k=2}^{n} \frac{1}{2^{k-1}}$$
+                </div>
+                <p>右辺の等比数列の和を計算すると、</p>
+                <div class="math-scroll">
+                  $$2 + \frac{\frac{1}{2}\left(1 - \frac{1}{2^{n-1}}\right)}{1 - \frac{1}{2}} = 2 + 1 - \frac{1}{2^{n-1}} < 3$$
+                </div>
+                <p>
+                  $a_1 = 2 < 3$ も成り立つため、すべての自然数 $n$ で $a_n < 3$ となり、$\{a_n\}$ は上に有界である。
+                </p>
+
+                <p>
+                  以上 (1), (2) と実数の連続性より、$\{a_n\}$ はある実数（$2$ と $3$ の間の値）に収束する。
                 </p>
               </div>
             </details>
 
-            <details class="solution-details">
-              <summary>解答・解説を見る</summary>
-              <div class="solution-body">
-                <p><strong>【解答】</strong><br>
-                  $x \neq 0$ であるすべての実数 $x$ に対して、
-                  $$-1 \le \sin\left(\frac{1}{x}\right) \le 1$$
-                  が成り立つ。$x^2 > 0$ より、各辺に $x^2$ を掛けても不等号の向きは変わらないため、
-                  $$-x^2 \le x^2 \sin\left(\frac{1}{x}\right) \le x^2$$
-                  ここで、両端の極限は
-                  $$\lim_{x \to 0} (-x^2) = 0, \qquad \lim_{x \to 0} x^2 = 0$$
-                  であるから、挟み撃ちの原理より、
-                  $$\lim_{x \to 0} x^2 \sin\left(\frac{1}{x}\right) = 0$$
-                </p>
+            <div class="def-box">
+              <div class="def-title">📗 自然対数の底 $e$ の定義</div>
+              <p>例題 3 で収束することが示された極限値を、自然対数の底 <strong>$e$</strong>（$e = 2.71828\dots$）と定義します。</p>
+              <div class="math-scroll" style="margin-bottom: 0;">
+                $$e = \lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n$$
               </div>
-            </details>
-
-            <div class="complete-box">
-              <div class="complete-box-text">例題 1 の解き方が理解できたらチェックして次へ進もう！</div>
-              <button class="btn-complete" id="btn-complete-ex1" onclick="toggleExampleComplete('ex1')">
-                ☐ 例題 1 を理解した！
-              </button>
             </div>
           </div>
         </section>
 
-        <!-- ==========================================
-             Step 2：例題 2
-             ========================================== -->
-        <section class="step-panel" id="step-2">
+        <!-- Step 7: 例題4 -->
+        <section class="step-panel" id="panel-e4">
           <div class="content-card">
-            <div class="step-header-meta">
-              <span class="problem-badge">② 例題 2</span>
-              <span class="step-counter">ステップ 3 / 7</span>
+            <div class="step-header">
+              <span class="step-type-badge badge-example">Step 7 / 15 ｜ 例題 4</span>
+              <h1 class="step-heading">$e$ の定義を使った極限計算</h1>
             </div>
 
             <div class="problem-statement">
-              次の数列の極限を求めよ。
-              <div class="math-scroll">
-                $$\lim_{n \to \infty} \sqrt[n]{2^n + 3^n}$$
-              </div>
+              $a_n = \left(1 + \dfrac{1}{2n}\right)^n$ とするとき、数列 $\{a_n\}$ の極限を求めよ。
             </div>
 
-            <details class="hint-details">
-              <summary>💡 考え方のヒントを見る</summary>
-              <div class="hint-body">
-                <p>
-                  $2^n + 3^n$ の中で最も成長が速い項は <strong>$3^n$</strong> です。<br>
-                  下からは「小さい項 $2^n$ を捨てたもの（$3^n$）」、上からは「すべての項を最大の項 $3^n$ で置き換えたもの（$3^n + 3^n = 2 \cdot 3^n$）」で挟み、各辺の $n$ 乗根をとってみましょう。
-                </p>
+            <details class="fold-box hint-box">
+              <summary>💡 考え方のヒント</summary>
+              <div class="fold-body">
+                <p>$e$ の定義 $\lim_{N \to \infty} \left(1 + \dfrac{1}{N}\right)^N = e$ が使えるように、$\dfrac{1}{2n}$ の分母と同じ「$2n$ 乗」を指数に作り出します。</p>
               </div>
             </details>
 
-            <details class="solution-details">
-              <summary>解答・解説を見る</summary>
-              <div class="solution-body">
-                <p><strong>【解答】</strong><br>
-                  すべての自然数 $n$ に対して、
-                  $$3^n < 2^n + 3^n < 3^n + 3^n = 2 \cdot 3^n$$
-                  が成り立つ。各辺の $n$ 乗根をとると、
-                  $$3 < \sqrt[n]{2^n + 3^n} < 3 \cdot 2^{\frac{1}{n}}$$
-                  ここで、$\lim_{n \to \infty} \frac{1}{n} = 0$ より $\lim_{n \to \infty} 2^{\frac{1}{n}} = 2^0 = 1$ であるから、右辺は
-                  $$\lim_{n \to \infty} \left(3 \cdot 2^{\frac{1}{n}}\right) = 3 \cdot 1 = 3$$
-                  に収束する。左辺も定数 $3$ であるため、挟み撃ちの原理より、
-                  $$\lim_{n \to \infty} \sqrt[n]{2^n + 3^n} = 3$$
-                </p>
+            <details class="fold-box solution-box">
+              <summary>📘 解答・解説を見る</summary>
+              <div class="fold-body">
+                <p>指数を $n = 2n \cdot \dfrac{1}{2}$ と書き換えると、</p>
+                <div class="math-scroll">
+                  $$a_n = \left\{ \left(1 + \frac{1}{2n}\right)^{2n} \right\}^{\frac{1}{2}}$$
+                </div>
+                <p>$n \to \infty$ のとき $2n \to \infty$ なので、$\lim_{n \to \infty} \left(1 + \dfrac{1}{2n}\right)^{2n} = e$ である。したがって、</p>
+                <div class="math-scroll">
+                  $$\lim_{n \to \infty} a_n = e^{\frac{1}{2}} = \sqrt{e}$$
+                </div>
               </div>
             </details>
-
-            <div class="complete-box">
-              <div class="complete-box-text">例題 2 の解き方が理解できたらチェックして演習に進もう！</div>
-              <button class="btn-complete" id="btn-complete-ex2" onclick="toggleExampleComplete('ex2')">
-                ☐ 例題 2 を理解した！
-              </button>
-            </div>
           </div>
         </section>
 
-        <!-- ==========================================
-             Step 3：演習 1
-             ========================================== -->
-        <section class="step-panel" id="step-3" data-qid="q1">
+        <!-- Step 8: 問1 -->
+        <section class="step-panel" id="panel-q1">
           <div class="content-card">
-            <div class="step-header-meta">
-              <div>
-                <span class="problem-badge exercise">③ 演習 1（基本）</span>
-                <span class="status-pill" id="status-q1"></span>
-              </div>
-              <span class="step-counter">ステップ 4 / 7</span>
+            <div class="step-header">
+              <span class="step-type-badge badge-exercise">Step 8 / 15 ｜ 演習 問 1</span>
+              <h1 class="step-heading">不定形：分数指数を含む分数式</h1>
             </div>
 
             <div class="problem-statement">
-              次の極限を求めよ。
-              <div class="math-scroll">
-                $$\lim_{n \to \infty} \frac{\cos n}{n}$$
-              </div>
+              $a_n = \dfrac{3n^{\frac{3}{2}} - n + 2}{2n^{\frac{3}{2}} + 5\sqrt{n}}$ とするとき、数列 $\{a_n\}$ の極限を求めよ。
             </div>
 
-            <details class="hint-details">
-              <summary>💡 考え方のヒントを見る</summary>
-              <div class="hint-body">
-                <p>
-                  $n \to \infty$ のとき分子の $\cos n$ は振動して収束しません。三角関数の有界性 <strong>$-1 \le \cos n \le 1$</strong> の各辺を $n$（$> 0$）で割って、上下から挟んでみましょう。
-                </p>
+            <details class="fold-box hint-box">
+              <summary>💡 ヒントを見る</summary>
+              <div class="fold-body">
+                <p>$\dfrac{\infty}{\infty}$ 型です。分母で最も次数の高い $n^{\frac{3}{2}}$ で分子・分母を割りましょう（$\sqrt{n} = n^{\frac{1}{2}}$ なので、$\dfrac{\sqrt{n}}{n^{\frac{3}{2}}} = \dfrac{1}{n}$ となります）。</p>
               </div>
             </details>
 
-            <details class="solution-details">
-              <summary>解答・解説を見る</summary>
-              <div class="solution-body">
-                <p>
-                  すべての自然数 $n$ に対して $-1 \le \cos n \le 1$ が成り立つ。$n > 0$ で各辺を割ると、
-                  $$-\frac{1}{n} \le \frac{\cos n}{n} \le \frac{1}{n}$$
-                  $\lim_{n \to \infty} \left(-\frac{1}{n}\right) = 0$、$\lim_{n \to \infty} \frac{1}{n} = 0$ より、挟み撃ちの原理から
-                  $$\lim_{n \to \infty} \frac{\cos n}{n} = 0$$
-                </p>
+            <details class="fold-box solution-box">
+              <summary>📘 解答・解説を見る</summary>
+              <div class="fold-body">
+                <p>分子・分母を $n^{\frac{3}{2}}$ で割ると、</p>
+                <div class="math-scroll">
+                  $$a_n = \frac{3 - \frac{1}{\sqrt{n}} + \frac{2}{n^{\frac{3}{2}}}}{2 + \frac{5}{n}}$$
+                </div>
+                <p>$n \to \infty$ のとき $\dfrac{1}{\sqrt{n}} \to 0$、$\dfrac{2}{n^{\frac{3}{2}}} \to 0$、$\dfrac{5}{n} \to 0$ であるから、</p>
+                <div class="math-scroll">
+                  $$\lim_{n \to \infty} a_n = \frac{3 - 0 + 0}{2 + 0} = \frac{3}{2}$$
+                </div>
               </div>
             </details>
 
-            <div class="judge-box">
-              <div class="judge-label">結果を記録しよう</div>
+            <div class="judge-area">
+              <div class="judge-label">
+                <span>自己採点を記録する</span>
+                <span class="judge-status-pill" id="pill-q1">未記録</span>
+              </div>
               <div class="judge-buttons">
-                <button class="btn-judge btn-correct" onclick="recordResult('q1', 'correct')">⭕ 正解した</button>
-                <button class="btn-judge btn-wrong" onclick="recordResult('q1', 'wrong')">❌ 不正解（要復習）</button>
+                <button type="button" class="btn-judge btn-correct" id="btn-correct-q1" onclick="recordQuiz('q1', 'correct')">⭕ 正解した</button>
+                <button type="button" class="btn-judge btn-wrong" id="btn-wrong-q1" onclick="recordQuiz('q1', 'wrong')">❌ 不正解（要復習）</button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ==========================================
-             Step 4：演習 2
-             ========================================== -->
-        <section class="step-panel" id="step-4" data-qid="q2">
+        <!-- Step 9: 問2 -->
+        <section class="step-panel" id="panel-q2">
           <div class="content-card">
-            <div class="step-header-meta">
-              <div>
-                <span class="problem-badge exercise">③ 演習 2（ガウス記号）</span>
-                <span class="status-pill" id="status-q2"></span>
-              </div>
-              <span class="step-counter">ステップ 5 / 7</span>
+            <div class="step-header">
+              <span class="step-type-badge badge-exercise">Step 9 / 15 ｜ 演習 問 2</span>
+              <h1 class="step-heading">不定形：指数を含む分数式</h1>
             </div>
 
             <div class="problem-statement">
-              実数 $x$ を超えない最大の整数を $[x]$ と表すとき、次の極限を求めよ。
-              <div class="math-scroll">
-                $$\lim_{x \to \infty} \frac{[x]}{x}$$
-              </div>
+              $a_n = \dfrac{3^{n+1} + 2^{n+1}}{3^n + 2^n}$ とするとき、数列 $\{a_n\}$ の極限を求めよ。
             </div>
 
-            <details class="hint-details">
-              <summary>💡 考え方のヒントを見る</summary>
-              <div class="hint-body">
-                <p>
-                  ガウス記号の基本不等式 <strong>$x - 1 < [x] \le x$</strong> を使います。$x > 0$ のとき、この不等式の各辺を $x$ で割ってみましょう。
-                </p>
+            <details class="fold-box hint-box">
+              <summary>💡 ヒントを見る</summary>
+              <div class="fold-body">
+                <p>$\dfrac{\infty}{\infty}$ 型です。分母で最も大きくなる項 $3^n$ で分子・分母を割り、$\left(\dfrac{2}{3}\right)^n \to 0$ を利用します。</p>
               </div>
             </details>
 
-            <details class="solution-details">
-              <summary>解答・解説を見る</summary>
-              <div class="solution-body">
-                <p>
-                  ガウス記号の定義より、任意の実数 $x$ に対して
-                  $$x - 1 < [x] \le x$$
-                  が成り立つ。$x > 0$ のとき各辺を $x$ で割ると、
-                  $$1 - \frac{1}{x} < \frac{[x]}{x} \le 1$$
-                  $\lim_{x \to \infty} \left(1 - \frac{1}{x}\right) = 1$ であり右辺も $1$ なので、挟み撃ちの原理より、
-                  $$\lim_{x \to \infty} \frac{[x]}{x} = 1$$
-                </p>
+            <details class="fold-box solution-box">
+              <summary>📘 解答・解説を見る</summary>
+              <div class="fold-body">
+                <p>分子・分母を $3^n$ で割ると、</p>
+                <div class="math-scroll">
+                  $$a_n = \frac{3 + 2\left(\frac{2}{3}\right)^n}{1 + \left(\frac{2}{3}\right)^n}$$
+                </div>
+                <p>$\left|\dfrac{2}{3}\right| < 1$ より $\lim_{n \to \infty} \left(\dfrac{2}{3}\right)^n = 0$ であるから、</p>
+                <div class="math-scroll">
+                  $$\lim_{n \to \infty} a_n = \frac{3 + 2 \cdot 0}{1 + 0} = 3$$
+                </div>
               </div>
             </details>
 
-            <div class="judge-box">
-              <div class="judge-label">結果を記録しよう</div>
+            <div class="judge-area">
+              <div class="judge-label">
+                <span>自己採点を記録する</span>
+                <span class="judge-status-pill" id="pill-q2">未記録</span>
+              </div>
               <div class="judge-buttons">
-                <button class="btn-judge btn-correct" onclick="recordResult('q2', 'correct')">⭕ 正解した</button>
-                <button class="btn-judge btn-wrong" onclick="recordResult('q2', 'wrong')">❌ 不正解（要復習）</button>
+                <button type="button" class="btn-judge btn-correct" id="btn-correct-q2" onclick="recordQuiz('q2', 'correct')">⭕ 正解した</button>
+                <button type="button" class="btn-judge btn-wrong" id="btn-wrong-q2" onclick="recordQuiz('q2', 'wrong')">❌ 不正解（要復習）</button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ==========================================
-             Step 5：演習 3
-             ========================================== -->
-        <section class="step-panel" id="step-5" data-qid="q3">
+        <!-- Step 10: 問3 -->
+        <section class="step-panel" id="panel-q3">
           <div class="content-card">
-            <div class="step-header-meta">
-              <div>
-                <span class="problem-badge exercise">③ 演習 3（和の評価・院試頻出）</span>
-                <span class="status-pill" id="status-q3"></span>
-              </div>
-              <span class="step-counter">ステップ 6 / 7</span>
+            <div class="step-header">
+              <span class="step-type-badge badge-exercise">Step 10 / 15 ｜ 演習 問 3</span>
+              <h1 class="step-heading">不定形：根号の差</h1>
             </div>
 
             <div class="problem-statement">
-              次の極限を求めよ。
-              <div class="math-scroll">
-                $$\lim_{n \to \infty} \left( \frac{1}{\sqrt{n^2+1}} + \frac{1}{\sqrt{n^2+2}} + \dots + \frac{1}{\sqrt{n^2+n}} \right)$$
-              </div>
+              $a_n = \sqrt{n}\left(\sqrt{n + 4} - \sqrt{n}\right)$ とするとき、数列 $\{a_n\}$ の極限を求めよ。
             </div>
 
-            <details class="hint-details">
-              <summary>💡 考え方のヒントを見る</summary>
-              <div class="hint-body">
-                <p>
-                  項数が全部で <strong>$n$ 個</strong> ある和なので、定番パターンの
-                  $$(\text{最小の項}) \times n \le \text{和} \le (\text{最大の項}) \times n$$
-                  を使います。$n$ 個の分数のうち「分母が一番大きい項（最小）」と「分母が一番小さい項（最大）」をそれぞれ見つけて挟んでみましょう。
-                </p>
+            <details class="fold-box hint-box">
+              <summary>💡 ヒントを見る</summary>
+              <div class="fold-body">
+                <p>$\sqrt{n + 4} - \sqrt{n}$ の部分を有理化して分数に直してから、分子・分母を $\sqrt{n}$ で割りましょう。</p>
               </div>
             </details>
 
-            <details class="solution-details">
-              <summary>解答・解説を見る</summary>
-              <div class="solution-body">
-                <p>
-                  括弧内の和を $S_n$ とおく。各項は全部で $n$ 個あり、分母が一番大きい最後の項 $\frac{1}{\sqrt{n^2+n}}$ が最小、分母が一番小さい最初の項 $\frac{1}{\sqrt{n^2+1}}$ が最大である。
-                </p>
-                <p>
-                  したがって、すべての項を最小の項または最大の項で置き換えることで次が成り立つ。
-                  $$\frac{n}{\sqrt{n^2+n}} \le S_n \le \frac{n}{\sqrt{n^2+1}}$$
-                  ここで、左辺と右辺の分子・分母を $n$ で割ると、
-                  $$\lim_{n \to \infty} \frac{n}{\sqrt{n^2+n}} = \lim_{n \to \infty} \frac{1}{\sqrt{1 + \frac{1}{n}}} = 1$$
-                  $$\lim_{n \to \infty} \frac{n}{\sqrt{n^2+1}} = \lim_{n \to \infty} \frac{1}{\sqrt{1 + \frac{1}{n^2}}} = 1$$
-                  よって、挟み撃ちの原理より、
-                  $$\lim_{n \to \infty} S_n = 1$$
-                </p>
+            <details class="fold-box solution-box">
+              <summary>📘 解答・解説を見る</summary>
+              <div class="fold-body">
+                <p>分子を有理化すると、</p>
+                <div class="math-scroll">
+                  $$a_n = \frac{\sqrt{n}\left\{(n + 4) - n\right\}}{\sqrt{n + 4} + \sqrt{n}} = \frac{4\sqrt{n}}{\sqrt{n + 4} + \sqrt{n}}$$
+                </div>
+                <p>さらに分子・分母を $\sqrt{n}$ で割ると、</p>
+                <div class="math-scroll">
+                  $$a_n = \frac{4}{\sqrt{1 + \frac{4}{n}} + 1}$$
+                </div>
+                <p>よって、</p>
+                <div class="math-scroll">
+                  $$\lim_{n \to \infty} a_n = \frac{4}{\sqrt{1 + 0} + 1} = 2$$
+                </div>
               </div>
             </details>
 
-            <div class="judge-box">
-              <div class="judge-label">結果を記録しよう</div>
+            <div class="judge-area">
+              <div class="judge-label">
+                <span>自己採点を記録する</span>
+                <span class="judge-status-pill" id="pill-q3">未記録</span>
+              </div>
               <div class="judge-buttons">
-                <button class="btn-judge btn-correct" onclick="recordResult('q3', 'correct')">⭕ 正解した</button>
-                <button class="btn-judge btn-wrong" onclick="recordResult('q3', 'wrong')">❌ 不正解（要復習）</button>
+                <button type="button" class="btn-judge btn-correct" id="btn-correct-q3" onclick="recordQuiz('q3', 'correct')">⭕ 正解した</button>
+                <button type="button" class="btn-judge btn-wrong" id="btn-wrong-q3" onclick="recordQuiz('q3', 'wrong')">❌ 不正解（要復習）</button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ==========================================
-             Step 6：演習 4
-             ========================================== -->
-        <section class="step-panel" id="step-6" data-qid="q4">
+        <!-- Step 11: 問4 -->
+        <section class="step-panel" id="panel-q4">
           <div class="content-card">
-            <div class="step-header-meta">
-              <div>
-                <span class="problem-badge exercise">③ 演習 4（指数と階乗・発展）</span>
-                <span class="status-pill" id="status-q4"></span>
-              </div>
-              <span class="step-counter">ステップ 7 / 7</span>
+            <div class="step-header">
+              <span class="step-type-badge badge-exercise">Step 11 / 15 ｜ 演習 問 4</span>
+              <h1 class="step-heading">挟み撃ちの原理</h1>
             </div>
 
             <div class="problem-statement">
-              次の極限を求めよ。
-              <div class="math-scroll">
-                $$\lim_{n \to \infty} \frac{2^n}{n!}$$
-              </div>
+              $a_n = \dfrac{\sin n}{n + 1}$ とするとき、数列 $\{a_n\}$ の極限を求めよ。
             </div>
 
-            <details class="hint-details">
-              <summary>💡 考え方のヒントを見る</summary>
-              <div class="hint-body">
-                <p>
-                  $n \ge 3$ のとき、分母と分子を積の形に書き下すと
-                  $$\frac{2^n}{n!} = \frac{2}{1} \cdot \frac{2}{2} \cdot \frac{2}{3} \cdot \frac{2}{4} \cdots \frac{2}{n-1} \cdot \frac{2}{n}$$
-                  となります。真ん中の $\frac{2}{3}, \frac{2}{4}, \dots, \frac{2}{n-1}$ はすべて <strong>$1$ 以下</strong> なので、これらをすべて $1$ に置き換えると上からシンプルな式で押さえられます（下からは $0$ で挟めます）。
-                </p>
+            <details class="fold-box hint-box">
+              <summary>💡 ヒントを見る</summary>
+              <div class="fold-body">
+                <p>$-1 \le \sin n \le 1$ を使い、正の数 $n + 1$ で各辺を割りましょう。</p>
               </div>
             </details>
 
-            <details class="solution-details">
-              <summary>解答・解説を見る</summary>
-              <div class="solution-body">
-                <p>
-                  $n \ge 3$ のとき、分母と分子を積の形に書き下すと、
-                  $$\frac{2^n}{n!} = \frac{2}{1} \cdot \frac{2}{2} \cdot \underbrace{\frac{2}{3} \cdot \frac{2}{4} \cdots \frac{2}{n-1}}_{\text{すべて } 1 \text{ より小さい}} \cdot \frac{2}{n}$$
-                  途中の $\frac{2}{3}, \frac{2}{4}, \dots, \frac{2}{n-1}$ はすべて $1$ 以下なので、これらを $1$ で置き換えて上から評価すると、
-                  $$0 < \frac{2^n}{n!} \le 2 \cdot 1 \cdot 1 \cdot \frac{2}{n} = \frac{4}{n}$$
-                  $\lim_{n \to \infty} \frac{4}{n} = 0$ であるから、挟み撃ちの原理より、
-                  $$\lim_{n \to \infty} \frac{2^n}{n!} = 0$$
-                </p>
+            <details class="fold-box solution-box">
+              <summary>📘 解答・解説を見る</summary>
+              <div class="fold-body">
+                <p>すべての自然数 $n$ に対して $-1 \le \sin n \le 1$ が成り立つ。$n + 1 > 0$ で各辺を割ると、</p>
+                <div class="math-scroll">
+                  $$-\frac{1}{n + 1} \le a_n \le \frac{1}{n + 1}$$
+                </div>
+                <p>$\lim_{n \to \infty} \left(-\dfrac{1}{n + 1}\right) = 0$、$\lim_{n \to \infty} \dfrac{1}{n + 1} = 0$ より、挟み撃ちの原理から</p>
+                <div class="math-scroll">
+                  $$\lim_{n \to \infty} a_n = 0$$
+                </div>
               </div>
             </details>
 
-            <div class="judge-box">
-              <div class="judge-label">結果を記録しよう</div>
+            <div class="judge-area">
+              <div class="judge-label">
+                <span>自己採点を記録する</span>
+                <span class="judge-status-pill" id="pill-q4">未記録</span>
+              </div>
               <div class="judge-buttons">
-                <button class="btn-judge btn-correct" onclick="recordResult('q4', 'correct')">⭕ 正解した</button>
-                <button class="btn-judge btn-wrong" onclick="recordResult('q4', 'wrong')">❌ 不正解（要復習）</button>
+                <button type="button" class="btn-judge btn-correct" id="btn-correct-q4" onclick="recordQuiz('q4', 'correct')">⭕ 正解した</button>
+                <button type="button" class="btn-judge btn-wrong" id="btn-wrong-q4" onclick="recordQuiz('q4', 'wrong')">❌ 不正解（要復習）</button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- フッター -->
-        <footer class="site-footer">
-          本ページの一部は生成AIを活用して構成・作成しています。内容の正確性には十分注意を払っていますが、誤植や計算ミスにお気づきの際は、お知らせいただけますと幸いです。
-        </footer>
+        <!-- Step 12: 問5 -->
+        <section class="step-panel" id="panel-q5">
+          <div class="content-card">
+            <div class="step-header">
+              <span class="step-type-badge badge-exercise">Step 12 / 15 ｜ 演習 問 5</span>
+              <h1 class="step-heading">数列の単調性と有界性</h1>
+            </div>
+
+            <div class="problem-statement">
+              $a_n = \dfrac{n}{n + 1}$（$n = 1, 2, 3, \dots$）とするとき、数列 $\{a_n\}$ が単調増加かつ上に有界であることを示せ。
+            </div>
+
+            <details class="fold-box hint-box">
+              <summary>💡 ヒントを見る</summary>
+              <div class="fold-body">
+                <p>単調増加は「$a_{n+1} - a_n > 0$」、上に有界は「すべての自然数 $n$ で $a_n < (\text{定数})$」を示します。$a_n = 1 - \dfrac{1}{n + 1}$ と変形すると見やすくなります。</p>
+              </div>
+            </details>
+
+            <details class="fold-box solution-box">
+              <summary>📘 解答・解説を見る</summary>
+              <div class="fold-body">
+                <p><strong>単調増加であること</strong></p>
+                <div class="math-scroll">
+                  $$a_{n+1} - a_n = \frac{n + 1}{n + 2} - \frac{n}{n + 1} = \frac{(n + 1)^2 - n(n + 2)}{(n + 2)(n + 1)} = \frac{1}{(n + 2)(n + 1)} > 0$$
+                </div>
+                <p>よってすべての自然数 $n$ で $a_n < a_{n+1}$ であり、$\{a_n\}$ は単調増加である。</p>
+
+                <p><strong>上に有界であること</strong></p>
+                <div class="math-scroll">
+                  $$a_n = \frac{n}{n + 1} = 1 - \frac{1}{n + 1} < 1$$
+                </div>
+                <p>すべての自然数 $n$ で $a_n < 1$ が成り立つため、$\{a_n\}$ は上に有界である（上界の1つは $1$）。</p>
+              </div>
+            </details>
+
+            <div class="judge-area">
+              <div class="judge-label">
+                <span>自己採点を記録する</span>
+                <span class="judge-status-pill" id="pill-q5">未記録</span>
+              </div>
+              <div class="judge-buttons">
+                <button type="button" class="btn-judge btn-correct" id="btn-correct-q5" onclick="recordQuiz('q5', 'correct')">⭕ 正解した</button>
+                <button type="button" class="btn-judge btn-wrong" id="btn-wrong-q5" onclick="recordQuiz('q5', 'wrong')">❌ 不正解（要復習）</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 13: 問6 -->
+        <section class="step-panel" id="panel-q6">
+          <div class="content-card">
+            <div class="step-header">
+              <span class="step-type-badge badge-exercise">Step 13 / 15 ｜ 演習 問 6</span>
+              <h1 class="step-heading">$e$ の定義の利用①：指数の調整</h1>
+            </div>
+
+            <div class="problem-statement">
+              $a_n = \left(1 + \dfrac{1}{3n}\right)^{2n}$ とするとき、数列 $\{a_n\}$ の極限を求めよ。
+            </div>
+
+            <details class="fold-box hint-box">
+              <summary>💡 ヒントを見る</summary>
+              <div class="fold-body">
+                <p>分母の $3n$ に合わせて、指数 $2n$ を $3n \cdot \dfrac{2}{3}$ と書き換えてみましょう。</p>
+              </div>
+            </details>
+
+            <details class="fold-box solution-box">
+              <summary>📘 解答・解説を見る</summary>
+              <div class="fold-body">
+                <p>指数を $2n = 3n \cdot \dfrac{2}{3}$ と書き換えると、</p>
+                <div class="math-scroll">
+                  $$a_n = \left\{ \left(1 + \frac{1}{3n}\right)^{3n} \right\}^{\frac{2}{3}}$$
+                </div>
+                <p>$n \to \infty$ のとき $3n \to \infty$ より $\lim_{n \to \infty} \left(1 + \dfrac{1}{3n}\right)^{3n} = e$ であるから、</p>
+                <div class="math-scroll">
+                  $$\lim_{n \to \infty} a_n = e^{\frac{2}{3}}$$
+                </div>
+              </div>
+            </details>
+
+            <div class="judge-area">
+              <div class="judge-label">
+                <span>自己採点を記録する</span>
+                <span class="judge-status-pill" id="pill-q6">未記録</span>
+              </div>
+              <div class="judge-buttons">
+                <button type="button" class="btn-judge btn-correct" id="btn-correct-q6" onclick="recordQuiz('q6', 'correct')">⭕ 正解した</button>
+                <button type="button" class="btn-judge btn-wrong" id="btn-wrong-q6" onclick="recordQuiz('q6', 'wrong')">❌ 不正解（要復習）</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 14: 問7 -->
+        <section class="step-panel" id="panel-q7">
+          <div class="content-card">
+            <div class="step-header">
+              <span class="step-type-badge badge-exercise">Step 14 / 15 ｜ 演習 問 7</span>
+              <h1 class="step-heading">$e$ の定義の利用②：帯分数への変形と置き換え</h1>
+            </div>
+
+            <div class="problem-statement">
+              $a_n = \left(\dfrac{n + 2}{n + 1}\right)^{3n}$ とするとき、数列 $\{a_n\}$ の極限を求めよ。
+            </div>
+
+            <details class="fold-box hint-box">
+              <summary>💡 ヒントを見る</summary>
+              <div class="fold-body">
+                <p>まず $\dfrac{n + 2}{n + 1} = 1 + \dfrac{1}{n + 1}$ と変形し、$m = n + 1$ とおいて $\left(1 + \dfrac{1}{m}\right)^m$ の形を作り出しましょう。</p>
+              </div>
+            </details>
+
+            <details class="fold-box solution-box">
+              <summary>📘 解答・解説を見る</summary>
+              <div class="fold-body">
+                <p>$\dfrac{n + 2}{n + 1} = 1 + \dfrac{1}{n + 1}$ である。ここで $m = n + 1$ とおくと $n = m - 1$ であり、$n \to \infty$ のとき $m \to \infty$ となる。したがって、</p>
+                <div class="math-scroll">
+                  $$a_n = \left(1 + \frac{1}{m}\right)^{3(m - 1)} = \left\{ \left(1 + \frac{1}{m}\right)^m \right\}^3 \cdot \left(1 + \frac{1}{m}\right)^{-3}$$
+                </div>
+                <p>$\lim_{m \to \infty} \left(1 + \dfrac{1}{m}\right)^m = e$、$\lim_{m \to \infty} \left(1 + \dfrac{1}{m}\right) = 1$ より、</p>
+                <div class="math-scroll">
+                  $$\lim_{n \to \infty} a_n = e^3 \cdot 1^{-3} = e^3$$
+                </div>
+              </div>
+            </details>
+
+            <div class="judge-area">
+              <div class="judge-label">
+                <span>自己採点を記録する</span>
+                <span class="judge-status-pill" id="pill-q7">未記録</span>
+              </div>
+              <div class="judge-buttons">
+                <button type="button" class="btn-judge btn-correct" id="btn-correct-q7" onclick="recordQuiz('q7', 'correct')">⭕ 正解した</button>
+                <button type="button" class="btn-judge btn-wrong" id="btn-wrong-q7" onclick="recordQuiz('q7', 'wrong')">❌ 不正解（要復習）</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 15: 問8 -->
+        <section class="step-panel" id="panel-q8">
+          <div class="content-card">
+            <div class="step-header">
+              <span class="step-type-badge badge-exercise">Step 15 / 15 ｜ 演習 問 8</span>
+              <h1 class="step-heading">$e$ の定義の利用③：符号がマイナスの形</h1>
+            </div>
+
+            <div class="problem-statement">
+              $a_n = \left(1 - \dfrac{1}{n}\right)^n$（$n \ge 2$）とするとき、数列 $\{a_n\}$ の極限を求めよ。
+            </div>
+
+            <details class="fold-box hint-box">
+              <summary>💡 ヒントを見る</summary>
+              <div class="fold-body">
+                <p>$e$ の定義は「$1 + \dfrac{1}{m}$」の形です。$1 - \dfrac{1}{n} = \dfrac{n - 1}{n}$ の逆数をとって符号を $+$ に変え、$m = n - 1$ とおいてみましょう。</p>
+              </div>
+            </details>
+
+            <details class="fold-box solution-box">
+              <summary>📘 解答・解説を見る</summary>
+              <div class="fold-body">
+                <p>$n \ge 2$ に対して、</p>
+                <div class="math-scroll">
+                  $$a_n = \left(\frac{n - 1}{n}\right)^n = \left(\frac{n}{n - 1}\right)^{-n} = \left(1 + \frac{1}{n - 1}\right)^{-n}$$
+                </div>
+                <p>ここで $m = n - 1$ とおくと $n = m + 1$ であり、$n \to \infty$ のとき $m \to \infty$ となる。したがって、</p>
+                <div class="math-scroll">
+                  $$a_n = \left(1 + \frac{1}{m}\right)^{-(m + 1)} = \frac{1}{\left(1 + \frac{1}{m}\right)^m \cdot \left(1 + \frac{1}{m}\right)}$$
+                </div>
+                <p>$\lim_{m \to \infty} \left(1 + \dfrac{1}{m}\right)^m = e$、$\lim_{m \to \infty} \left(1 + \dfrac{1}{m}\right) = 1$ より、</p>
+                <div class="math-scroll">
+                  $$\lim_{n \to \infty} a_n = \frac{1}{e \cdot 1} = \frac{1}{e}$$
+                </div>
+              </div>
+            </details>
+
+            <div class="judge-area">
+              <div class="judge-label">
+                <span>自己採点を記録する</span>
+                <span class="judge-status-pill" id="pill-q8">未記録</span>
+              </div>
+              <div class="judge-buttons">
+                <button type="button" class="btn-judge btn-correct" id="btn-correct-q8" onclick="recordQuiz('q8', 'correct')">⭕ 正解した</button>
+                <button type="button" class="btn-judge btn-wrong" id="btn-wrong-q8" onclick="recordQuiz('q8', 'wrong')">❌ 不正解（要復習）</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
       </div>
     </main>
-  </div>
 
-  <!-- 下部固定バー -->
-  <div class="bottom-nav">
-    <div class="bottom-nav-inner">
-      <button class="btn-nav-next" id="bottomNextBtn" onclick="goNextStep()">次へ：例題 1 →</button>
+    <!-- ⬇️ 下部固定バー -->
+    <div class="bottom-bar">
+      <span class="bottom-step-indicator" id="bottomStepIndicator">Step 1 / 15</span>
+      <button type="button" class="btn-next-fixed" id="btnNextFixed" onclick="goNextStep()">次へ →</button>
     </div>
   </div>
 
   <script>
     const STORAGE_KEY = 'edu_progress_kaiseki1';
     const LESSON_ID = 'lesson01';
-    const EXAMPLE_IDS = ['ex1', 'ex2'];
-    const TOTAL_STEPS = 7;
 
-    const NEXT_STEP_LABELS = [
-      '次へ：例題 1 →',
-      '次へ：例題 2 →',
-      '次へ：演習 1 →',
-      '次へ：演習 2 →',
-      '次へ：演習 3 →',
-      '次へ：演習 4 →',
-      '学習を終えて単元一覧へ ✓'
+    // 全15ステップ定義
+    const STEPS = [
+      { id: 'c1', group: 'learn',    shortLabel: '基本概念① 極限と不定形',        nextLabel: '例題 1' },
+      { id: 'e1', group: 'learn',    shortLabel: '例題 1 不定形の計算',           nextLabel: '基本概念②' },
+      { id: 'c2', group: 'learn',    shortLabel: '基本概念② 挟み撃ちの原理',      nextLabel: '例題 2' },
+      { id: 'e2', group: 'learn',    shortLabel: '例題 2 挟み撃ちの原理',         nextLabel: '基本概念③' },
+      { id: 'c3', group: 'learn',    shortLabel: '基本概念③ 実数の連続性',        nextLabel: '例題 3' },
+      { id: 'e3', group: 'learn',    shortLabel: '例題 3 自然対数の底 e',         nextLabel: '例題 4' },
+      { id: 'e4', group: 'learn',    shortLabel: '例題 4 e を使った極限',         nextLabel: '演習 問 1' },
+      { id: 'q1', group: 'exercise', shortLabel: '問 1 分数指数と分数式',         nextLabel: '問 2' },
+      { id: 'q2', group: 'exercise', shortLabel: '問 2 指数を含む分数式',         nextLabel: '問 3' },
+      { id: 'q3', group: 'exercise', shortLabel: '問 3 根号の差',                 nextLabel: '問 4' },
+      { id: 'q4', group: 'exercise', shortLabel: '問 4 挟み撃ちの原理',           nextLabel: '問 5' },
+      { id: 'q5', group: 'exercise', shortLabel: '問 5 単調性と有界性',           nextLabel: '問 6' },
+      { id: 'q6', group: 'exercise', shortLabel: '問 6 e の定義①',                nextLabel: '問 7' },
+      { id: 'q7', group: 'exercise', shortLabel: '問 7 e の定義②',                nextLabel: '問 8' },
+      { id: 'q8', group: 'exercise', shortLabel: '問 8 e の定義③',                nextLabel: null }
     ];
 
-    let currentStep = 0;
+    let currentStepIndex = 0;
 
-    // ステップ切り替え
-    function goToStep(stepIndex) {
-      currentStep = stepIndex;
-      for (let i = 0; i < TOTAL_STEPS; i++) {
-        const panel = document.getElementById('step-' + i);
-        if (panel) panel.classList.toggle('active', i === stepIndex);
+    function loadStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const data = raw ? JSON.parse(raw) : {};
+        if (!data[LESSON_ID] || typeof data[LESSON_ID] !== 'object') {
+          data[LESSON_ID] = { steps: {} };
+        }
+        if (!data[LESSON_ID].steps || typeof data[LESSON_ID].steps !== 'object') {
+          data[LESSON_ID].steps = {};
+        }
+        return data;
+      } catch (e) {
+        return { [LESSON_ID]: { steps: {} } };
       }
-      document.querySelectorAll('.step-nav-item').forEach(btn => {
-        btn.classList.toggle('active', Number(btn.getAttribute('data-step')) === stepIndex);
-      });
-
-      // 下部固定ボタンのラベルとスタイル更新
-      const nextBtn = document.getElementById('bottomNextBtn');
-      if (nextBtn) {
-        nextBtn.textContent = NEXT_STEP_LABELS[stepIndex] || '次へ →';
-        nextBtn.classList.toggle('is-finish', stepIndex === TOTAL_STEPS - 1);
-      }
-
-      closeStepSidebar();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 下部固定バーの「次へ」ボタン処理
+    function saveStorage(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function getStepStatus(stepId) {
+      const data = loadStorage();
+      return data[LESSON_ID].steps[stepId] || null;
+    }
+
+    function setStepStatus(stepId, status) {
+      const data = loadStorage();
+      data[LESSON_ID].steps[stepId] = status;
+      saveStorage(data);
+      updateAllUI();
+    }
+
+    function countDoneSteps() {
+      const data = loadStorage();
+      const stepsObj = data[LESSON_ID].steps;
+      let done = 0;
+      STEPS.forEach(s => {
+        const v = stepsObj[s.id];
+        if (v === 'done' || v === 'correct' || v === true) done++;
+      });
+      return done;
+    }
+
+    function findResumeIndex() {
+      const data = loadStorage();
+      const stepsObj = data[LESSON_ID].steps;
+      for (let i = 0; i < STEPS.length; i++) {
+        const v = stepsObj[STEPS[i].id];
+        if (v !== 'done' && v !== 'correct' && v !== true) {
+          return i;
+        }
+      }
+      return 0;
+    }
+
+    /* 導入画面 ↔ 学習画面の切替 */
+    function showIntro() {
+      closeSidebar();
+      document.body.classList.remove('mode-study');
+      document.body.classList.add('mode-intro');
+      updateIntroUI();
+      window.scrollTo(0, 0);
+    }
+
+    function startLesson(fromBeginning) {
+      document.body.classList.remove('mode-intro');
+      document.body.classList.add('mode-study');
+      const targetIndex = fromBeginning ? 0 : findResumeIndex();
+      selectStep(targetIndex);
+    }
+
+    /* ステップ表示切替 */
+    function selectStep(index) {
+      if (index < 0 || index >= STEPS.length) return;
+      currentStepIndex = index;
+      const step = STEPS[index];
+
+      document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+      const panel = document.getElementById('panel-' + step.id);
+      if (panel) panel.classList.add('active');
+
+      // 下部バー更新
+      document.getElementById('bottomStepIndicator').textContent = `Step ${index + 1} / ${STEPS.length}`;
+      const nextBtn = document.getElementById('btnNextFixed');
+      if (step.nextLabel) {
+        nextBtn.textContent = `次へ：${step.nextLabel} →`;
+        nextBtn.classList.remove('btn-finish');
+      } else {
+        nextBtn.textContent = '学習を終えて単元一覧へ ✓';
+        nextBtn.classList.add('btn-finish');
+      }
+
+      closeSidebar();
+      updateSidebarUI();
+      window.scrollTo(0, 0);
+    }
+
+    /* 下部「次へ」ボタン動作 */
     function goNextStep() {
-      if (currentStep < TOTAL_STEPS - 1) {
-        goToStep(currentStep + 1);
+      const current = STEPS[currentStepIndex];
+      // 概念・例題ステップは「次へ」で自動的に完了記録
+      if (current.group === 'learn') {
+        setStepStatus(current.id, 'done');
+      }
+
+      if (currentStepIndex < STEPS.length - 1) {
+        selectStep(currentStepIndex + 1);
       } else {
         window.location.href = 'index.html';
       }
     }
 
-    // URLのハッシュに応じて初期ステップを開く
-    function openStepFromHash() {
-      const hash = window.location.hash;
-      if (hash === '#exercise') goToStep(1);
-      else if (hash === '#quiz') goToStep(3);
-      else goToStep(0);
+    /* 演習問題の自己採点記録 */
+    function recordQuiz(qid, status) {
+      setStepStatus(qid, status);
     }
 
-    function loadAllProgress() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-      } catch (e) {
-        return {};
-      }
-    }
+    /* サイドバー描画・更新 */
+    function buildSidebar() {
+      const learnList = document.getElementById('navListLearn');
+      const exList = document.getElementById('navListExercise');
+      learnList.innerHTML = '';
+      exList.innerHTML = '';
 
-    function getLessonState() {
-      const all = loadAllProgress();
-      if (!all[LESSON_ID]) {
-        all[LESSON_ID] = { lecture: false, examples: {}, exercise: false, quiz: {} };
-      }
-      if (!all[LESSON_ID].examples) all[LESSON_ID].examples = {};
-      if (!all[LESSON_ID].quiz) all[LESSON_ID].quiz = {};
-      return { all, state: all[LESSON_ID] };
-    }
+      STEPS.forEach((step, idx) => {
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'step-nav-item';
+        btn.id = 'nav-item-' + step.id;
+        btn.onclick = () => selectStep(idx);
+        btn.innerHTML = `
+          <span class="step-nav-text">${step.shortLabel}</span>
+          <span class="step-nav-status" id="nav-status-${step.id}">○</span>
+        `;
+        li.appendChild(btn);
 
-    function saveLessonState(all, state) {
-      state.exercise = EXAMPLE_IDS.every(id => Boolean(state.examples[id]));
-      all[LESSON_ID] = state;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
-    }
-
-    // ① 基本概念の完了トグル
-    function toggleLectureComplete() {
-      const { all, state } = getLessonState();
-      state.lecture = !state.lecture;
-      saveLessonState(all, state);
-      renderUI();
-    }
-
-    // ② 各例題の完了トグル
-    function toggleExampleComplete(exId) {
-      const { all, state } = getLessonState();
-      state.examples[exId] = !state.examples[exId];
-      saveLessonState(all, state);
-      renderUI();
-    }
-
-    // ③ 演習の正誤記録
-    function recordResult(qid, status) {
-      const { all, state } = getLessonState();
-      if (state.quiz[qid] === status) {
-        delete state.quiz[qid];
-      } else {
-        state.quiz[qid] = status;
-      }
-      saveLessonState(all, state);
-      renderUI();
-    }
-
-    // 演習記録リセット
-    function resetQuizResults() {
-      if (!confirm('この項目の演習問題の記録をリセットしますか？')) return;
-      const { all, state } = getLessonState();
-      state.quiz = {};
-      saveLessonState(all, state);
-      renderUI();
-    }
-
-    // 画面・左バーの進捗アイコンをすべて更新
-    function renderUI() {
-      const { state } = getLessonState();
-
-      // 基本概念
-      const lecDone = Boolean(state.lecture);
-      const lecBtn = document.getElementById('btn-complete-lecture');
-      const lecIcon = document.getElementById('nav-icon-lecture');
-      if (lecBtn) {
-        lecBtn.classList.toggle('completed', lecDone);
-        lecBtn.textContent = lecDone ? '✅ 理解済み！' : '☐ このページをなんとなく理解した！';
-      }
-      if (lecIcon) lecIcon.textContent = lecDone ? '✅' : '☐';
-
-      // 例題
-      EXAMPLE_IDS.forEach((exId, idx) => {
-        const done = Boolean(state.examples[exId]);
-        const btn = document.getElementById('btn-complete-' + exId);
-        const icon = document.getElementById('nav-icon-' + exId);
-        if (btn) {
-          btn.classList.toggle('completed', done);
-          btn.textContent = done ? '✅ 理解済み！' : `☐ 例題 ${idx + 1} を理解した！`;
-        }
-        if (icon) icon.textContent = done ? '✅' : '☐';
-      });
-
-      // 演習問題
-      document.querySelectorAll('.step-panel[data-qid]').forEach(panel => {
-        const qid = panel.getAttribute('data-qid');
-        const rawVal = state.quiz[qid];
-        const status = typeof rawVal === 'object' && rawVal !== null ? rawVal.status : rawVal;
-
-        const btnCorrect = panel.querySelector('.btn-correct');
-        const btnWrong = panel.querySelector('.btn-wrong');
-        const pill = document.getElementById('status-' + qid);
-        const navIcon = document.getElementById('nav-icon-' + qid);
-
-        btnCorrect.classList.remove('selected');
-        btnWrong.classList.remove('selected');
-        pill.className = 'status-pill';
-        pill.textContent = '';
-
-        if (status === 'correct') {
-          btnCorrect.classList.add('selected');
-          pill.classList.add('is-correct');
-          pill.textContent = '✅ 正解済み';
-          if (navIcon) navIcon.textContent = '⭕';
-        } else if (status === 'wrong') {
-          btnWrong.classList.add('selected');
-          pill.classList.add('is-wrong');
-          pill.textContent = '🔁 要復習';
-          if (navIcon) navIcon.textContent = '🔁';
+        if (step.group === 'learn') {
+          learnList.appendChild(li);
         } else {
-          if (navIcon) navIcon.textContent = '☐';
+          exList.appendChild(li);
         }
       });
     }
 
-    // スマホ用サイドバー開閉
-    function openStepSidebar() {
-      document.getElementById('stepSidebar').classList.add('open');
-      document.getElementById('overlay').classList.add('open');
-    }
-    function closeStepSidebar() {
-      document.getElementById('stepSidebar').classList.remove('open');
-      document.getElementById('overlay').classList.remove('open');
+    function updateSidebarUI() {
+      const data = loadStorage();
+      const stepsObj = data[LESSON_ID].steps;
+
+      STEPS.forEach((step, idx) => {
+        const btn = document.getElementById('nav-item-' + step.id);
+        const statusEl = document.getElementById('nav-status-' + step.id);
+        if (!btn || !statusEl) return;
+
+        btn.classList.toggle('active', idx === currentStepIndex);
+
+        const val = stepsObj[step.id];
+        if (val === 'done' || val === 'correct' || val === true) {
+          statusEl.textContent = '✅';
+        } else if (val === 'wrong' || val === 'incorrect') {
+          statusEl.textContent = '❌';
+        } else {
+          statusEl.textContent = '○';
+        }
+      });
+
+      const done = countDoneSteps();
+      const pct = Math.round((done / STEPS.length) * 100);
+      document.getElementById('sidebarProgressText').textContent = `${done} / ${STEPS.length}`;
+      document.getElementById('sidebarProgressFill').style.width = pct + '%';
     }
 
+    function updateQuizButtonsUI() {
+      const data = loadStorage();
+      const stepsObj = data[LESSON_ID].steps;
+
+      STEPS.filter(s => s.group === 'exercise').forEach(step => {
+        const val = stepsObj[step.id];
+        const pill = document.getElementById('pill-' + step.id);
+        const btnOk = document.getElementById('btn-correct-' + step.id);
+        const btnNg = document.getElementById('btn-wrong-' + step.id);
+        if (!pill || !btnOk || !btnNg) return;
+
+        btnOk.classList.remove('selected');
+        btnNg.classList.remove('selected');
+        pill.classList.remove('correct', 'wrong');
+
+        if (val === 'correct') {
+          pill.textContent = '⭕ 正解済み';
+          pill.classList.add('correct');
+          btnOk.classList.add('selected');
+        } else if (val === 'wrong' || val === 'incorrect') {
+          pill.textContent = '❌ 要復習';
+          pill.classList.add('wrong');
+          btnNg.classList.add('selected');
+        } else {
+          pill.textContent = '未記録';
+        }
+      });
+    }
+
+    function updateIntroUI() {
+      const done = countDoneSteps();
+      const introProgress = document.getElementById('introProgressText');
+      const btnMain = document.getElementById('btnStartMain');
+      const btnSub = document.getElementById('btnStartFromBeginning');
+
+      introProgress.textContent = `進捗：${done} / ${STEPS.length} 完了`;
+
+      if (done === 0) {
+        btnMain.textContent = '▶ 学習をスタート';
+        btnSub.style.display = 'none';
+      } else if (done < STEPS.length) {
+        const nextStep = STEPS[findResumeIndex()];
+        btnMain.textContent = `▶ 続きから再開（${nextStep.shortLabel}）`;
+        btnSub.style.display = 'inline-block';
+      } else {
+        btnMain.textContent = '▶ 最初から復習する';
+        btnSub.style.display = 'none';
+      }
+    }
+
+    function updateAllUI() {
+      updateIntroUI();
+      updateSidebarUI();
+      updateQuizButtonsUI();
+    }
+
+    /* スマホ用サイドバー開閉 */
+    function toggleSidebar() {
+      document.getElementById('stepSidebar').classList.toggle('open');
+      document.getElementById('sidebarOverlay').classList.toggle('open');
+    }
+    function closeSidebar() {
+      document.getElementById('stepSidebar').classList.remove('open');
+      document.getElementById('sidebarOverlay').classList.remove('open');
+    }
+
+    /* 初期化 */
     document.addEventListener('DOMContentLoaded', () => {
-      openStepFromHash();
-      renderUI();
+      buildSidebar();
+      updateAllUI();
     });
-    window.addEventListener('hashchange', openStepFromHash);
   </script>
+
 </body>
 </html>
