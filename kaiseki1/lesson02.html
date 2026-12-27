@@ -380,16 +380,8 @@
       white-space: nowrap;
     }
     .step-nav-status {
-      font-size: 0.8rem;
-      font-weight: bold;
+      font-size: 0.82rem;
       flex-shrink: 0;
-      color: #94a3b8;
-    }
-    .step-nav-status.done {
-      color: #16a34a;
-    }
-    .step-nav-status.wrong {
-      color: #dc2626;
     }
 
     /* スマホ用オーバーレイ */
@@ -499,7 +491,7 @@
       margin: 10px 0;
     }
 
-    /* 定理・ポイント・定義ボックス */
+    /* 定理・ポイント・注意ボックス */
     .theorem-box {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
@@ -573,16 +565,6 @@
       margin-bottom: 18px;
       font-size: 1rem;
       color: #0f172a;
-    }
-    .problem-statement ol {
-      margin-top: 10px;
-      margin-bottom: 0;
-    }
-    .problem-statement li {
-      margin-bottom: 8px;
-    }
-    .problem-statement li:last-child {
-      margin-bottom: 0;
     }
 
     /* ヒント・解答折りたたみ */
@@ -1286,11 +1268,11 @@
           </div>
         </section>
 
-        <!-- Step 9: 演習 問1 -->
+        <!-- Step 9: 演習 問 1 -->
         <section class="step-panel" id="panel-q1">
           <div class="content-card">
             <div class="step-header">
-              <span class="step-type-badge badge-exercise">Step 9 / 16 ｜ 演習 問1</span>
+              <span class="step-type-badge badge-exercise">Step 9 / 16 ｜ 演習 問 1</span>
               <h1 class="step-heading">$x \to -\infty$ の不定形</h1>
             </div>
 
@@ -1302,7 +1284,7 @@
             </div>
 
             <details class="fold-box hint-box">
-              <summary>💡 考え方のヒント</summary>
+              <summary>💡 ヒントを見る</summary>
               <div class="fold-body">
                 <p>そのままでは $\infty - \infty$ の不定形です。分子を有理化したあと、$x &lt; 0$ のとき $\sqrt{x^2} = -x$ となることに注意して分母・分子を $x$ で割りましょう。</p>
               </div>
@@ -1322,24 +1304,24 @@
               </div>
             </details>
 
-            <div class="judge-area" data-qid="q1">
+            <div class="judge-area">
               <div class="judge-label">
-                <span>自己採点（解答を確認したら記録しましょう）</span>
-                <span class="judge-status-pill" id="status-q1">未判定</span>
+                <span>自己採点を記録する</span>
+                <span class="judge-status-pill" id="pill-q1">未記録</span>
               </div>
               <div class="judge-buttons">
-                <button type="button" class="btn-judge btn-correct" id="btn-q1-correct" onclick="recordJudge('q1', 'correct')">◯ 正解した</button>
-                <button type="button" class="btn-judge btn-wrong" id="btn-q1-wrong" onclick="recordJudge('q1', 'wrong')">✕ 間違えた・復習したい</button>
+                <button type="button" class="btn-judge btn-correct" id="btn-correct-q1" onclick="recordQuiz('q1', 'correct')">⭕ 正解した</button>
+                <button type="button" class="btn-judge btn-wrong" id="btn-wrong-q1" onclick="recordQuiz('q1', 'wrong')">❌ 不正解（要復習）</button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Step 10: 演習 問2 -->
+        <!-- Step 10: 演習 問 2 -->
         <section class="step-panel" id="panel-q2">
           <div class="content-card">
             <div class="step-header">
-              <span class="step-type-badge badge-exercise">Step 10 / 16 ｜ 演習 問2</span>
+              <span class="step-type-badge badge-exercise">Step 10 / 16 ｜ 演習 問 2</span>
               <h1 class="step-heading">右極限と左極限（絶対値）</h1>
             </div>
 
@@ -1351,7 +1333,7 @@
             </div>
 
             <details class="fold-box hint-box">
-              <summary>💡 考え方のヒント</summary>
+              <summary>💡 ヒントを見る</summary>
               <div class="fold-body">
                 <p>分子を $(x - 2)(x + 2)$ と因数分解し、$x &gt; 2$ の場合と $x &lt; 2$ の場合で絶対値 $|x - 2|$ を外しましょう。</p>
               </div>
@@ -1372,24 +1354,24 @@
               </div>
             </details>
 
-            <div class="judge-area" data-qid="q2">
+            <div class="judge-area">
               <div class="judge-label">
-                <span>自己採点（解答を確認したら記録しましょう）</span>
-                <span class="judge-status-pill" id="status-q2">未判定</span>
+                <span>自己採点を記録する</span>
+                <span class="judge-status-pill" id="pill-q2">未記録</span>
               </div>
               <div class="judge-buttons">
-                <button type="button" class="btn-judge btn-correct" id="btn-q2-correct" onclick="recordJudge('q2', 'correct')">◯ 正解した</button>
-                <button type="button" class="btn-judge btn-wrong" id="btn-q2-wrong" onclick="recordJudge('q2', 'wrong')">✕ 間違えた・復習したい</button>
+                <button type="button" class="btn-judge btn-correct" id="btn-correct-q2" onclick="recordQuiz('q2', 'correct')">⭕ 正解した</button>
+                <button type="button" class="btn-judge btn-wrong" id="btn-wrong-q2" onclick="recordQuiz('q2', 'wrong')">❌ 不正解（要復習）</button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Step 11: 演習 問3 -->
+        <!-- Step 11: 演習 問 3 -->
         <section class="step-panel" id="panel-q3">
           <div class="content-card">
             <div class="step-header">
-              <span class="step-type-badge badge-exercise">Step 11 / 16 ｜ 演習 問3</span>
+              <span class="step-type-badge badge-exercise">Step 11 / 16 ｜ 演習 問 3</span>
               <h1 class="step-heading">右極限と左極限（指数関数）</h1>
             </div>
 
@@ -1401,7 +1383,7 @@
             </div>
 
             <details class="fold-box hint-box">
-              <summary>💡 考え方のヒント</summary>
+              <summary>💡 ヒントを見る</summary>
               <div class="fold-body">
                 <p>例題 1 (2) の結果（$x \to +0$ で $e^{\frac{1}{x}} \to +\infty$、$x \to -0$ で $e^{\frac{1}{x}} \to 0$）を使います。</p>
               </div>
@@ -1421,24 +1403,24 @@
               </div>
             </details>
 
-            <div class="judge-area" data-qid="q3">
+            <div class="judge-area">
               <div class="judge-label">
-                <span>自己採点（解答を確認したら記録しましょう）</span>
-                <span class="judge-status-pill" id="status-q3">未判定</span>
+                <span>自己採点を記録する</span>
+                <span class="judge-status-pill" id="pill-q3">未記録</span>
               </div>
               <div class="judge-buttons">
-                <button type="button" class="btn-judge btn-correct" id="btn-q3-correct" onclick="recordJudge('q3', 'correct')">◯ 正解した</button>
-                <button type="button" class="btn-judge btn-wrong" id="btn-q3-wrong" onclick="recordJudge('q3', 'wrong')">✕ 間違えた・復習したい</button>
+                <button type="button" class="btn-judge btn-correct" id="btn-correct-q3" onclick="recordQuiz('q3', 'correct')">⭕ 正解した</button>
+                <button type="button" class="btn-judge btn-wrong" id="btn-wrong-q3" onclick="recordQuiz('q3', 'wrong')">❌ 不正解（要復習）</button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Step 12: 演習 問4 -->
+        <!-- Step 12: 演習 問 4 -->
         <section class="step-panel" id="panel-q4">
           <div class="content-card">
             <div class="step-header">
-              <span class="step-type-badge badge-exercise">Step 12 / 16 ｜ 演習 問4</span>
+              <span class="step-type-badge badge-exercise">Step 12 / 16 ｜ 演習 問 4</span>
               <h1 class="step-heading">挟み撃ちの原理（ガウス記号）</h1>
             </div>
 
@@ -1450,7 +1432,7 @@
             </div>
 
             <details class="fold-box hint-box">
-              <summary>💡 考え方のヒント</summary>
+              <summary>💡 ヒントを見る</summary>
               <div class="fold-body">
                 <p>ガウス記号の定義から成り立つ不等式 $x - 1 &lt; [x] \le x$ を作り、$x &gt; 0$ で各辺を割りましょう。</p>
               </div>
@@ -1470,24 +1452,24 @@
               </div>
             </details>
 
-            <div class="judge-area" data-qid="q4">
+            <div class="judge-area">
               <div class="judge-label">
-                <span>自己採点（解答を確認したら記録しましょう）</span>
-                <span class="judge-status-pill" id="status-q4">未判定</span>
+                <span>自己採点を記録する</span>
+                <span class="judge-status-pill" id="pill-q4">未記録</span>
               </div>
               <div class="judge-buttons">
-                <button type="button" class="btn-judge btn-correct" id="btn-q4-correct" onclick="recordJudge('q4', 'correct')">◯ 正解した</button>
-                <button type="button" class="btn-judge btn-wrong" id="btn-q4-wrong" onclick="recordJudge('q4', 'wrong')">✕ 間違えた・復習したい</button>
+                <button type="button" class="btn-judge btn-correct" id="btn-correct-q4" onclick="recordQuiz('q4', 'correct')">⭕ 正解した</button>
+                <button type="button" class="btn-judge btn-wrong" id="btn-wrong-q4" onclick="recordQuiz('q4', 'wrong')">❌ 不正解（要復習）</button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Step 13: 演習 問5 -->
+        <!-- Step 13: 演習 問 5 -->
         <section class="step-panel" id="panel-q5">
           <div class="content-card">
             <div class="step-header">
-              <span class="step-type-badge badge-exercise">Step 13 / 16 ｜ 演習 問5</span>
+              <span class="step-type-badge badge-exercise">Step 13 / 16 ｜ 演習 問 5</span>
               <h1 class="step-heading">三角関数の極限（基本）</h1>
             </div>
 
@@ -1499,7 +1481,7 @@
             </div>
 
             <details class="fold-box hint-box">
-              <summary>💡 考え方のヒント</summary>
+              <summary>💡 ヒントを見る</summary>
               <div class="fold-body">
                 <p>$\tan 3x = \dfrac{\sin 3x}{\cos 3x}$ に直し、$\dfrac{\sin 3x}{3x}$ と $\dfrac{5x}{\sin 5x}$ の形ができるように係数を調整します。</p>
               </div>
@@ -1518,24 +1500,24 @@
               </div>
             </details>
 
-            <div class="judge-area" data-qid="q5">
+            <div class="judge-area">
               <div class="judge-label">
-                <span>自己採点（解答を確認したら記録しましょう）</span>
-                <span class="judge-status-pill" id="status-q5">未判定</span>
+                <span>自己採点を記録する</span>
+                <span class="judge-status-pill" id="pill-q5">未記録</span>
               </div>
               <div class="judge-buttons">
-                <button type="button" class="btn-judge btn-correct" id="btn-q5-correct" onclick="recordJudge('q5', 'correct')">◯ 正解した</button>
-                <button type="button" class="btn-judge btn-wrong" id="btn-q5-wrong" onclick="recordJudge('q5', 'wrong')">✕ 間違えた・復習したい</button>
+                <button type="button" class="btn-judge btn-correct" id="btn-correct-q5" onclick="recordQuiz('q5', 'correct')">⭕ 正解した</button>
+                <button type="button" class="btn-judge btn-wrong" id="btn-wrong-q5" onclick="recordQuiz('q5', 'wrong')">❌ 不正解（要復習）</button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Step 14: 演習 問6 -->
+        <!-- Step 14: 演習 問 6 -->
         <section class="step-panel" id="panel-q6">
           <div class="content-card">
             <div class="step-header">
-              <span class="step-type-badge badge-exercise">Step 14 / 16 ｜ 演習 問6</span>
+              <span class="step-type-badge badge-exercise">Step 14 / 16 ｜ 演習 問 6</span>
               <h1 class="step-heading">三角関数の極限（置換）</h1>
             </div>
 
@@ -1547,7 +1529,7 @@
             </div>
 
             <details class="fold-box hint-box">
-              <summary>💡 考え方のヒント</summary>
+              <summary>💡 ヒントを見る</summary>
               <div class="fold-body">
                 <p>$t = x - \pi$ とおいて、$t \to 0$ の極限に書き換えます。$\sin(t + \pi) = -\sin t$ を使います。</p>
               </div>
@@ -1563,24 +1545,24 @@
               </div>
             </details>
 
-            <div class="judge-area" data-qid="q6">
+            <div class="judge-area">
               <div class="judge-label">
-                <span>自己採点（解答を確認したら記録しましょう）</span>
-                <span class="judge-status-pill" id="status-q6">未判定</span>
+                <span>自己採点を記録する</span>
+                <span class="judge-status-pill" id="pill-q6">未記録</span>
               </div>
               <div class="judge-buttons">
-                <button type="button" class="btn-judge btn-correct" id="btn-q6-correct" onclick="recordJudge('q6', 'correct')">◯ 正解した</button>
-                <button type="button" class="btn-judge btn-wrong" id="btn-q6-wrong" onclick="recordJudge('q6', 'wrong')">✕ 間違えた・復習したい</button>
+                <button type="button" class="btn-judge btn-correct" id="btn-correct-q6" onclick="recordQuiz('q6', 'correct')">⭕ 正解した</button>
+                <button type="button" class="btn-judge btn-wrong" id="btn-wrong-q6" onclick="recordQuiz('q6', 'wrong')">❌ 不正解（要復習）</button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Step 15: 演習 問7 -->
+        <!-- Step 15: 演習 問 7 -->
         <section class="step-panel" id="panel-q7">
           <div class="content-card">
             <div class="step-header">
-              <span class="step-type-badge badge-exercise">Step 15 / 16 ｜ 演習 問7</span>
+              <span class="step-type-badge badge-exercise">Step 15 / 16 ｜ 演習 問 7</span>
               <h1 class="step-heading">$e$ の定義を使う極限</h1>
             </div>
 
@@ -1592,7 +1574,7 @@
             </div>
 
             <details class="fold-box hint-box">
-              <summary>💡 考え方のヒント</summary>
+              <summary>💡 ヒントを見る</summary>
               <div class="fold-body">
                 <p>$\dfrac{x + 1}{x - 1} = 1 + \dfrac{2}{x - 1}$ と変形し、$t = \dfrac{x - 1}{2}$ と置換してみましょう。</p>
               </div>
@@ -1608,24 +1590,24 @@
               </div>
             </details>
 
-            <div class="judge-area" data-qid="q7">
+            <div class="judge-area">
               <div class="judge-label">
-                <span>自己採点（解答を確認したら記録しましょう）</span>
-                <span class="judge-status-pill" id="status-q7">未判定</span>
+                <span>自己採点を記録する</span>
+                <span class="judge-status-pill" id="pill-q7">未記録</span>
               </div>
               <div class="judge-buttons">
-                <button type="button" class="btn-judge btn-correct" id="btn-q7-correct" onclick="recordJudge('q7', 'correct')">◯ 正解した</button>
-                <button type="button" class="btn-judge btn-wrong" id="btn-q7-wrong" onclick="recordJudge('q7', 'wrong')">✕ 間違えた・復習したい</button>
+                <button type="button" class="btn-judge btn-correct" id="btn-correct-q7" onclick="recordQuiz('q7', 'correct')">⭕ 正解した</button>
+                <button type="button" class="btn-judge btn-wrong" id="btn-wrong-q7" onclick="recordQuiz('q7', 'wrong')">❌ 不正解（要復習）</button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Step 16: 演習 問8 -->
+        <!-- Step 16: 演習 問 8 -->
         <section class="step-panel" id="panel-q8">
           <div class="content-card">
             <div class="step-header">
-              <span class="step-type-badge badge-exercise">Step 16 / 16 ｜ 演習 問8</span>
+              <span class="step-type-badge badge-exercise">Step 16 / 16 ｜ 演習 問 8</span>
               <h1 class="step-heading">指数・対数の重要極限</h1>
             </div>
 
@@ -1637,7 +1619,7 @@
             </div>
 
             <details class="fold-box hint-box">
-              <summary>💡 考え方のヒント</summary>
+              <summary>💡 ヒントを見る</summary>
               <div class="fold-body">
                 <p>分母・分子を $x$ で割り、$\dfrac{\log(1 + 2x)}{2x}$ と $\dfrac{e^{3x} - 1}{3x}$ の形を作って基本概念⑤の極限を使います。</p>
               </div>
@@ -1656,14 +1638,14 @@
               </div>
             </details>
 
-            <div class="judge-area" data-qid="q8">
+            <div class="judge-area">
               <div class="judge-label">
-                <span>自己採点（解答を確認したら記録しましょう）</span>
-                <span class="judge-status-pill" id="status-q8">未判定</span>
+                <span>自己採点を記録する</span>
+                <span class="judge-status-pill" id="pill-q8">未記録</span>
               </div>
               <div class="judge-buttons">
-                <button type="button" class="btn-judge btn-correct" id="btn-q8-correct" onclick="recordJudge('q8', 'correct')">◯ 正解した</button>
-                <button type="button" class="btn-judge btn-wrong" id="btn-q8-wrong" onclick="recordJudge('q8', 'wrong')">✕ 間違えた・復習したい</button>
+                <button type="button" class="btn-judge btn-correct" id="btn-correct-q8" onclick="recordQuiz('q8', 'correct')">⭕ 正解した</button>
+                <button type="button" class="btn-judge btn-wrong" id="btn-wrong-q8" onclick="recordQuiz('q8', 'wrong')">❌ 不正解（要復習）</button>
               </div>
             </div>
           </div>
@@ -1672,9 +1654,9 @@
       </div>
     </main>
 
-    <!-- ⬇️ 下部固定バー（「次へ」専用・戻るなし） -->
-    <div class="bottom-bar" id="bottomBar">
-      <div class="bottom-step-indicator" id="bottomStepIndicator">Step 1 / 16</div>
+    <!-- ⬇️ 下部固定バー -->
+    <div class="bottom-bar">
+      <span class="bottom-step-indicator" id="bottomStepIndicator">Step 1 / 16</span>
       <button type="button" class="btn-next-fixed" id="btnNextFixed" onclick="goNextStep()">次へ →</button>
     </div>
   </div>
@@ -1683,303 +1665,274 @@
     const STORAGE_KEY = 'edu_progress_kaiseki1';
     const LESSON_ID = 'lesson02';
 
+    // 全16ステップ定義
     const STEPS = [
-      { id: 'c1', group: 'learn',    navLabel: '1. 関数の極限と四則演算' },
-      { id: 'c2', group: 'learn',    navLabel: '2. 右極限と左極限' },
-      { id: 'e1', group: 'learn',    navLabel: '例1. 右極限・左極限の判定' },
-      { id: 'c3', group: 'learn',    navLabel: '3. 関数の挟み撃ちの原理' },
-      { id: 'c4', group: 'learn',    navLabel: '4. sin x / x → 1' },
-      { id: 'e2', group: 'learn',    navLabel: '例2. 挟み撃ちと三角関数' },
-      { id: 'c5', group: 'learn',    navLabel: '5. e に関する極限' },
-      { id: 'e3', group: 'learn',    navLabel: '例3. e に関する極限計算' },
-      { id: 'q1', group: 'exercise', navLabel: '問1. x → −∞ の不定形' },
-      { id: 'q2', group: 'exercise', navLabel: '問2. 右・左極限（絶対値）' },
-      { id: 'q3', group: 'exercise', navLabel: '問3. 右・左極限（指数）' },
-      { id: 'q4', group: 'exercise', navLabel: '問4. 挟み撃ち（ガウス記号）' },
-      { id: 'q5', group: 'exercise', navLabel: '問5. 三角関数の極限（基本）' },
-      { id: 'q6', group: 'exercise', navLabel: '問6. 三角関数の極限（置換）' },
-      { id: 'q7', group: 'exercise', navLabel: '問7. e の定義を使う極限' },
-      { id: 'q8', group: 'exercise', navLabel: '問8. 指数・対数の重要極限' }
+      { id: 'c1', group: 'learn',    shortLabel: '基本概念① 極限と四則演算',    nextLabel: '基本概念②' },
+      { id: 'c2', group: 'learn',    shortLabel: '基本概念② 右極限と左極限',    nextLabel: '例題 1' },
+      { id: 'e1', group: 'learn',    shortLabel: '例題 1 右・左極限の判定',     nextLabel: '基本概念③' },
+      { id: 'c3', group: 'learn',    shortLabel: '基本概念③ 関数の挟み撃ち',    nextLabel: '基本概念④' },
+      { id: 'c4', group: 'learn',    shortLabel: '基本概念④ sin x / x → 1',     nextLabel: '例題 2' },
+      { id: 'e2', group: 'learn',    shortLabel: '例題 2 挟み撃ちと三角関数',   nextLabel: '基本概念⑤' },
+      { id: 'c5', group: 'learn',    shortLabel: '基本概念⑤ e に関する極限',    nextLabel: '例題 3' },
+      { id: 'e3', group: 'learn',    shortLabel: '例題 3 e に関する極限計算',   nextLabel: '演習 問 1' },
+      { id: 'q1', group: 'exercise', shortLabel: '問 1 x → −∞ の不定形',        nextLabel: '問 2' },
+      { id: 'q2', group: 'exercise', shortLabel: '問 2 右・左極限（絶対値）',    nextLabel: '問 3' },
+      { id: 'q3', group: 'exercise', shortLabel: '問 3 右・左極限（指数）',      nextLabel: '問 4' },
+      { id: 'q4', group: 'exercise', shortLabel: '問 4 ガウス記号の挟み撃ち',    nextLabel: '問 5' },
+      { id: 'q5', group: 'exercise', shortLabel: '問 5 三角関数（基本）',        nextLabel: '問 6' },
+      { id: 'q6', group: 'exercise', shortLabel: '問 6 三角関数（置換）',        nextLabel: '問 7' },
+      { id: 'q7', group: 'exercise', shortLabel: '問 7 e の定義を使う極限',      nextLabel: '問 8' },
+      { id: 'q8', group: 'exercise', shortLabel: '問 8 指数・対数の重要極限',    nextLabel: null }
     ];
 
-    const CONCEPT_IDS = ['c1', 'c2', 'c3', 'c4', 'c5'];
-    const EXAMPLE_IDS = ['e1', 'e2', 'e3'];
+    let currentStepIndex = 0;
 
-    let currentIndex = 0;
-    let progress = loadProgress();
-
-    function createEmptyLessonData() {
-      return {
-        steps: {},
-        concept: false,
-        examples: false,
-        quiz: {},
-        lastStep: 0,
-        updatedAt: null
-      };
-    }
-
-    function loadProgress() {
+    function loadStorage() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createEmptyLessonData();
-        const all = JSON.parse(raw);
-        const saved = all && all[LESSON_ID] ? all[LESSON_ID] : {};
-        return {
-          steps: (saved.steps && typeof saved.steps === 'object') ? saved.steps : {},
-          concept: Boolean(saved.concept),
-          examples: Boolean(saved.examples),
-          quiz: (saved.quiz && typeof saved.quiz === 'object') ? saved.quiz : {},
-          lastStep: (typeof saved.lastStep === 'number' && saved.lastStep >= 0 && saved.lastStep < STEPS.length)
-            ? saved.lastStep
-            : 0,
-          updatedAt: saved.updatedAt || null
-        };
+        const data = raw ? JSON.parse(raw) : {};
+        if (!data[LESSON_ID] || typeof data[LESSON_ID] !== 'object') {
+          data[LESSON_ID] = { steps: {} };
+        }
+        if (!data[LESSON_ID].steps || typeof data[LESSON_ID].steps !== 'object') {
+          data[LESSON_ID].steps = {};
+        }
+        return data;
       } catch (e) {
-        return createEmptyLessonData();
+        return { [LESSON_ID]: { steps: {} } };
       }
     }
 
-    function saveProgress() {
-      progress.concept = CONCEPT_IDS.every(id => Boolean(progress.steps[id]));
-      progress.examples = EXAMPLE_IDS.every(id => Boolean(progress.steps[id]));
-      progress.updatedAt = new Date().toISOString();
+    function saveStorage(data) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        const all = raw ? JSON.parse(raw) : {};
-        all[LESSON_ID] = progress;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
-      } catch (e) {
-        // サンドボックス環境等で localStorage が使えない場合は無視
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function getStepStatus(stepId) {
+      const data = loadStorage();
+      return data[LESSON_ID].steps[stepId] || null;
+    }
+
+    function setStepStatus(stepId, status) {
+      const data = loadStorage();
+      data[LESSON_ID].steps[stepId] = status;
+      saveStorage(data);
+      updateAllUI();
+    }
+
+    function countDoneSteps() {
+      const data = loadStorage();
+      const stepsObj = data[LESSON_ID].steps;
+      let done = 0;
+      STEPS.forEach(s => {
+        const v = stepsObj[s.id];
+        if (v === 'done' || v === 'correct' || v === true) done++;
+      });
+      return done;
+    }
+
+    function findResumeIndex() {
+      const data = loadStorage();
+      const stepsObj = data[LESSON_ID].steps;
+      for (let i = 0; i < STEPS.length; i++) {
+        const v = stepsObj[STEPS[i].id];
+        if (v !== 'done' && v !== 'correct' && v !== true) {
+          return i;
+        }
+      }
+      return 0;
+    }
+
+    /* 導入画面 ↔ 学習画面の切替 */
+    function showIntro() {
+      closeSidebar();
+      document.body.classList.remove('mode-study');
+      document.body.classList.add('mode-intro');
+      updateIntroUI();
+      window.scrollTo(0, 0);
+    }
+
+    function startLesson(fromBeginning) {
+      document.body.classList.remove('mode-intro');
+      document.body.classList.add('mode-study');
+      const targetIndex = fromBeginning ? 0 : findResumeIndex();
+      selectStep(targetIndex);
+    }
+
+    /* ステップ表示切替 */
+    function selectStep(index) {
+      if (index < 0 || index >= STEPS.length) return;
+      currentStepIndex = index;
+      const step = STEPS[index];
+
+      document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+      const panel = document.getElementById('panel-' + step.id);
+      if (panel) panel.classList.add('active');
+
+      // 下部バー更新
+      document.getElementById('bottomStepIndicator').textContent = `Step ${index + 1} / ${STEPS.length}`;
+      const nextBtn = document.getElementById('btnNextFixed');
+      if (step.nextLabel) {
+        nextBtn.textContent = `次へ：${step.nextLabel} →`;
+        nextBtn.classList.remove('btn-finish');
+      } else {
+        nextBtn.textContent = '学習を終えて単元一覧へ ✓';
+        nextBtn.classList.add('btn-finish');
+      }
+
+      closeSidebar();
+      updateSidebarUI();
+      window.scrollTo(0, 0);
+    }
+
+    /* 下部「次へ」ボタン動作 */
+    function goNextStep() {
+      const current = STEPS[currentStepIndex];
+      // 概念・例題ステップは「次へ」で自動的に完了記録
+      if (current.group === 'learn') {
+        setStepStatus(current.id, 'done');
+      }
+
+      if (currentStepIndex < STEPS.length - 1) {
+        selectStep(currentStepIndex + 1);
+      } else {
+        window.location.href = 'index.html';
       }
     }
 
-    function isStepDone(step) {
-      if (step.group === 'exercise') {
-        return Boolean(progress.quiz[step.id]) || Boolean(progress.steps[step.id]);
-      }
-      return Boolean(progress.steps[step.id]);
+    /* 演習問題の自己採点記録 */
+    function recordQuiz(qid, status) {
+      setStepStatus(qid, status);
     }
 
-    function getCompletedCount() {
-      return STEPS.filter(isStepDone).length;
-    }
-
-    function typesetElement(el) {
-      if (!el || !window.MathJax || typeof window.MathJax.typesetPromise !== 'function') return;
-      window.MathJax.typesetPromise([el]).catch(() => {});
-    }
-
-    function renderSidebar() {
-      const navLearn = document.getElementById('navListLearn');
-      const navExercise = document.getElementById('navListExercise');
-      navLearn.innerHTML = '';
-      navExercise.innerHTML = '';
+    /* サイドバー描画・更新 */
+    function buildSidebar() {
+      const learnList = document.getElementById('navListLearn');
+      const exList = document.getElementById('navListExercise');
+      learnList.innerHTML = '';
+      exList.innerHTML = '';
 
       STEPS.forEach((step, idx) => {
         const li = document.createElement('li');
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'step-nav-item' + (idx === currentIndex ? ' active' : '');
-        btn.onclick = () => {
-          showStep(idx);
-          closeSidebar();
-        };
-
-        const textSpan = document.createElement('span');
-        textSpan.className = 'step-nav-text';
-        textSpan.textContent = step.navLabel;
-
-        const statusSpan = document.createElement('span');
-        statusSpan.className = 'step-nav-status';
-
-        if (step.group === 'exercise') {
-          const result = progress.quiz[step.id];
-          if (result === 'correct') {
-            statusSpan.textContent = '✓';
-            statusSpan.classList.add('done');
-          } else if (result === 'wrong') {
-            statusSpan.textContent = '↺';
-            statusSpan.classList.add('wrong');
-          } else if (progress.steps[step.id]) {
-            statusSpan.textContent = '✓';
-            statusSpan.classList.add('done');
-          } else {
-            statusSpan.textContent = '○';
-          }
-        } else {
-          if (progress.steps[step.id]) {
-            statusSpan.textContent = '✓';
-            statusSpan.classList.add('done');
-          } else {
-            statusSpan.textContent = '○';
-          }
-        }
-
-        btn.appendChild(textSpan);
-        btn.appendChild(statusSpan);
+        btn.className = 'step-nav-item';
+        btn.id = 'nav-item-' + step.id;
+        btn.onclick = () => selectStep(idx);
+        btn.innerHTML = `
+          <span class="step-nav-text">${step.shortLabel}</span>
+          <span class="step-nav-status" id="nav-status-${step.id}">○</span>
+        `;
         li.appendChild(btn);
 
         if (step.group === 'learn') {
-          navLearn.appendChild(li);
+          learnList.appendChild(li);
         } else {
-          navExercise.appendChild(li);
+          exList.appendChild(li);
         }
       });
     }
 
-    function updateProgressUI() {
-      const done = getCompletedCount();
-      const total = STEPS.length;
-      const pct = Math.round((done / total) * 100);
+    function updateSidebarUI() {
+      const data = loadStorage();
+      const stepsObj = data[LESSON_ID].steps;
 
-      document.getElementById('introProgressText').textContent = `進捗：${done} / ${total} 完了`;
-      document.getElementById('sidebarProgressText').textContent = `${done} / ${total}`;
-      document.getElementById('sidebarProgressFill').style.width = `${pct}%`;
+      STEPS.forEach((step, idx) => {
+        const btn = document.getElementById('nav-item-' + step.id);
+        const statusEl = document.getElementById('nav-status-' + step.id);
+        if (!btn || !statusEl) return;
 
-      const startBtn = document.getElementById('btnStartMain');
-      const restartBtn = document.getElementById('btnStartFromBeginning');
-      if (done > 0 || progress.lastStep > 0) {
-        if (done >= total) {
-          startBtn.textContent = '▶ 単元を見直す';
+        btn.classList.toggle('active', idx === currentStepIndex);
+
+        const val = stepsObj[step.id];
+        if (val === 'done' || val === 'correct' || val === true) {
+          statusEl.textContent = '✅';
+        } else if (val === 'wrong' || val === 'incorrect') {
+          statusEl.textContent = '❌';
         } else {
-          startBtn.textContent = `▶ 続きから再開（Step ${progress.lastStep + 1}へ）`;
+          statusEl.textContent = '○';
         }
-        restartBtn.style.display = 'inline-block';
-      } else {
-        startBtn.textContent = '▶ 学習をスタート';
-        restartBtn.style.display = 'none';
-      }
-    }
-
-    function updateJudgeUI(qid) {
-      const statusEl = document.getElementById(`status-${qid}`);
-      const btnCorrect = document.getElementById(`btn-${qid}-correct`);
-      const btnWrong = document.getElementById(`btn-${qid}-wrong`);
-      if (!statusEl || !btnCorrect || !btnWrong) return;
-
-      const result = progress.quiz[qid];
-      btnCorrect.classList.toggle('selected', result === 'correct');
-      btnWrong.classList.toggle('selected', result === 'wrong');
-      statusEl.classList.remove('correct', 'wrong');
-
-      if (result === 'correct') {
-        statusEl.textContent = '正解';
-        statusEl.classList.add('correct');
-      } else if (result === 'wrong') {
-        statusEl.textContent = '要復習';
-        statusEl.classList.add('wrong');
-      } else {
-        statusEl.textContent = '未判定';
-      }
-    }
-
-    function updateBottomBar() {
-      const total = STEPS.length;
-      const indicator = document.getElementById('bottomStepIndicator');
-      const nextBtn = document.getElementById('btnNextFixed');
-      indicator.textContent = `Step ${currentIndex + 1} / ${total}`;
-
-      if (currentIndex >= total - 1) {
-        nextBtn.textContent = '✓ 単元を完了して一覧へ';
-        nextBtn.classList.add('btn-finish');
-      } else {
-        const nextStep = STEPS[currentIndex + 1];
-        nextBtn.textContent = `次へ：${nextStep.navLabel} →`;
-        nextBtn.classList.remove('btn-finish');
-      }
-    }
-
-    function showStep(idx) {
-      if (idx < 0 || idx >= STEPS.length) return;
-      currentIndex = idx;
-      progress.lastStep = idx;
-      saveProgress();
-
-      document.body.classList.remove('mode-intro');
-      document.body.classList.add('mode-study');
-
-      document.querySelectorAll('.step-panel').forEach(panel => {
-        panel.classList.remove('active');
       });
 
-      const activePanel = document.getElementById(`panel-${STEPS[idx].id}`);
-      if (activePanel) {
-        activePanel.classList.add('active');
-        typesetElement(activePanel);
+      const done = countDoneSteps();
+      const pct = Math.round((done / STEPS.length) * 100);
+      document.getElementById('sidebarProgressText').textContent = `${done} / ${STEPS.length}`;
+      document.getElementById('sidebarProgressFill').style.width = pct + '%';
+    }
+
+    function updateQuizButtonsUI() {
+      const data = loadStorage();
+      const stepsObj = data[LESSON_ID].steps;
+
+      STEPS.filter(s => s.group === 'exercise').forEach(step => {
+        const val = stepsObj[step.id];
+        const pill = document.getElementById('pill-' + step.id);
+        const btnOk = document.getElementById('btn-correct-' + step.id);
+        const btnNg = document.getElementById('btn-wrong-' + step.id);
+        if (!pill || !btnOk || !btnNg) return;
+
+        btnOk.classList.remove('selected');
+        btnNg.classList.remove('selected');
+        pill.classList.remove('correct', 'wrong');
+
+        if (val === 'correct') {
+          pill.textContent = '⭕ 正解済み';
+          pill.classList.add('correct');
+          btnOk.classList.add('selected');
+        } else if (val === 'wrong' || val === 'incorrect') {
+          pill.textContent = '❌ 要復習';
+          pill.classList.add('wrong');
+          btnNg.classList.add('selected');
+        } else {
+          pill.textContent = '未記録';
+        }
+      });
+    }
+
+    function updateIntroUI() {
+      const done = countDoneSteps();
+      const introProgress = document.getElementById('introProgressText');
+      const btnMain = document.getElementById('btnStartMain');
+      const btnSub = document.getElementById('btnStartFromBeginning');
+
+      introProgress.textContent = `進捗：${done} / ${STEPS.length} 完了`;
+
+      if (done === 0) {
+        btnMain.textContent = '▶ 学習をスタート';
+        btnSub.style.display = 'none';
+      } else if (done < STEPS.length) {
+        const nextStep = STEPS[findResumeIndex()];
+        btnMain.textContent = `▶ 続きから再開（${nextStep.shortLabel}）`;
+        btnSub.style.display = 'inline-block';
+      } else {
+        btnMain.textContent = '▶ 最初から復習する';
+        btnSub.style.display = 'none';
       }
-
-      renderSidebar();
-      updateBottomBar();
-      updateProgressUI();
-      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    function startLesson(fromBeginning) {
-      const targetIdx = fromBeginning ? 0 : progress.lastStep;
-      showStep(targetIdx);
+    function updateAllUI() {
+      updateIntroUI();
+      updateSidebarUI();
+      updateQuizButtonsUI();
     }
 
-    function showIntro() {
-      closeSidebar();
-      document.body.classList.remove('mode-study');
-      document.body.classList.add('mode-intro');
-      updateProgressUI();
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }
-
-    function goNextStep() {
-      const step = STEPS[currentIndex];
-      if (step.group === 'learn') {
-        progress.steps[step.id] = true;
-      }
-      if (currentIndex >= STEPS.length - 1) {
-        progress.steps[step.id] = true;
-        saveProgress();
-        updateProgressUI();
-        window.location.href = 'index.html';
-        return;
-      }
-      saveProgress();
-      showStep(currentIndex + 1);
-    }
-
-    function recordJudge(qid, result) {
-      progress.quiz[qid] = result;
-      progress.steps[qid] = true;
-      saveProgress();
-      updateJudgeUI(qid);
-      renderSidebar();
-      updateProgressUI();
-    }
-
+    /* スマホ用サイドバー開閉 */
     function toggleSidebar() {
-      const sidebar = document.getElementById('stepSidebar');
-      const overlay = document.getElementById('sidebarOverlay');
-      const willOpen = !sidebar.classList.contains('open');
-      sidebar.classList.toggle('open', willOpen);
-      overlay.classList.toggle('open', willOpen);
+      document.getElementById('stepSidebar').classList.toggle('open');
+      document.getElementById('sidebarOverlay').classList.toggle('open');
     }
-
     function closeSidebar() {
       document.getElementById('stepSidebar').classList.remove('open');
       document.getElementById('sidebarOverlay').classList.remove('open');
     }
 
-    // 折りたたみ展開時に MathJax を再描画
-    document.querySelectorAll('details.fold-box').forEach(details => {
-      details.addEventListener('toggle', () => {
-        if (details.open) {
-          typesetElement(details);
-        }
-      });
+    /* 初期化 */
+    document.addEventListener('DOMContentLoaded', () => {
+      buildSidebar();
+      updateAllUI();
     });
-
-    // 初期描画
-    STEPS.filter(s => s.group === 'exercise').forEach(s => updateJudgeUI(s.id));
-    renderSidebar();
-    updateBottomBar();
-    updateProgressUI();
   </script>
+
 </body>
 </html>
