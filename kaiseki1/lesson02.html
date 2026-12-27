@@ -6,484 +6,372 @@
   <meta name="robots" content="noindex, nofollow">
   <title>1-2 関数の極限 - 解析学Ⅰ</title>
 
-  <!-- MathJax v3 設定 -->
+  <!-- MathJax v3 -->
   <script>
     window.MathJax = {
       tex: {
         inlineMath: [['$', '$'], ['\\(', '\\)']],
         displayMath: [['$$', '$$'], ['\\[', '\\]']]
       },
-      svg: {
-        fontCache: 'global'
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
       }
     };
   </script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
   <style>
-    /* ==========================================
-       ベース設定・カラー変数
-       ========================================== */
-    :root {
-      --bg-page: #f8fafc;
-      --bg-card: #ffffff;
-      --nav-bg: #1a202c;
-      --primary: #007bff;
-      --primary-hover: #0062cc;
-      --primary-soft: #ebf5ff;
-      --success: #10b981;
-      --success-hover: #059669;
-      --success-soft: #ecfdf5;
-      --danger: #ef4444;
-      --danger-soft: #fef2f2;
-      --warning-soft: #fffbeb;
-      --warning-border: #f59e0b;
-      --text-main: #1e293b;
-      --text-sub: #475569;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --nav-height: 56px;
-      --sidebar-width: 280px;
-      --bottom-bar-height: 68px;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
-
     html, body {
-      width: 100%;
-      min-height: 100%;
-      background-color: var(--bg-page);
-      color: var(--text-main);
+      height: 100%;
+    }
+    body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
       line-height: 1.75;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    body {
-      padding-top: var(--nav-height);
+      color: #1e293b;
+      background-color: #f8fafc;
+      padding-top: 56px;
+      overflow-x: hidden;
     }
 
     /* ==========================================
-       固定上部ナビゲーション (.global-nav)
+       🌐 上部固定ナビ
        ========================================== */
     .global-nav {
       position: fixed;
       top: 0;
       left: 0;
-      right: 0;
-      height: var(--nav-height);
-      background-color: var(--nav-bg);
+      width: 100%;
+      height: 56px;
+      background-color: #1a202c;
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 16px;
-      z-index: 1100;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+      padding: 0 14px;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+      gap: 10px;
     }
-
     .nav-left {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-width: 0;
+      min-width: 96px;
     }
-
-    .sidebar-toggle-btn {
-      display: none;
+    .btn-menu-toggle {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
       background: #334155;
-      color: #ffffff;
+      color: #f8fafc;
       border: 1px solid #475569;
-      border-radius: 8px;
       padding: 6px 11px;
-      font-size: 0.85rem;
-      font-weight: 600;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: bold;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.15s;
+      transition: background 0.2s;
     }
-
-    .sidebar-toggle-btn:hover {
+    .btn-menu-toggle:hover {
       background: #475569;
     }
-
-    .nav-title-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
+    body.mode-intro .btn-menu-toggle {
+      display: none !important;
     }
-
-    .nav-subject-tag {
-      font-size: 0.75rem;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.14);
-      color: #e2e8f0;
-      padding: 2px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-
-    .nav-unit-title {
-      font-size: 0.98rem;
-      font-weight: 700;
+    .nav-title {
+      font-size: 0.96rem;
+      font-weight: bold;
       color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      text-align: center;
+      flex: 1;
     }
-
-    .nav-exit-link {
+    .nav-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      min-width: 96px;
+    }
+    .btn-abort {
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      background: rgba(255, 255, 255, 0.1);
       color: #e2e8f0;
       text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.2);
       padding: 6px 12px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: bold;
       white-space: nowrap;
-      transition: background-color 0.15s, color 0.15s;
+      transition: all 0.2s;
     }
-
-    .nav-exit-link:hover {
-      background: rgba(239, 68, 68, 0.2);
-      border-color: rgba(239, 68, 68, 0.45);
+    .btn-abort:hover {
+      background: #dc2626;
+      border-color: #dc2626;
       color: #ffffff;
     }
 
     /* ==========================================
-       View 1: 導入画面 (#introScreen)
+       🚀 導入画面（スタート画面）
        ========================================== */
-    .intro-screen {
+    .intro-wrapper {
       max-width: 780px;
-      width: 92%;
-      margin: 32px auto 56px;
+      margin: 0 auto;
+      padding: 32px 16px 60px;
     }
-
+    body.mode-study .intro-wrapper {
+      display: none;
+    }
     .intro-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
       border-radius: 16px;
-      padding: 36px 32px;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      padding: 32px 30px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
     }
-
-    .unit-badge {
-      display: inline-block;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
+    .intro-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 12px;
     }
-
+    .badge-subject {
+      font-size: 0.78rem;
+      font-weight: bold;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+    .badge-unit {
+      font-size: 0.78rem;
+      font-weight: bold;
+      color: #475569;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
     .intro-title {
-      font-size: 1.85rem;
+      font-size: 1.75rem;
       font-weight: 800;
       color: #0f172a;
-      margin-bottom: 24px;
-      line-height: 1.3;
+      line-height: 1.35;
+      margin-bottom: 22px;
     }
-
-    .intro-section {
-      margin-bottom: 24px;
+    .intro-block {
+      margin-bottom: 22px;
     }
-
-    .intro-section h2 {
-      font-size: 1.08rem;
-      font-weight: 700;
+    .intro-block-title {
+      font-size: 1.05rem;
+      font-weight: bold;
       color: #0f172a;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
-      gap: 6px;
-    }
-
-    .intro-section p {
-      color: var(--text-sub);
-      font-size: 0.97rem;
-    }
-
-    .goal-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      border-radius: 12px;
-      padding: 18px 20px;
-      margin-bottom: 24px;
-    }
-
-    .goal-box h2 {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 10px;
-    }
-
-    .goal-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
       gap: 8px;
     }
-
-    .goal-list li {
-      position: relative;
-      padding-left: 22px;
+    .intro-block p {
+      color: #334155;
+      font-size: 0.96rem;
+    }
+    .goal-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 4px solid #0284c7;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+    .goal-box-title {
+      font-size: 0.96rem;
+      font-weight: bold;
+      color: #0369a1;
+      margin-bottom: 8px;
+    }
+    .goal-box ul {
+      padding-left: 20px;
+      color: #1e293b;
       font-size: 0.94rem;
-      color: var(--text-main);
     }
-
-    .goal-list li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      top: 0;
-      color: var(--primary);
-      font-weight: 800;
+    .goal-box li {
+      margin-bottom: 4px;
     }
-
-    .intro-progress-box {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 18px;
-      margin-bottom: 28px;
-    }
-
-    .intro-progress-header {
+    .intro-meta-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 26px;
       font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text-sub);
-      margin-bottom: 8px;
+      color: #475569;
+    }
+    .intro-progress-pill {
+      font-weight: bold;
+      color: #007bff;
+    }
+    .intro-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-start-main {
+      width: 100%;
+      max-width: 340px;
+      background: #007bff;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 15px 24px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 123, 255, 0.25);
+      transition: all 0.2s;
+    }
+    .btn-start-main:hover {
+      background: #0062cc;
+      transform: translateY(-1px);
+    }
+    .btn-start-sub {
+      background: none;
+      border: none;
+      color: #64748b;
+      font-size: 0.86rem;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+    .btn-start-sub:hover {
+      color: #007bff;
     }
 
-    .progress-track {
+    /* ==========================================
+       📚 学習画面レイアウト（左サイドバー + メイン）
+       ========================================== */
+    .study-layout {
+      display: none;
+    }
+    body.mode-study .study-layout {
+      display: block;
+    }
+
+    /* 左サイドバー（PC常時表示 / スマホ開閉） */
+    .step-sidebar {
+      position: fixed;
+      top: 56px;
+      left: 0;
+      width: 268px;
+      height: calc(100vh - 56px);
+      background: #ffffff;
+      border-right: 1px solid #e2e8f0;
+      overflow-y: auto;
+      z-index: 950;
+      padding: 16px 12px 28px;
+      transition: transform 0.25s ease;
+    }
+    .sidebar-progress-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .sidebar-progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    .sidebar-progress-bar {
       width: 100%;
-      height: 10px;
+      height: 7px;
       background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
     }
-
-    .progress-fill {
+    .sidebar-progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--primary), var(--success));
-      border-radius: 999px;
-      transition: width 0.35s ease;
+      background: linear-gradient(90deg, #007bff, #10b981);
+      transition: width 0.3s ease;
     }
-
-    .intro-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .btn-primary-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--primary);
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 14px 28px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      box-shadow: 0 4px 12px rgba(0, 123, 255, 0.24);
-      transition: background-color 0.15s, transform 0.1s;
-    }
-
-    .btn-primary-cta:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary-subtle {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #f1f5f9;
-      color: var(--text-sub);
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 12px 18px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background-color 0.15s, color 0.15s;
-    }
-
-    .btn-secondary-subtle:hover {
-      background: #e2e8f0;
-      color: var(--text-main);
-    }
-
-    .intro-back-wrap {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-    }
-
-    .intro-back-link {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .intro-back-link:hover {
-      color: var(--primary);
-      text-decoration: underline;
-    }
-
-    /* ==========================================
-       View 2: 学習画面 (#studyScreen)
-       ========================================== */
-    .study-screen {
-      display: none;
-      min-height: calc(100vh - var(--nav-height));
-    }
-
-    .study-screen.active {
-      display: block;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* 左サイドバー (.step-sidebar) */
-    .step-sidebar {
-      position: fixed;
-      top: var(--nav-height);
-      left: 0;
-      bottom: 0;
-      width: var(--sidebar-width);
-      background: #ffffff;
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      z-index: 1050;
-      transition: transform 0.25s ease;
-    }
-
-    .sidebar-top {
-      padding: 16px;
-      border-bottom: 1px solid var(--border);
-      background: #fcfdff;
-    }
-
-    .sidebar-progress-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-sub);
-      margin-bottom: 6px;
-    }
-
-    .btn-show-intro {
-      margin-top: 12px;
+    .sidebar-intro-btn {
       width: 100%;
+      text-align: left;
       background: #f1f5f9;
-      color: var(--text-main);
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       padding: 8px 10px;
-      font-size: 0.83rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: bold;
+      color: #334155;
       cursor: pointer;
-      text-align: center;
-      transition: background-color 0.15s;
+      margin-bottom: 14px;
+      transition: all 0.15s;
     }
-
-    .btn-show-intro:hover {
+    .sidebar-intro-btn:hover {
       background: #e2e8f0;
+      color: #0f172a;
     }
-
-    .sidebar-scroll {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px 10px 16px;
-    }
-
-    .sidebar-group-title {
+    .sidebar-group-label {
       font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
-      padding: 8px 10px 4px;
-      margin-top: 6px;
+      font-weight: bold;
+      color: #64748b;
+      padding: 8px 8px 4px;
+      letter-spacing: 0.03em;
     }
-
-    .sidebar-group-title:first-child {
-      margin-top: 0;
-    }
-
     .step-nav-list {
       list-style: none;
       display: flex;
       flex-direction: column;
       gap: 4px;
+      margin-bottom: 10px;
     }
-
-    .step-nav-btn {
+    .step-nav-item {
       width: 100%;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      padding: 9px 10px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-main);
       text-align: left;
-      cursor: pointer;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 10px;
       font-size: 0.84rem;
-      transition: background-color 0.15s, border-color 0.15s;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.15s;
+      line-height: 1.35;
     }
-
-    .step-nav-btn:hover {
+    .step-nav-item:hover {
       background: #f1f5f9;
     }
-
-    .step-nav-btn.current {
-      background: var(--primary-soft);
+    .step-nav-item.active {
+      background: #ebf8ff;
       border-color: #93c5fd;
       color: #0056b3;
-      font-weight: 700;
+      font-weight: bold;
     }
-
-    .step-status-icon {
-      flex-shrink: 0;
-      width: 20px;
-      text-align: center;
-      font-size: 0.9rem;
-    }
-
     .step-nav-text {
       flex: 1;
       min-width: 0;
@@ -491,216 +379,223 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-
-    .step-type-mini {
+    .step-nav-status {
+      font-size: 0.8rem;
+      font-weight: bold;
       flex-shrink: 0;
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: #f1f5f9;
-      color: var(--text-muted);
+      color: #94a3b8;
+    }
+    .step-nav-status.done {
+      color: #16a34a;
+    }
+    .step-nav-status.wrong {
+      color: #dc2626;
     }
 
-    .step-type-mini.type-concept { background: #e0f2fe; color: #0369a1; }
-    .step-type-mini.type-example { background: #fef3c7; color: #b45309; }
-    .step-type-mini.type-exercise { background: #ede9fe; color: #6d28d9; }
-
-    .sidebar-footer {
-      padding: 12px 14px;
-      border-top: 1px solid var(--border);
-      background: #f8fafc;
-    }
-
-    .btn-reset-unit {
-      width: 100%;
-      background: #ffffff;
-      color: var(--text-muted);
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: color 0.15s, border-color 0.15s, background-color 0.15s;
-    }
-
-    .btn-reset-unit:hover {
-      color: var(--danger);
-      border-color: #fca5a5;
-      background: var(--danger-soft);
-    }
-
-    /* モバイル用オーバーレイ */
+    /* スマホ用オーバーレイ */
     .sidebar-overlay {
       display: none;
       position: fixed;
-      top: var(--nav-height);
+      top: 56px;
       left: 0;
-      right: 0;
-      bottom: 0;
+      width: 100%;
+      height: calc(100vh - 56px);
       background: rgba(15, 23, 42, 0.45);
-      z-index: 1040;
+      z-index: 940;
     }
-
     .sidebar-overlay.open {
       display: block;
     }
 
-    /* メインコンテンツ領域 */
+    /* メインコンテンツエリア */
     .study-main {
-      margin-left: var(--sidebar-width);
-      padding: 28px 24px calc(var(--bottom-bar-height) + 40px);
+      margin-left: 268px;
+      padding: 24px 20px 104px;
     }
-
-    .content-card {
+    .study-inner {
       max-width: 820px;
       margin: 0 auto;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px 30px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
     }
 
+    /* ステップパネル */
     .step-panel {
       display: none;
     }
-
     .step-panel.active {
       display: block;
-      animation: fadeIn 0.2s ease;
+    }
+    .content-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 28px 30px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
+    /* ステップ見出し */
     .step-header {
-      margin-bottom: 22px;
+      border-bottom: 2px solid #f1f5f9;
       padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
     }
-
-    .step-meta-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .step-badge {
+    .step-type-badge {
       display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.76rem;
+      font-weight: bold;
       padding: 3px 10px;
       border-radius: 999px;
+      margin-bottom: 8px;
     }
-
-    .step-badge.concept { background: #e0f2fe; color: #0369a1; }
-    .step-badge.example { background: #fef3c7; color: #b45309; }
-    .step-badge.exercise { background: #ede9fe; color: #6d28d9; }
-
-    .step-num-label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-muted);
+    .badge-concept {
+      background: #e0f2fe;
+      color: #0369a1;
     }
-
-    .step-title {
-      font-size: 1.45rem;
+    .badge-example {
+      background: #ede9fe;
+      color: #6d28d9;
+    }
+    .badge-exercise {
+      background: #fef3c7;
+      color: #b45309;
+    }
+    .step-heading {
+      font-size: 1.4rem;
       font-weight: 800;
       color: #0f172a;
       line-height: 1.35;
     }
 
-    /* コンテンツ内タイポグラフィ・ボックス */
-    .step-body p {
+    /* 本文タイポグラフィ */
+    .sub-title {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #0f172a;
+      margin: 24px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid #007bff;
+    }
+    .sub-title:first-of-type {
+      margin-top: 4px;
+    }
+    .content-card p {
       margin-bottom: 14px;
-      font-size: 0.98rem;
-      color: var(--text-main);
+      font-size: 0.97rem;
+      color: #1e293b;
     }
-
-    .step-body ul, .step-body ol {
-      margin: 0 0 16px 22px;
-      color: var(--text-main);
-    }
-
-    .step-body li {
-      margin-bottom: 8px;
+    .content-card ul, .content-card ol {
+      padding-left: 22px;
+      margin-bottom: 14px;
       font-size: 0.96rem;
     }
-
-    .math-scroll {
-      overflow-x: auto;
-      padding: 4px 0;
-      margin: 10px 0 14px;
-      -webkit-overflow-scrolling: touch;
+    .content-card li {
+      margin-bottom: 6px;
     }
 
+    /* 数式横スクロール対応 */
+    .math-scroll {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 6px 0;
+      margin: 10px 0;
+    }
+
+    /* 定理・ポイント・定義ボックス */
     .theorem-box {
-      background: #f0f7ff;
-      border: 1px solid #bfdbfe;
-      border-left: 4px solid var(--primary);
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #2563eb;
       border-radius: 10px;
       padding: 16px 20px;
       margin: 18px 0;
     }
-
     .theorem-title {
+      font-weight: bold;
       font-size: 0.96rem;
-      font-weight: 800;
-      color: #0369a1;
+      color: #1d4ed8;
       margin-bottom: 8px;
     }
-
-    .point-box {
-      background: var(--warning-soft);
+    .tip-box {
+      background: #fffbeb;
       border: 1px solid #fde68a;
-      border-left: 4px solid var(--warning-border);
+      border-left: 4px solid #d97706;
       border-radius: 10px;
       padding: 14px 18px;
       margin: 18px 0;
+    }
+    .tip-title {
+      font-weight: bold;
       font-size: 0.94rem;
-    }
-
-    .point-title {
-      font-weight: 800;
       color: #b45309;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
-
-    .problem-box {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 18px 20px;
-      margin-bottom: 18px;
+    .def-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-left: 4px solid #059669;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 18px 0;
     }
-
-    .problem-label {
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: var(--primary);
+    .def-title {
+      font-weight: bold;
+      font-size: 0.96rem;
+      color: #047857;
       margin-bottom: 8px;
     }
 
-    /* 折りたたみ（ヒント・解答解説） */
-    details.hint-details,
-    details.solution-details {
-      border: 1px solid var(--border);
+    /* 図解ボックス */
+    .figure-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 18px 0;
+      text-align: center;
+    }
+    .figure-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .figure-caption {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: #475569;
+    }
+
+    /* 問題文ボックス */
+    .problem-statement {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .problem-statement ol {
+      margin-top: 10px;
+      margin-bottom: 0;
+    }
+    .problem-statement li {
+      margin-bottom: 8px;
+    }
+    .problem-statement li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ヒント・解答折りたたみ */
+    details.fold-box {
+      border: 1px solid #e2e8f0;
       border-radius: 10px;
       margin-bottom: 14px;
       background: #ffffff;
       overflow: hidden;
     }
-
-    details.hint-details summary,
-    details.solution-details summary {
+    details.fold-box summary {
       padding: 12px 16px;
-      font-weight: 700;
+      font-weight: bold;
       font-size: 0.94rem;
       cursor: pointer;
       list-style: none;
@@ -708,820 +603,763 @@
       align-items: center;
       justify-content: space-between;
       user-select: none;
+      transition: background 0.15s;
     }
-
-    details.hint-details summary::-webkit-details-marker,
-    details.solution-details summary::-webkit-details-marker {
+    details.fold-box summary::-webkit-details-marker {
       display: none;
     }
-
-    details.hint-details summary::after,
-    details.solution-details summary::after {
-      content: "＋";
-      font-weight: 800;
-      color: var(--text-muted);
+    details.fold-box summary::after {
+      content: "＋ 開く";
+      font-size: 0.8rem;
+      color: #64748b;
+      font-weight: normal;
     }
-
-    details[open] summary::after {
-      content: "－";
+    details.fold-box[open] summary::after {
+      content: "－ 閉じる";
     }
-
-    details.hint-details summary {
+    details.hint-box summary {
       background: #fffbeb;
       color: #b45309;
     }
-
-    details.solution-details summary {
-      background: #f1f5f9;
-      color: #1e293b;
+    details.hint-box summary:hover {
+      background: #fef3c7;
     }
-
-    .details-content {
-      padding: 16px 18px;
-      border-top: 1px solid var(--border);
+    details.solution-box summary {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+    details.solution-box summary:hover {
+      background: #dbeafe;
+    }
+    .fold-body {
+      padding: 16px 20px;
+      border-top: 1px solid #e2e8f0;
       font-size: 0.95rem;
     }
-
-    .details-content p:last-child,
-    .details-content ol:last-child {
+    .fold-body p:last-child,
+    .fold-body ol:last-child,
+    .fold-body ul:last-child {
       margin-bottom: 0;
     }
 
     /* 演習の自己採点エリア */
-    .grade-box {
+    .judge-area {
       margin-top: 22px;
-      padding: 18px 20px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      padding-top: 18px;
+      border-top: 1px solid #e2e8f0;
     }
-
-    .grade-header {
+    .judge-label {
+      font-size: 0.88rem;
+      font-weight: bold;
+      color: #475569;
+      margin-bottom: 10px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 12px;
     }
-
-    .grade-label {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .grade-status-pill {
+    .judge-status-pill {
       font-size: 0.78rem;
-      font-weight: 700;
-      padding: 3px 10px;
+      padding: 2px 10px;
       border-radius: 999px;
-      background: #e2e8f0;
-      color: var(--text-sub);
+      background: #f1f5f9;
+      color: #64748b;
     }
-
-    .grade-status-pill.correct {
-      background: var(--success-soft);
-      color: #047857;
-      border: 1px solid #a7f3d0;
+    .judge-status-pill.correct {
+      background: #dcfce7;
+      color: #15803d;
     }
-
-    .grade-status-pill.wrong {
-      background: var(--danger-soft);
+    .judge-status-pill.wrong {
+      background: #fee2e2;
       color: #b91c1c;
-      border: 1px solid #fecaca;
     }
-
-    .grade-buttons {
-      display: flex;
-      flex-wrap: wrap;
+    .judge-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
-
-    .btn-grade {
-      flex: 1;
-      min-width: 150px;
-      padding: 11px 16px;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
+    .btn-judge {
+      padding: 11px 14px;
+      border-radius: 8px;
       border: 2px solid #cbd5e1;
       background: #ffffff;
-      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: bold;
+      color: #334155;
+      cursor: pointer;
       transition: all 0.15s;
     }
-
-    .btn-grade.btn-correct:hover {
-      border-color: var(--success);
-      background: var(--success-soft);
-      color: #047857;
+    .btn-judge.btn-correct:hover,
+    .btn-judge.btn-correct.selected {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #15803d;
     }
-
-    .btn-grade.btn-correct.selected {
-      border-color: var(--success);
-      background: var(--success);
-      color: #ffffff;
-    }
-
-    .btn-grade.btn-wrong:hover {
-      border-color: var(--danger);
-      background: var(--danger-soft);
+    .btn-judge.btn-wrong:hover,
+    .btn-judge.btn-wrong.selected {
+      background: #fee2e2;
+      border-color: #ef4444;
       color: #b91c1c;
-    }
-
-    .btn-grade.btn-wrong.selected {
-      border-color: var(--danger);
-      background: var(--danger);
-      color: #ffffff;
     }
 
     /* ==========================================
-       固定下部バー (.bottom-bar)
+       ⬇️ 下部固定バー（「次へ」専用・戻るなし）
        ========================================== */
     .bottom-bar {
       position: fixed;
       bottom: 0;
-      left: var(--sidebar-width);
+      left: 268px;
       right: 0;
-      height: var(--bottom-bar-height);
+      height: 68px;
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(6px);
-      border-top: 1px solid var(--border);
+      border-top: 1px solid #e2e8f0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 24px;
-      z-index: 1020;
+      z-index: 900;
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.05);
     }
-
-    .bottom-progress-text {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text-sub);
+    .bottom-step-indicator {
+      font-size: 0.88rem;
+      font-weight: bold;
+      color: #64748b;
     }
-
-    .btn-next-step {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: var(--primary);
+    .btn-next-fixed {
+      background: #007bff;
       color: #ffffff;
       border: none;
       border-radius: 10px;
       padding: 11px 22px;
       font-size: 0.95rem;
-      font-weight: 700;
+      font-weight: bold;
       cursor: pointer;
       text-decoration: none;
-      transition: background-color 0.15s;
-    }
-
-    .btn-next-step:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-next-step.finish {
-      background: var(--success);
-    }
-
-    .btn-next-step.finish:hover {
-      background: var(--success-hover);
-    }
-
-    /* ==========================================
-       カスタム確認モーダル（confirm()不使用）
-       ========================================== */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.5);
-      display: none;
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 2000;
+      gap: 6px;
+      transition: background 0.2s;
+      white-space: nowrap;
+      max-width: 72vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-
-    .modal-backdrop.open {
-      display: flex;
+    .btn-next-fixed:hover {
+      background: #0062cc;
     }
-
-    .modal-card {
-      background: #ffffff;
-      border-radius: 14px;
-      max-width: 400px;
-      width: 100%;
-      padding: 24px;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.2);
+    .btn-next-fixed.btn-finish {
+      background: #10b981;
     }
-
-    .modal-title {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: #0f172a;
-      margin-bottom: 8px;
-    }
-
-    .modal-desc {
-      font-size: 0.9rem;
-      color: var(--text-sub);
-      margin-bottom: 20px;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-    }
-
-    .btn-modal-cancel {
-      background: #f1f5f9;
-      color: var(--text-main);
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 8px 16px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-modal-danger {
-      background: var(--danger);
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 16px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
+    .btn-next-fixed.btn-finish:hover {
+      background: #059669;
     }
 
     /* ==========================================
-       レスポンシブ対応（900px未満はモバイルレイアウト）
+       📱 レスポンシブ対応
        ========================================== */
-    @media (max-width: 899px) {
-      .study-screen.active ~ .dummy,
-      body.in-study .sidebar-toggle-btn {
-        display: inline-flex;
+    @media (min-width: 901px) {
+      .btn-menu-toggle {
+        display: none;
       }
-
+    }
+    @media (max-width: 900px) {
       .step-sidebar {
         transform: translateX(-100%);
-        box-shadow: 4px 0 20px rgba(15, 23, 42, 0.16);
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.18);
       }
-
       .step-sidebar.open {
         transform: translateX(0);
       }
-
       .study-main {
         margin-left: 0;
-        padding: 18px 14px calc(var(--bottom-bar-height) + 28px);
+        padding: 16px 12px 96px;
       }
-
-      .content-card {
-        padding: 22px 18px;
-        border-radius: 12px;
-      }
-
       .bottom-bar {
         left: 0;
         padding: 0 14px;
       }
-
+      .content-card {
+        padding: 20px 18px;
+      }
       .intro-card {
-        padding: 24px 20px;
+        padding: 24px 18px;
       }
-
       .intro-title {
-        font-size: 1.5rem;
+        font-size: 1.42rem;
       }
-
-      .step-title {
-        font-size: 1.25rem;
+      .step-heading {
+        font-size: 1.2rem;
       }
-
-      .nav-subject-tag {
-        display: none;
+      .nav-left, .nav-right {
+        min-width: auto;
+      }
+      .judge-buttons {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
-<body>
+<body class="mode-intro">
 
-  <!-- 固定上部ナビゲーション -->
-  <nav class="global-nav">
+  <!-- 🌐 上部固定ナビ -->
+  <header class="global-nav">
     <div class="nav-left">
-      <button type="button" class="sidebar-toggle-btn" id="mobileSidebarBtn" onclick="toggleMobileSidebar()">☰ ステップ</button>
-      <div class="nav-title-group">
-        <span class="nav-subject-tag">解析学Ⅰ</span>
-        <span class="nav-unit-title">1-2 関数の極限</span>
-      </div>
+      <button type="button" class="btn-menu-toggle" onclick="toggleSidebar()">☰ ステップ</button>
     </div>
-    <a href="index.html" class="nav-exit-link">✕ 学習を中断</a>
-  </nav>
+    <div class="nav-title">1-2 関数の極限</div>
+    <div class="nav-right">
+      <a href="index.html" class="btn-abort">✕ 学習を中断</a>
+    </div>
+  </header>
 
   <!-- ==========================================
-       View 1: 導入画面
+       🚀 導入画面（スタート画面）
        ========================================== -->
-  <main class="intro-screen" id="introScreen">
+  <main class="intro-wrapper" id="introScreen">
     <div class="intro-card">
-      <span class="unit-badge">解析学Ⅰ / 1-2</span>
+      <div class="intro-badges">
+        <span class="badge-subject">解析学Ⅰ</span>
+        <span class="badge-unit">1章 極限 / 1-2</span>
+      </div>
+
       <h1 class="intro-title">関数の極限</h1>
 
-      <section class="intro-section">
-        <h2>なぜこの単元が重要なのか？</h2>
+      <div class="intro-block">
+        <h2 class="intro-block-title">💡 なぜこの単元が重要なのか？</h2>
         <p>
-          1-1 で学んだ「数列の極限」では番号 $n$ が $1, 2, 3, \dots$ と飛び飛びの値しか動きませんでしたが、関数の極限では実数 $x$ が連続的にある値へ近づきます。次の単元で学ぶ「連続性」や、第2章の「微分」は、すべてこの関数の極限を使って定義されます。特に後半で扱う $\lim_{x \to 0} \frac{\sin x}{x} = 1$ と $e$ に関する極限は、三角関数や指数・対数関数の微分公式を導く土台になるため、確実に計算できるようになっておく必要があります。
+          1-1 で学んだ「数列の極限」では番号 $n$ が $1, 2, 3, \dots$ と飛び飛びの値しか動きませんでしたが、関数の極限では実数 $x$ が連続的にある値へ近づきます。次の単元で学ぶ<strong>「連続性」</strong>や、第2章の<strong>「微分」</strong>は、すべてこの関数の極限を使って定義されます。特に後半で扱う $\displaystyle \lim_{x \to 0} \frac{\sin x}{x} = 1$ と <strong>$e$ に関する極限</strong>は、三角関数や指数・対数関数の微分公式を導く土台になるため、確実に計算できるようになっておく必要があります。
         </p>
-      </section>
+      </div>
 
-      <section class="goal-box">
-        <h2>🎯 この単元のゴール</h2>
-        <ul class="goal-list">
+      <div class="goal-box">
+        <div class="goal-box-title">🎯 この単元のゴール</div>
+        <ul>
           <li>関数の極限（収束・発散・振動）と四則演算、不定形の処理手順を説明できる</li>
-          <li>右極限と左極限を求め、関数の極限が存在するかどうかを判定できる</li>
-          <li>関数版の挟み撃ちの原理を使い、$\lim_{x \to 0} \frac{\sin x}{x} = 1$ の応用計算ができる</li>
-          <li>$e$ に関する重要極限を使って、指数・対数を含む極限を計算できる</li>
+          <li><strong>右極限</strong>と<strong>左極限</strong>を求め、関数の極限が存在するかどうかを判定できる</li>
+          <li>関数版の<strong>挟み撃ちの原理</strong>を使い、$\displaystyle \lim_{x \to 0} \frac{\sin x}{x} = 1$ の応用計算ができる</li>
+          <li><strong>$e$ に関する重要極限</strong>を使って、指数・対数を含む極限を計算できる</li>
         </ul>
-      </section>
+      </div>
 
-      <div class="intro-progress-box">
-        <div class="intro-progress-header">
-          <span>現在の学習進捗</span>
-          <span id="introProgressText">0 / 16 ステップ完了</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="introProgressBar"></div>
-        </div>
+      <div class="intro-meta-bar">
+        <span>構成：基本概念 5 ／ 例題 3 ／ 演習 8（全16ステップ）</span>
+        <span class="intro-progress-pill" id="introProgressText">進捗：0 / 16 完了</span>
       </div>
 
       <div class="intro-actions">
-        <button type="button" class="btn-primary-cta" id="btnStartPrimary" onclick="startStudy(false)">▶ 学習をスタート</button>
-        <button type="button" class="btn-secondary-subtle hidden" id="btnStartFromFirst" onclick="startStudy(true)">最初からやり直す（Step 1）</button>
-      </div>
-
-      <div class="intro-back-wrap">
-        <a href="index.html" class="intro-back-link">← 単元一覧へ戻る</a>
+        <button type="button" class="btn-start-main" id="btnStartMain" onclick="startLesson(false)">▶ 学習をスタート</button>
+        <button type="button" class="btn-start-sub" id="btnStartFromBeginning" onclick="startLesson(true)" style="display:none;">最初からやり直す（Step 1へ）</button>
       </div>
     </div>
   </main>
 
   <!-- ==========================================
-       View 2: 学習画面
+       📚 学習画面（左サイドバー + メイン + 下部バー）
        ========================================== -->
-  <div class="study-screen" id="studyScreen">
-    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeMobileSidebar()"></div>
+  <div class="study-layout" id="studyLayout">
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 
     <!-- 左サイドバー -->
-    <aside class="step-sidebar" id="stepSidebar">
-      <div class="sidebar-top">
-        <div class="sidebar-progress-row">
-          <span>単元進捗</span>
-          <span id="sidebarProgressText">0 / 16 完了</span>
+    <aside class="step-sidebar" id="stepSidebar" aria-label="学習ステップ一覧">
+      <div class="sidebar-progress-box">
+        <div class="sidebar-progress-top">
+          <span>この単元の進捗</span>
+          <span id="sidebarProgressText">0 / 16</span>
         </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="sidebarProgressBar"></div>
+        <div class="sidebar-progress-bar">
+          <div class="sidebar-progress-fill" id="sidebarProgressFill"></div>
         </div>
-        <button type="button" class="btn-show-intro" onclick="showIntro()">📖 導入画面を見る</button>
       </div>
 
-      <div class="sidebar-scroll">
-        <div class="sidebar-group-title">基本概念・例題</div>
-        <ul class="step-nav-list" id="sidebarConceptList"></ul>
+      <button type="button" class="sidebar-intro-btn" onclick="showIntro()">📌 単元の概要・ゴールを見る</button>
 
-        <div class="sidebar-group-title">演習問題</div>
-        <ul class="step-nav-list" id="sidebarExerciseList"></ul>
-      </div>
+      <div class="sidebar-group-label">📖 講義と例題</div>
+      <ul class="step-nav-list" id="navListLearn"></ul>
 
-      <div class="sidebar-footer">
-        <button type="button" class="btn-reset-unit" onclick="openResetModal()">この単元の進捗をリセット</button>
-      </div>
+      <div class="sidebar-group-label">✏️ 演習問題（全8問）</div>
+      <ul class="step-nav-list" id="navListExercise"></ul>
     </aside>
 
     <!-- メインコンテンツ -->
     <main class="study-main">
-      <div class="content-card">
+      <div class="study-inner">
 
-        <!-- Step 1 -->
-        <section class="step-panel" id="step-1" data-step="1">
-          <div class="step-header">
-            <div class="step-meta-row">
-              <span class="step-badge concept">基本概念 1</span>
-              <span class="step-num-label">Step 1 / 16</span>
+        <!-- Step 1: 基本概念① -->
+        <section class="step-panel" id="panel-c1">
+          <div class="content-card">
+            <div class="step-header">
+              <span class="step-type-badge badge-concept">Step 1 / 16 ｜ 基本概念①</span>
+              <h1 class="step-heading">関数の極限と四則演算</h1>
             </div>
-            <h2 class="step-title">関数の極限と四則演算</h2>
-          </div>
-          <div class="step-body">
+
+            <h2 class="sub-title">1. 関数の収束・発散・振動</h2>
+            <div class="def-box">
+              <div class="def-title">📗 関数の極限（収束）</div>
+              <p>
+                関数 $f(x)$ において、$x$ が $a$ 以外の値（$x \neq a$）をとりながら $a$ に限りなく近づくとき、$f(x)$ の値が一定の有限な実数 $\alpha$ に限りなく近づくならば、$f(x)$ は $\alpha$ に<strong>収束する</strong>といい、次のように書きます。
+              </p>
+              <div class="math-scroll">
+                $$\lim_{x \to a} f(x) = \alpha \quad \text{または} \quad x \to a \text{ のとき } f(x) \to \alpha$$
+              </div>
+              <p style="margin-bottom: 0;">
+                この $\alpha$ を $x \to a$ における $f(x)$ の<strong>極限（極限値）</strong>といいます。
+              </p>
+            </div>
+
             <p>
-              関数 $f(x)$ において、$x$ が $a$ 以外の値（$x \neq a$）をとりながら $a$ に限りなく近づくとき、$f(x)$ の値が一定の値 $\alpha$ に限りなく近づくならば、$f(x)$ は $\alpha$ に<strong>収束する</strong>といい、次のように書きます。
+              $x \to a$ の極限では $x = a$ そのものの値 $f(a)$ は関係ありません。そのため、$\dfrac{x^2 - 1}{x - 1}$ のように $x = 1$ を直接代入できない式でも極限を考えることができます。
             </p>
-            <div class="math-scroll">
-              $$\lim_{x \to a} f(x) = \alpha \quad (\text{または } x \to a \text{ のとき } f(x) \to \alpha)$$
-            </div>
-            <p>このとき $\alpha$ を $x \to a$ における $f(x)$ の<strong>極限（極限値）</strong>といいます。</p>
-
-            <div class="point-box">
-              <div class="point-title">ポイント</div>
-              $x \to a$ の極限では $x = a$ そのものでの値 $f(a)$ は関係ありません。たとえば $f(x) = \dfrac{x^2 - 1}{x - 1}$ は $x = 1$ を代入できませんが、$x \neq 1$ として約分すれば $f(x) = x + 1$ となり、極限は $2$ と求められます。
-            </div>
 
             <ul>
-              <li><strong>発散：</strong>$f(x)$ が限りなく大きくなるとき $\displaystyle \lim_{x \to a} f(x) = +\infty$、限りなく小さくなるとき $\displaystyle \lim_{x \to a} f(x) = -\infty$ と書き、発散するといいます。</li>
-              <li><strong>振動：</strong>収束もせず、$+\infty$ にも $-\infty$ にも発散しないとき、<strong>振動する</strong>といいます（例：$x \to 0$ における $\sin\dfrac{1}{x}$）。</li>
-              <li><strong>$x \to \pm\infty$ の極限：</strong>$x$ を限りなく大きく（または負の方向に限りなく小さく）したときの極限も同様に $\displaystyle \lim_{x \to \infty} f(x)$、$\displaystyle \lim_{x \to -\infty} f(x)$ と表します。</li>
+              <li>
+                <strong>発散</strong>：
+                <ul>
+                  <li>$f(x)$ が限りなく大きくなるとき、$\displaystyle \lim_{x \to a} f(x) = +\infty$（正の無限大に発散）。</li>
+                  <li>$f(x)$ が負の方向に限りなく大きくなるとき、$\displaystyle \lim_{x \to a} f(x) = -\infty$（負の無限大に発散）。</li>
+                </ul>
+              </li>
+              <li>
+                <strong>振動</strong>：収束もせず、$+\infty$ にも $-\infty$ にも発散しないとき、<strong>振動する</strong>といいます（例：$x \to 0$ における $\sin\dfrac{1}{x}$）。
+              </li>
+              <li>
+                <strong>$x \to \pm\infty$ の極限</strong>：$x$ を限りなく大きく（または負の方向に限りなく小さく）したときの極限も同様に $\displaystyle \lim_{x \to \infty} f(x)$、$\displaystyle \lim_{x \to -\infty} f(x)$ と表します。
+              </li>
             </ul>
 
+            <h2 class="sub-title">2. 極限の四則演算</h2>
             <div class="theorem-box">
-              <div class="theorem-title">極限の四則演算</div>
-              <p>$\displaystyle \lim_{x \to a} f(x) = \alpha$、$\displaystyle \lim_{x \to a} g(x) = \beta$ がともに収束するとき、次が成り立ちます（$k, l$ は定数）。</p>
-              <ul>
-                <li>$\displaystyle \lim_{x \to a} \{k f(x) + l g(x)\} = k\alpha + l\beta$</li>
-                <li>$\displaystyle \lim_{x \to a} f(x)g(x) = \alpha\beta$</li>
-                <li>$\displaystyle \lim_{x \to a} \frac{f(x)}{g(x)} = \frac{\alpha}{\beta} \quad (\text{ただし } \beta \neq 0)$</li>
-              </ul>
+              <div class="theorem-title">📘 極限の四則演算</div>
+              <p>
+                $\displaystyle \lim_{x \to a} f(x) = \alpha$、$\displaystyle \lim_{x \to a} g(x) = \beta$ がともに収束するとき、次が成り立ちます（$k, l$ は定数）。
+              </p>
+              <div class="math-scroll">
+                $$\lim_{x \to a} \{k f(x) + l g(x)\} = k\alpha + l\beta$$
+                $$\lim_{x \to a} f(x)g(x) = \alpha\beta, \qquad \lim_{x \to a} \frac{f(x)}{g(x)} = \frac{\alpha}{\beta} \quad (\text{ただし } \beta \neq 0)$$
+              </div>
             </div>
 
+            <h2 class="sub-title">3. 不定形の扱い</h2>
             <p>
-              <strong>不定形の扱い：</strong>そのまま近づけると $\dfrac{0}{0}$、$\dfrac{\infty}{\infty}$、$\infty - \infty$、$0 \cdot \infty$ のような形になる場合を<strong>不定形</strong>といいます。不定形は極限がすぐには決まらないため、<strong>因数分解して約分する・有理化する・分母の最高次の項で割る</strong>などの式変形を行って不定形を解消します。
+              そのまま近づけると次のような形になる場合、これだけでは極限値が決まりません。このような形を<strong>不定形</strong>といいます。
             </p>
+            <div class="math-scroll">
+              $$\frac{0}{0}, \qquad \frac{\infty}{\infty}, \qquad \infty - \infty, \qquad 0 \times \infty$$
+            </div>
+
+            <div class="tip-box">
+              <div class="tip-title">💡 不定形の基本対処法</div>
+              <ul style="margin-bottom: 0;">
+                <li><strong>$\dfrac{0}{0}$ 型</strong>：因数分解して共通因数 $(x - a)$ を約分する、または根号を含む場合は有理化する。</li>
+                <li><strong>$\dfrac{\infty}{\infty}$ 型</strong>：分母で最も次数の高い項で分子・分母を割る。</li>
+                <li><strong>$\infty - \infty$ 型</strong>：根号の差は有理化して $\dfrac{\infty}{\infty}$ 型に持ち込む（$x \to -\infty$ のときは $\sqrt{x^2} = -x$ の符号に注意）。</li>
+              </ul>
+            </div>
           </div>
         </section>
 
-        <!-- Step 2 -->
-        <section class="step-panel" id="step-2" data-step="2">
-          <div class="step-header">
-            <div class="step-meta-row">
-              <span class="step-badge concept">基本概念 2</span>
-              <span class="step-num-label">Step 2 / 16</span>
+        <!-- Step 2: 基本概念② -->
+        <section class="step-panel" id="panel-c2">
+          <div class="content-card">
+            <div class="step-header">
+              <span class="step-type-badge badge-concept">Step 2 / 16 ｜ 基本概念②</span>
+              <h1 class="step-heading">右極限と左極限</h1>
             </div>
-            <h2 class="step-title">右極限と左極限</h2>
-          </div>
-          <div class="step-body">
+
             <p>
               数直線上で $x$ を $a$ に近づける方法には、右側（$a$ より大きい側）から近づける方法と、左側（$a$ より小さい側）から近づける方法の2通りがあります。
             </p>
 
-            <div class="theorem-box">
-              <div class="theorem-title">右極限と左極限の表記</div>
-              <p><strong>右極限：</strong>$x &gt; a$ を保ちながら $a$ に近づけるとき、$f(x)$ が一定の値 $\alpha$ に限りなく近づくならば、次のように表します。</p>
-              <div class="math-scroll">
-                $$\lim_{x \to a+0} f(x) = \alpha \quad (\text{または } x \to a+0 \text{ のとき } f(x) \to \alpha)$$
-              </div>
-              <p><strong>左極限：</strong>$x &lt; a$ を保ちながら $a$ に近づけるとき、$f(x)$ が一定の値 $\alpha$ に限りなく近づくならば、次のように表します。</p>
-              <div class="math-scroll">
-                $$\lim_{x \to a-0} f(x) = \alpha \quad (\text{または } x \to a-0 \text{ のとき } f(x) \to \alpha)$$
-              </div>
+            <div class="def-box">
+              <div class="def-title">📗 右極限と左極限</div>
+              <ul style="margin-bottom: 0;">
+                <li>
+                  <strong>右極限</strong>：$x &gt; a$ を保ちながら $a$ に近づけるとき、$f(x)$ が一定の値 $\alpha$ に限りなく近づくならば、
+                  <div class="math-scroll">$$\lim_{x \to a+0} f(x) = \alpha \quad \left(\text{または } x \to a+0 \text{ のとき } f(x) \to \alpha\right)$$</div>
+                </li>
+                <li>
+                  <strong>左極限</strong>：$x &lt; a$ を保ちながら $a$ に近づけるとき、$f(x)$ が一定の値 $\alpha$ に限りなく近づくならば、
+                  <div class="math-scroll">$$\lim_{x \to a-0} f(x) = \alpha \quad \left(\text{または } x \to a-0 \text{ のとき } f(x) \to \alpha\right)$$</div>
+                </li>
+              </ul>
             </div>
 
-            <div class="point-box">
-              <div class="point-title">補足</div>
-              $a = 0$ のときは $\displaystyle \lim_{x \to +0} f(x)$、$\displaystyle \lim_{x \to -0} f(x)$ と書きます。
+            <div class="tip-box">
+              <div class="tip-title">💡 表記の略記</div>
+              <p style="margin-bottom: 0;">
+                $a = 0$ のときは、$\displaystyle \lim_{x \to +0} f(x)$、$\displaystyle \lim_{x \to -0} f(x)$ のように $0$ を省略して書くことがあります。絶対値や $\dfrac{1}{x}$、場合分けを含む関数では、右極限と左極限を分けて調べるのが基本です。
+              </p>
             </div>
           </div>
         </section>
 
-        <!-- Step 3 -->
-        <section class="step-panel" id="step-3" data-step="3">
-          <div class="step-header">
-            <div class="step-meta-row">
-              <span class="step-badge example">例題 1</span>
-              <span class="step-num-label">Step 3 / 16</span>
-            </div>
-            <h2 class="step-title">右極限・左極限の判定</h2>
-          </div>
-          <div class="step-body">
-            <div class="problem-box">
-              <div class="problem-label">問題</div>
-              <p>次の極限を調べよ。</p>
-              <ol>
-                <li>$\displaystyle \lim_{x \to 0} \frac{|x|}{x}$</li>
-                <li>$\displaystyle \lim_{x \to +0} e^{\frac{1}{x}}$ および $\displaystyle \lim_{x \to -0} e^{\frac{1}{x}}$</li>
-              </ol>
+        <!-- Step 3: 例題1 -->
+        <section class="step-panel" id="panel-e1">
+          <div class="content-card">
+            <div class="step-header">
+              <span class="step-type-badge badge-example">Step 3 / 16 ｜ 例題 1</span>
+              <h1 class="step-heading">右極限・左極限の判定</h1>
             </div>
 
-            <details class="solution-details">
-              <summary>📖 解答・解説を見る</summary>
-              <div class="details-content">
-                <p><strong>考え方：</strong><br>
-                (1) 絶対値 $|x|$ は $x &gt; 0$ と $x &lt; 0$ で符号が変わるため、右極限と左極限に分けて計算します。<br>
-                (2) $x \to 0$ のとき $\frac{1}{x}$ は近づく方向によって $+\infty$ にも $-\infty$ にもなるため、指数関数 $e^t$ の挙動が大きく変わります。</p>
+            <div class="problem-statement">
+              次の関数について、右極限と左極限をそれぞれ求めよ。(1) では $\displaystyle \lim_{x \to 0} f(x)$ が存在するかも答えよ。
+              <div class="math-scroll">
+                $$(1)\ f(x) = \frac{|x|}{x}\quad (x \to +0,\ x \to -0) \qquad\qquad (2)\ f(x) = e^{\frac{1}{x}}\quad (x \to +0,\ x \to -0)$$
+              </div>
+            </div>
 
-                <p><strong>解答：</strong></p>
-                <ol>
-                  <li>
-                    $x &gt; 0$ のとき $|x| = x$ なので、右極限は
-                    <div class="math-scroll">
-                      $$\lim_{x \to +0} \frac{|x|}{x} = \lim_{x \to +0} \frac{x}{x} = 1$$
-                    </div>
-                    $x &lt; 0$ のとき $|x| = -x$ なので、左極限は
-                    <div class="math-scroll">
-                      $$\lim_{x \to -0} \frac{|x|}{x} = \lim_{x \to -0} \frac{-x}{x} = -1$$
-                    </div>
-                    右極限と左極限が一致しないため、$\displaystyle \lim_{x \to 0} \frac{|x|}{x}$ は<strong>存在しない</strong>。
-                  </li>
-                  <li>
-                    $x \to +0$ のとき $\frac{1}{x} \to +\infty$ であるから、
-                    <div class="math-scroll">
-                      $$\lim_{x \to +0} e^{\frac{1}{x}} = +\infty$$
-                    </div>
-                    $x \to -0$ のとき $\frac{1}{x} \to -\infty$ であるから、
-                    <div class="math-scroll">
-                      $$\lim_{x \to -0} e^{\frac{1}{x}} = 0$$
-                    </div>
-                  </li>
-                </ol>
+            <details class="fold-box hint-box">
+              <summary>💡 考え方のヒント</summary>
+              <div class="fold-body">
+                <p>(1) $x &gt; 0$ なら $|x| = x$、$x &lt; 0$ なら $|x| = -x$ として絶対値を外しましょう。</p>
+                <p>(2) まず指数部分 $\dfrac{1}{x}$ が $x \to +0$ と $x \to -0$ でそれぞれどこに向かうかを確認します。</p>
+              </div>
+            </details>
+
+            <details class="fold-box solution-box">
+              <summary>📘 解答・解説を見る</summary>
+              <div class="fold-body">
+                <p><strong>(1)</strong> $x &gt; 0$ のとき $|x| = x$ より $\dfrac{|x|}{x} = 1$ なので、</p>
+                <div class="math-scroll">$$\lim_{x \to +0} \frac{|x|}{x} = \lim_{x \to +0} 1 = 1$$</div>
+                <p>$x &lt; 0$ のとき $|x| = -x$ より $\dfrac{|x|}{x} = -1$ なので、</p>
+                <div class="math-scroll">$$\lim_{x \to -0} \frac{|x|}{x} = \lim_{x \to -0} (-1) = -1$$</div>
+                <p>右極限と左極限が一致しないため、$\displaystyle \lim_{x \to 0} \frac{|x|}{x}$ は<strong>存在しない</strong>。</p>
+
+                <p><strong>(2)</strong> $x \to +0$ のとき $\dfrac{1}{x} \to +\infty$ であるから、</p>
+                <div class="math-scroll">$$\lim_{x \to +0} e^{\frac{1}{x}} = +\infty$$</div>
+                <p>$x \to -0$ のとき $\dfrac{1}{x} \to -\infty$ であるから、</p>
+                <div class="math-scroll">$$\lim_{x \to -0} e^{\frac{1}{x}} = 0$$</div>
               </div>
             </details>
           </div>
         </section>
 
-        <!-- Step 4 -->
-        <section class="step-panel" id="step-4" data-step="4">
-          <div class="step-header">
-            <div class="step-meta-row">
-              <span class="step-badge concept">基本概念 3</span>
-              <span class="step-num-label">Step 4 / 16</span>
+        <!-- Step 4: 基本概念③ -->
+        <section class="step-panel" id="panel-c3">
+          <div class="content-card">
+            <div class="step-header">
+              <span class="step-type-badge badge-concept">Step 4 / 16 ｜ 基本概念③</span>
+              <h1 class="step-heading">関数の挟み撃ちの原理</h1>
             </div>
-            <h2 class="step-title">関数の挟み撃ちの原理</h2>
-          </div>
-          <div class="step-body">
+
             <p>
-              数列のときと同じく、関数の極限でも「上下から同じ極限値をもつ関数で挟む」ことで極限を求められます。
+              数列のときと同じく、関数の極限でも「上下から同じ極限値をもつ関数で挟む」ことで極限を求められます。振動する項やガウス記号など、直接式変形しにくい問題で強力な道具になります。
             </p>
 
             <div class="theorem-box">
-              <div class="theorem-title">定理（関数の挟み撃ちの原理）</div>
-              <p>$a$ の近く（$x \neq a$）で常に $f(x) \le g(x) \le h(x)$ が成り立ち、かつ</p>
+              <div class="theorem-title">📘 定理（関数の挟み撃ちの原理）</div>
+              <p>
+                $a$ の近く（$x \neq a$）で常に $f(x) \le g(x) \le h(x)$ が成り立ち、かつ
+              </p>
               <div class="math-scroll">
                 $$\lim_{x \to a} f(x) = \lim_{x \to a} h(x) = \alpha$$
               </div>
-              <p>であるならば、$\displaystyle \lim_{x \to a} g(x) = \alpha$ である。（$x \to \pm\infty$ や片側極限でも同様に成り立つ。）</p>
+              <p style="margin-bottom: 0;">
+                であるならば、$\displaystyle \lim_{x \to a} g(x) = \alpha$ である。（$x \to \pm\infty$ や片側極限でも同様に成り立つ。）
+              </p>
+            </div>
+
+            <div class="tip-box">
+              <div class="tip-title">💡 よく使う不等式の定番</div>
+              <ul style="margin-bottom: 0;">
+                <li><strong>三角関数の有界性</strong>：$-1 \le \sin\theta \le 1$、$-1 \le \cos\theta \le 1$</li>
+                <li><strong>ガウス記号（床関数）</strong>：$x - 1 &lt; [x] \le x$</li>
+              </ul>
             </div>
           </div>
         </section>
 
-        <!-- Step 5 -->
-        <section class="step-panel" id="step-5" data-step="5">
-          <div class="step-header">
-            <div class="step-meta-row">
-              <span class="step-badge concept">基本概念 4</span>
-              <span class="step-num-label">Step 5 / 16</span>
+        <!-- Step 5: 基本概念④ -->
+        <section class="step-panel" id="panel-c4">
+          <div class="content-card">
+            <div class="step-header">
+              <span class="step-type-badge badge-concept">Step 5 / 16 ｜ 基本概念④</span>
+              <h1 class="step-heading">$\displaystyle \lim_{x \to 0} \frac{\sin x}{x} = 1$</h1>
             </div>
-            <h2 class="step-title">$\displaystyle \lim_{x \to 0} \frac{\sin x}{x} = 1$</h2>
-          </div>
-          <div class="step-body">
+
             <p>
-              Step 4 の挟み撃ちの原理の最も重要な応用として、三角関数の基本極限を導きます。
+              Step 4 の挟み撃ちの原理の最も重要な応用として、三角関数の基本極限を導きます。角 $x$ の単位を<strong>弧度法（ラジアン）</strong>とするとき、次が成り立ちます。
             </p>
 
             <div class="theorem-box">
-              <div class="theorem-title">三角関数の重要極限</div>
-              <p>角 $x$ の単位を弧度法（ラジアン）とするとき、次が成り立ちます。</p>
-              <div class="math-scroll">
+              <div class="theorem-title">📘 三角関数の重要極限</div>
+              <div class="math-scroll" style="margin: 4px 0 0;">
                 $$\lim_{x \to 0} \frac{\sin x}{x} = 1$$
               </div>
             </div>
 
-            <p><strong>導出（挟み撃ちの原理）：</strong></p>
+            <h2 class="sub-title">導出（挟み撃ちの原理）</h2>
             <p>
-              $0 &lt; x &lt; \dfrac{\pi}{2}$ のとき、半径 $1$・中心角 $x$ の扇形と2つの直角三角形の面積を比較すると、
+              $0 &lt; x &lt; \dfrac{\pi}{2}$ のとき、単位円（半径 $1$）上で中心角 $x$ の扇形 $\mathrm{OAP}$ と 2 つの直角三角形（$\triangle\mathrm{OAP}$ の高さは $\sin x$、接線上の $\mathrm{AT} = \tan x$）の面積を比較します。
             </p>
+
+            <div class="figure-box">
+              <svg viewBox="0 0 310 215" width="310" height="215" role="img" aria-label="単位円上の中心角xに対する三角形OAP、扇形OAP、三角形OATの面積比較図">
+                <!-- Triangle OAT -->
+                <polygon points="70,180 200,180 200,85.6" fill="#fef3c7" fill-opacity="0.7" stroke="#d97706" stroke-width="1.5"/>
+                <!-- Sector OAP -->
+                <path d="M 70 180 L 200 180 A 130 130 0 0 0 175.2 103.6 Z" fill="#dbeafe" fill-opacity="0.75" stroke="#2563eb" stroke-width="1.8"/>
+                <!-- Triangle OAP -->
+                <polygon points="70,180 200,180 175.2,103.6" fill="#a7f3d0" fill-opacity="0.7" stroke="#059669" stroke-width="1.5"/>
+                <!-- Unit circle dashed quarter arc -->
+                <path d="M 200 180 A 130 130 0 0 0 70 50" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4"/>
+                <!-- Axes -->
+                <line x1="45" y1="180" x2="250" y2="180" stroke="#334155" stroke-width="1.4"/>
+                <line x1="70" y1="196" x2="70" y2="28" stroke="#334155" stroke-width="1.4"/>
+                <!-- Height PH -->
+                <line x1="175.2" y1="103.6" x2="175.2" y2="180" stroke="#047857" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <!-- Right angle marks -->
+                <polyline points="168,180 168,173 175.2,173" fill="none" stroke="#047857" stroke-width="1.2"/>
+                <polyline points="193,180 193,173 200,173" fill="none" stroke="#d97706" stroke-width="1.2"/>
+                <!-- Angle arc x -->
+                <path d="M 100 180 A 30 30 0 0 0 94.3 162.4" fill="none" stroke="#1e293b" stroke-width="1.4"/>
+                <!-- Points -->
+                <circle cx="70" cy="180" r="3" fill="#0f172a"/>
+                <circle cx="200" cy="180" r="3" fill="#0f172a"/>
+                <circle cx="175.2" cy="103.6" r="3.2" fill="#2563eb"/>
+                <circle cx="200" cy="85.6" r="3.2" fill="#d97706"/>
+                <!-- Labels -->
+                <text x="54" y="197" font-size="13" font-weight="bold" fill="#0f172a">O</text>
+                <text x="169" y="197" font-size="12" fill="#047857">H</text>
+                <text x="195" y="197" font-size="13" font-weight="bold" fill="#0f172a">A (1, 0)</text>
+                <text x="162" y="96" font-size="13" font-weight="bold" fill="#1d4ed8">P</text>
+                <text x="207" y="83" font-size="13" font-weight="bold" fill="#b45309">T</text>
+                <text x="106" y="174" font-size="13" font-style="italic" fill="#0f172a">x</text>
+                <text x="170" y="156" font-size="12" font-weight="bold" text-anchor="end" fill="#047857">sin x</text>
+                <text x="208" y="138" font-size="12" font-weight="bold" fill="#b45309">tan x</text>
+                <text x="56" y="54" font-size="12" fill="#64748b">1</text>
+                <text x="130" y="197" font-size="11.5" fill="#475569">半径 1</text>
+              </svg>
+              <div class="figure-caption">
+                $\triangle\mathrm{OAP}\ (\text{緑}) &lt; \text{扇形}\,\mathrm{OAP}\ (\text{青}) &lt; \triangle\mathrm{OAT}\ (\text{黄})$
+              </div>
+            </div>
+
             <div class="math-scroll">
               $$\frac{1}{2}\sin x &lt; \frac{1}{2}x &lt; \frac{1}{2}\tan x$$
             </div>
             <p>
-              が成り立ちます。$\sin x &gt; 0$ より各辺を $\dfrac{1}{2}\sin x$ で割って逆数をとると、
+              $\sin x &gt; 0$ より各辺を $\dfrac{1}{2}\sin x$ で割ると $1 &lt; \dfrac{x}{\sin x} &lt; \dfrac{1}{\cos x}$。各辺が正なので逆数をとると、
             </p>
             <div class="math-scroll">
               $$\cos x &lt; \frac{\sin x}{x} &lt; 1$$
             </div>
             <p>
-              $\displaystyle \lim_{x \to +0} \cos x = 1$ なので、挟み撃ちの原理より $\displaystyle \lim_{x \to +0} \frac{\sin x}{x} = 1$ です。
+              $\displaystyle \lim_{x \to +0} \cos x = 1$ なので、挟み撃ちの原理より $\displaystyle \lim_{x \to +0} \frac{\sin x}{x} = 1$。
             </p>
             <p>
-              また、$-\dfrac{\pi}{2} &lt; x &lt; 0$ のときは $t = -x$ とおくと $\dfrac{\sin x}{x} = \dfrac{\sin(-t)}{-t} = \dfrac{\sin t}{t}$ となり、左極限も $1$ に一致します。よって $\displaystyle \lim_{x \to 0} \frac{\sin x}{x} = 1$ が成り立ちます。
+              また、$-\dfrac{\pi}{2} &lt; x &lt; 0$ のときは $t = -x$ とおけば $x \to -0$ で $t \to +0$ となり、$\dfrac{\sin x}{x} = \dfrac{\sin(-t)}{-t} = \dfrac{\sin t}{t}$ より左極限も $1$ に一致します。よって $\displaystyle \lim_{x \to 0} \frac{\sin x}{x} = 1$ です。
             </p>
           </div>
         </section>
 
-        <!-- Step 6 -->
-        <section class="step-panel" id="step-6" data-step="6">
-          <div class="step-header">
-            <div class="step-meta-row">
-              <span class="step-badge example">例題 2</span>
-              <span class="step-num-label">Step 6 / 16</span>
-            </div>
-            <h2 class="step-title">挟み撃ちの原理と三角関数の極限</h2>
-          </div>
-          <div class="step-body">
-            <div class="problem-box">
-              <div class="problem-label">問題</div>
-              <p>次の極限を求めよ。</p>
-              <ol>
-                <li>$\displaystyle \lim_{x \to 0} x \sin\left(\frac{1}{x}\right)$</li>
-                <li>$\displaystyle \lim_{x \to 0} \frac{1 - \cos x}{x^2}$</li>
-              </ol>
+        <!-- Step 6: 例題2 -->
+        <section class="step-panel" id="panel-e2">
+          <div class="content-card">
+            <div class="step-header">
+              <span class="step-type-badge badge-example">Step 6 / 16 ｜ 例題 2</span>
+              <h1 class="step-heading">挟み撃ちの原理と三角関数の極限</h1>
             </div>
 
-            <details class="solution-details">
-              <summary>📖 解答・解説を見る</summary>
-              <div class="details-content">
-                <p><strong>考え方：</strong><br>
-                (1) $\sin\frac{1}{x}$ は $x \to 0$ で激しく振動するため四則演算は使えません。$-1 \le \sin\frac{1}{x} \le 1$ を使って挟み撃ちの原理に持ち込みます。<br>
-                (2) $\frac{0}{0}$ の不定形です。分母・分子に $1 + \cos x$ を掛けて $\sin^2 x$ を作り、$\frac{\sin x}{x} \to 1$ に帰着させます。</p>
+            <div class="problem-statement">
+              次の極限を求めよ。
+              <div class="math-scroll">
+                $$(1)\ \lim_{x \to 0} x \sin\left(\frac{1}{x}\right) \qquad\qquad (2)\ \lim_{x \to 0} \frac{1 - \cos x}{x^2}$$
+              </div>
+            </div>
 
-                <p><strong>解答：</strong></p>
-                <ol>
-                  <li>
-                    $x \neq 0$ のとき $-1 \le \sin\left(\frac{1}{x}\right) \le 1$ であり、$|x| &gt; 0$ を各辺に掛けると、
-                    <div class="math-scroll">
-                      $$-|x| \le x \sin\left(\frac{1}{x}\right) \le |x|$$
-                    </div>
-                    ここで $\displaystyle \lim_{x \to 0} (-|x|) = 0$、$\displaystyle \lim_{x \to 0} |x| = 0$ であるから、挟み撃ちの原理より、
-                    <div class="math-scroll">
-                      $$\lim_{x \to 0} x \sin\left(\frac{1}{x}\right) = 0$$
-                    </div>
-                  </li>
-                  <li>
-                    分母・分子に $1 + \cos x$ を掛けて変形すると、
-                    <div class="math-scroll">
-                      $$\frac{1 - \cos x}{x^2} = \frac{(1 - \cos x)(1 + \cos x)}{x^2(1 + \cos x)} = \frac{1 - \cos^2 x}{x^2(1 + \cos x)} = \left(\frac{\sin x}{x}\right)^2 \cdot \frac{1}{1 + \cos x}$$
-                    </div>
-                    $x \to 0$ のとき $\frac{\sin x}{x} \to 1$、$\cos x \to 1$ であるから、
-                    <div class="math-scroll">
-                      $$\lim_{x \to 0} \frac{1 - \cos x}{x^2} = 1^2 \cdot \frac{1}{1 + 1} = \frac{1}{2}$$
-                    </div>
-                  </li>
-                </ol>
+            <details class="fold-box hint-box">
+              <summary>💡 考え方のヒント</summary>
+              <div class="fold-body">
+                <p>(1) $\sin\dfrac{1}{x}$ は $x \to 0$ で激しく振動するため四則演算は使えません。$-1 \le \sin\dfrac{1}{x} \le 1$ に $|x|$ を掛けて挟み撃ちの原理に持ち込みます。</p>
+                <p>(2) $\dfrac{0}{0}$ の不定形です。分母・分子に $1 + \cos x$ を掛けて $\sin^2 x$ を作り、$\dfrac{\sin x}{x} \to 1$ に帰着させます。</p>
+              </div>
+            </details>
+
+            <details class="fold-box solution-box">
+              <summary>📘 解答・解説を見る</summary>
+              <div class="fold-body">
+                <p><strong>(1)</strong> $x \neq 0$ のとき $-1 \le \sin\left(\dfrac{1}{x}\right) \le 1$ である。$|x| &gt; 0$ を各辺に掛けると、</p>
+                <div class="math-scroll">
+                  $$-|x| \le x\sin\left(\frac{1}{x}\right) \le |x|$$
+                </div>
+                <p>ここで $\displaystyle \lim_{x \to 0} (-|x|) = 0$、$\displaystyle \lim_{x \to 0} |x| = 0$ であるから、挟み撃ちの原理より、</p>
+                <div class="math-scroll">$$\lim_{x \to 0} x\sin\left(\frac{1}{x}\right) = 0$$</div>
+
+                <p><strong>(2)</strong> 分母・分子に $1 + \cos x$ を掛けて変形すると、</p>
+                <div class="math-scroll">
+                  $$\frac{1 - \cos x}{x^2} = \frac{(1 - \cos x)(1 + \cos x)}{x^2(1 + \cos x)} = \frac{1 - \cos^2 x}{x^2(1 + \cos x)} = \left(\frac{\sin x}{x}\right)^2 \cdot \frac{1}{1 + \cos x}$$
+                </div>
+                <p>$x \to 0$ のとき $\dfrac{\sin x}{x} \to 1$、$\cos x \to 1$ であるから、</p>
+                <div class="math-scroll">
+                  $$\lim_{x \to 0} \frac{1 - \cos x}{x^2} = 1^2 \cdot \frac{1}{1 + 1} = \frac{1}{2}$$
+                </div>
               </div>
             </details>
           </div>
         </section>
 
-        <!-- Step 7 -->
-        <section class="step-panel" id="step-7" data-step="7">
-          <div class="step-header">
-            <div class="step-meta-row">
-              <span class="step-badge concept">基本概念 5</span>
-              <span class="step-num-label">Step 7 / 16</span>
+        <!-- Step 7: 基本概念⑤ -->
+        <section class="step-panel" id="panel-c5">
+          <div class="content-card">
+            <div class="step-header">
+              <span class="step-type-badge badge-concept">Step 7 / 16 ｜ 基本概念⑤</span>
+              <h1 class="step-heading">$e$ に関する極限</h1>
             </div>
-            <h2 class="step-title">$e$ に関する極限</h2>
-          </div>
-          <div class="step-body">
+
             <p>
-              1-1 では数列の極限として自然対数の底 $e = \displaystyle \lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n$ を定義しました。これを実数 $x$ に広げても同じ極限が成り立ちます。
+              1-1 では数列の極限として自然対数の底 $e = \displaystyle \lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n$ を定義しました。これを実数 $x$ に広げても同じ極限が成り立ちます（$[x] \le x &lt; [x] + 1$ と挟み撃ちの原理から示せます）。
             </p>
 
-            <div class="theorem-box">
-              <div class="theorem-title">$e$ の基本極限</div>
+            <div class="def-box">
+              <div class="def-title">📗 $e$ の基本極限</div>
               <div class="math-scroll">
                 $$\lim_{x \to \pm\infty} \left(1 + \frac{1}{x}\right)^x = e, \qquad \lim_{t \to 0} (1 + t)^{\frac{1}{t}} = e$$
               </div>
-              <p>※ 2つ目の式は、1つ目の式で $t = \frac{1}{x}$ とおいた形です。$1^{\infty}$ 型の不定形を解くときの基本になります。</p>
+              <p style="margin-bottom: 0;">
+                2つ目の式は、1つ目の式で $t = \dfrac{1}{x}$ とおいた形です。$1^{\infty}$ 型の不定形を解くときの基本形になります。
+              </p>
             </div>
 
-            <p>以下、大学数学の慣例に従い、自然対数 $\log_e x$ を単に $\log x$ と書きます。</p>
+            <h2 class="sub-title">$e$ から導かれる 2 つの重要極限</h2>
+            <p>
+              以下、大学数学の慣例に従い、自然対数 $\log_e x$ を単に $\log x$ と書きます。
+            </p>
 
             <div class="theorem-box">
-              <div class="theorem-title">$e$ から導かれる2つの重要極限</div>
-              <div class="math-scroll">
+              <div class="theorem-title">📘 指数・対数の重要極限</div>
+              <div class="math-scroll" style="margin: 4px 0 0;">
                 $$\lim_{x \to 0} \frac{\log(1 + x)}{x} = 1, \qquad \lim_{x \to 0} \frac{e^x - 1}{x} = 1$$
               </div>
             </div>
 
             <ul>
-              <li><strong>1つ目の導出：</strong>$\displaystyle \frac{\log(1 + x)}{x} = \log(1 + x)^{\frac{1}{x}}$ なので、$x \to 0$ のとき $\log e = 1$ に収束します。</li>
-              <li><strong>2つ目の導出：</strong>$t = e^x - 1$ とおくと $e^x = 1 + t$ すなわち $x = \log(1 + t)$ となり、$x \to 0$ のとき $t \to 0$ です。よって $\displaystyle \lim_{x \to 0} \frac{e^x - 1}{x} = \lim_{t \to 0} \frac{t}{\log(1 + t)} = \frac{1}{1} = 1$ となります。</li>
+              <li>
+                <strong>1つ目の導出</strong>：$\dfrac{\log(1 + x)}{x} = \log(1 + x)^{\frac{1}{x}}$ なので、$x \to 0$ のとき $\log e = 1$ に収束します。
+              </li>
+              <li>
+                <strong>2つ目の導出</strong>：$t = e^x - 1$ とおくと $e^x = 1 + t$ すなわち $x = \log(1 + t)$ となり、$x \to 0$ のとき $t \to 0$ です。よって
+                <div class="math-scroll">$$\lim_{x \to 0} \frac{e^x - 1}{x} = \lim_{t \to 0} \frac{t}{\log(1 + t)} = \frac{1}{1} = 1$$</div>
+              </li>
             </ul>
           </div>
         </section>
 
-        <!-- Step 8 -->
-        <section class="step-panel" id="step-8" data-step="8">
-          <div class="step-header">
-            <div class="step-meta-row">
-              <span class="step-badge example">例題 3</span>
-              <span class="step-num-label">Step 8 / 16</span>
-            </div>
-            <h2 class="step-title">$e$ に関する極限の計算</h2>
-          </div>
-          <div class="step-body">
-            <div class="problem-box">
-              <div class="problem-label">問題</div>
-              <p>次の極限を求めよ。</p>
-              <ol>
-                <li>$\displaystyle \lim_{x \to \infty} \left(1 + \frac{2}{x}\right)^{3x}$</li>
-                <li>$\displaystyle \lim_{x \to 0} \frac{e^{3x} - 1}{x}$</li>
-              </ol>
+        <!-- Step 8: 例題3 -->
+        <section class="step-panel" id="panel-e3">
+          <div class="content-card">
+            <div class="step-header">
+              <span class="step-type-badge badge-example">Step 8 / 16 ｜ 例題 3</span>
+              <h1 class="step-heading">$e$ に関する極限の計算</h1>
             </div>
 
-            <details class="solution-details">
-              <summary>📖 解答・解説を見る</summary>
-              <div class="details-content">
-                <p><strong>考え方：</strong>公式の $\frac{1}{t}$ や $t$ の部分がぴったり揃うように、文字を置き換えて（置換して）変形します。</p>
-                <p><strong>解答：</strong></p>
-                <ol>
-                  <li>
-                    $t = \frac{x}{2}$ とおくと $x = 2t$ であり、$x \to \infty$ のとき $t \to \infty$。よって、
-                    <div class="math-scroll">
-                      $$\lim_{x \to \infty} \left(1 + \frac{2}{x}\right)^{3x} = \lim_{t \to \infty} \left(1 + \frac{1}{t}\right)^{6t} = \lim_{t \to \infty} \left\{\left(1 + \frac{1}{t}\right)^t\right\}^6 = e^6$$
-                    </div>
-                  </li>
-                  <li>
-                    $t = 3x$ とおくと $x = \frac{t}{3}$ であり、$x \to 0$ のとき $t \to 0$。よって、
-                    <div class="math-scroll">
-                      $$\lim_{x \to 0} \frac{e^{3x} - 1}{x} = \lim_{t \to 0} \frac{e^t - 1}{\frac{t}{3}} = \lim_{t \to 0} 3 \cdot \frac{e^t - 1}{t} = 3 \cdot 1 = 3$$
-                    </div>
-                  </li>
-                </ol>
+            <div class="problem-statement">
+              次の極限を求めよ。
+              <div class="math-scroll">
+                $$(1)\ \lim_{x \to \infty} \left(1 + \frac{2}{x}\right)^{3x} \qquad\qquad (2)\ \lim_{x \to 0} \frac{e^{3x} - 1}{x}$$
+              </div>
+            </div>
+
+            <details class="fold-box hint-box">
+              <summary>💡 考え方のヒント</summary>
+              <div class="fold-body">
+                <p>公式の $\dfrac{1}{t}$ や $t$ の部分がぴったり揃うように、文字を置き換えて（置換して）変形します。</p>
+                <p>(1) $t = \dfrac{x}{2}$、(2) $t = 3x$ とおいてみましょう。</p>
+              </div>
+            </details>
+
+            <details class="fold-box solution-box">
+              <summary>📘 解答・解説を見る</summary>
+              <div class="fold-body">
+                <p><strong>(1)</strong> $t = \dfrac{x}{2}$ とおくと $x = 2t$ であり、$x \to \infty$ のとき $t \to \infty$。よって、</p>
+                <div class="math-scroll">
+                  $$\lim_{x \to \infty} \left(1 + \frac{2}{x}\right)^{3x} = \lim_{t \to \infty} \left(1 + \frac{1}{t}\right)^{6t} = \lim_{t \to \infty} \left\{\left(1 + \frac{1}{t}\right)^t\right\}^6 = e^6$$
+                </div>
+
+                <p><strong>(2)</strong> $t = 3x$ とおくと $x = \dfrac{t}{3}$ であり、$x \to 0$ のとき $t \to 0$。よって、</p>
+                <div class="math-scroll">
+                  $$\lim_{x \to 0} \frac{e^{3x} - 1}{x} = \lim_{t \to 0} \frac{e^t - 1}{\frac{t}{3}} = \lim_{t \to 0} 3 \cdot \frac{e^t - 1}{t} = 3 \cdot 1 = 3$$
+                </div>
               </div>
             </details>
           </div>
         </section>
 
-        <!-- Step 9 (問 1) -->
-        <section class="step-panel" id="step-9" data-step="9">
-          <div class="step-header">
-            <div class="step-meta-row">
-              <span class="step-badge exercise">演習 問 1</span>
-              <span class="step-num-label">Step 9 / 16</span>
+        <!-- Step 9: 演習 問1 -->
+        <section class="step-panel" id="panel-q1">
+          <div class="content-card">
+            <div class="step-header">
+              <span class="step-type-badge badge-exercise">Step 9 / 16 ｜ 演習 問1</span>
+              <h1 class="step-heading">$x \to -\infty$ の不定形</h1>
             </div>
-            <h2 class="step-title">$x \to -\infty$ の不定形（標準・符号に注意）</h2>
-          </div>
-          <div class="step-body">
-            <div class="problem-box">
-              <div class="problem-label">問題</div>
-              <p>次の極限を求めよ。</p>
+
+            <div class="problem-statement">
+              次の極限を求めよ。
               <div class="math-scroll">
                 $$\lim_{x \to -\infty} \left(\sqrt{x^2 + 4x} + x\right)$$
               </div>
             </div>
 
-            <details class="hint-details">
-              <summary>💡 ヒントを見る</summary>
-              <div class="details-content">
-                分子を有理化したあと、$x &lt; 0$ のとき $\sqrt{x^2} = -x$ となることに注意して分母・分子を $x$ で割ります。
+            <details class="fold-box hint-box">
+              <summary>💡 考え方のヒント</summary>
+              <div class="fold-body">
+                <p>そのままでは $\infty - \infty$ の不定形です。分子を有理化したあと、$x &lt; 0$ のとき $\sqrt{x^2} = -x$ となることに注意して分母・分子を $x$ で割りましょう。</p>
               </div>
             </details>
 
-            <details class="solution-details">
-              <summary>📖 解答・解説を見る</summary>
-              <div class="details-content">
+            <details class="fold-box solution-box">
+              <summary>📘 解答・解説を見る</summary>
+              <div class="fold-body">
                 <p>分子を有理化すると、</p>
                 <div class="math-scroll">
                   $$\sqrt{x^2 + 4x} + x = \frac{(\sqrt{x^2 + 4x} + x)(\sqrt{x^2 + 4x} - x)}{\sqrt{x^2 + 4x} - x} = \frac{4x}{\sqrt{x^2 + 4x} - x}$$
                 </div>
-                <p>$x &lt; 0$ のとき $\sqrt{x^2} = -x$ であるから、$\sqrt{x^2 + 4x} = -x\sqrt{1 + \frac{4}{x}}$。よって、</p>
+                <p>$x &lt; -4$ のとき $\sqrt{x^2} = -x$ であるから、$\sqrt{x^2 + 4x} = -x\sqrt{1 + \dfrac{4}{x}}$。よって、</p>
                 <div class="math-scroll">
                   $$\lim_{x \to -\infty} \frac{4x}{-x\sqrt{1 + \frac{4}{x}} - x} = \lim_{x \to -\infty} \frac{4}{-\sqrt{1 + \frac{4}{x}} - 1} = \frac{4}{-1 - 1} = -2$$
                 </div>
               </div>
             </details>
 
-            <div class="grade-box" data-grade-step="9">
-              <div class="grade-header">
-                <span class="grade-label">自己採点</span>
-                <span class="grade-status-pill" id="grade-pill-9">未回答</span>
+            <div class="judge-area" data-qid="q1">
+              <div class="judge-label">
+                <span>自己採点（解答を確認したら記録しましょう）</span>
+                <span class="judge-status-pill" id="status-q1">未判定</span>
               </div>
-              <div class="grade-buttons">
-                <button type="button" class="btn-grade btn-correct" id="btn-correct-9" onclick="gradeExercise(9, 'correct')">⭕ 正解した</button>
-                <button type="button" class="btn-grade btn-wrong" id="btn-wrong-9" onclick="gradeExercise(9, 'wrong')">❌ 不正解（要復習）</button>
+              <div class="judge-buttons">
+                <button type="button" class="btn-judge btn-correct" id="btn-q1-correct" onclick="recordJudge('q1', 'correct')">◯ 正解した</button>
+                <button type="button" class="btn-judge btn-wrong" id="btn-q1-wrong" onclick="recordJudge('q1', 'wrong')">✕ 間違えた・復習したい</button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Step 10 (問 2) -->
-        <section class="step-panel" id="step-10" data-step="10">
-          <div class="step-header">
-            <div class="step-meta-row">
-              <span class="step-badge exercise">演習 問 2</span>
-              <span class="step-num-label">Step 10 / 16</span>
+        <!-- Step 10: 演習 問2 -->
+        <section class="step-panel" id="panel-q2">
+          <div class="content-card">
+            <div class="step-header">
+              <span class="step-type-badge badge-exercise">Step 10 / 16 ｜ 演習 問2</span>
+              <h1 class="step-heading">右極限と左極限（絶対値）</h1>
             </div>
-            <h2 class="step-title">右極限と左極限（絶対値）</h2>
-          </div>
-          <div class="step-body">
-            <div class="problem-box">
-              <div class="problem-label">問題</div>
-              <p>次の2つの片側極限を求め、$\displaystyle \lim_{x \to 2} \frac{x^2 - 4}{|x - 2|}$ が存在するか答えよ。</p>
+
+            <div class="problem-statement">
+              次の2つの片側極限を求め、$\displaystyle \lim_{x \to 2} \frac{x^2 - 4}{|x - 2|}$ が存在するか答えよ。
               <div class="math-scroll">
                 $$\lim_{x \to 2+0} \frac{x^2 - 4}{|x - 2|}, \qquad \lim_{x \to 2-0} \frac{x^2 - 4}{|x - 2|}$$
               </div>
             </div>
 
-            <details class="hint-details">
-              <summary>💡 ヒントを見る</summary>
-              <div class="details-content">
-                分子を $(x - 2)(x + 2)$ と因数分解し、$x &gt; 2$ の場合と $x &lt; 2$ の場合で絶対値 $|x - 2|$ を外します。
+            <details class="fold-box hint-box">
+              <summary>💡 考え方のヒント</summary>
+              <div class="fold-body">
+                <p>分子を $(x - 2)(x + 2)$ と因数分解し、$x &gt; 2$ の場合と $x &lt; 2$ の場合で絶対値 $|x - 2|$ を外しましょう。</p>
               </div>
             </details>
 
-            <details class="solution-details">
-              <summary>📖 解答・解説を見る</summary>
-              <div class="details-content">
+            <details class="fold-box solution-box">
+              <summary>📘 解答・解説を見る</summary>
+              <div class="fold-body">
                 <p>$x &gt; 2$ のとき $|x - 2| = x - 2$ なので、</p>
                 <div class="math-scroll">
                   $$\lim_{x \to 2+0} \frac{(x - 2)(x + 2)}{x - 2} = \lim_{x \to 2+0} (x + 2) = 4$$
@@ -1534,106 +1372,93 @@
               </div>
             </details>
 
-            <div class="grade-box" data-grade-step="10">
-              <div class="grade-header">
-                <span class="grade-label">自己採点</span>
-                <span class="grade-status-pill" id="grade-pill-10">未回答</span>
+            <div class="judge-area" data-qid="q2">
+              <div class="judge-label">
+                <span>自己採点（解答を確認したら記録しましょう）</span>
+                <span class="judge-status-pill" id="status-q2">未判定</span>
               </div>
-              <div class="grade-buttons">
-                <button type="button" class="btn-grade btn-correct" id="btn-correct-10" onclick="gradeExercise(10, 'correct')">⭕ 正解した</button>
-                <button type="button" class="btn-grade btn-wrong" id="btn-wrong-10" onclick="gradeExercise(10, 'wrong')">❌ 不正解（要復習）</button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Step 11 (問 3) -->
-        <section class="step-panel" id="step-11" data-step="11">
-          <div class="step-header">
-            <div class="step-meta-row">
-              <span class="step-badge exercise">演習 問 3</span>
-              <span class="step-num-label">Step 11 / 16</span>
-            </div>
-            <h2 class="step-title">右極限と左極限（指数関数）</h2>
-          </div>
-          <div class="step-body">
-            <div class="problem-box">
-              <div class="problem-label">問題</div>
-              <p>次の2つの極限を求めよ。</p>
-              <ol>
-                <li>$\displaystyle \lim_{x \to +0} \frac{1}{1 + e^{\frac{1}{x}}}$</li>
-                <li>$\displaystyle \lim_{x \to -0} \frac{1}{1 + e^{\frac{1}{x}}}$</li>
-              </ol>
-            </div>
-
-            <details class="hint-details">
-              <summary>💡 ヒントを見る</summary>
-              <div class="details-content">
-                例題 1 (2) の結果（$x \to +0$ で $e^{\frac{1}{x}} \to +\infty$、$x \to -0$ で $e^{\frac{1}{x}} \to 0$）を使います。
-              </div>
-            </details>
-
-            <details class="solution-details">
-              <summary>📖 解答・解説を見る</summary>
-              <div class="details-content">
-                <ol>
-                  <li>
-                    $x \to +0$ のとき $e^{\frac{1}{x}} \to +\infty$ であるから、分母は $+\infty$ に発散する。よって、
-                    <div class="math-scroll">
-                      $$\lim_{x \to +0} \frac{1}{1 + e^{\frac{1}{x}}} = 0$$
-                    </div>
-                  </li>
-                  <li>
-                    $x \to -0$ のとき $e^{\frac{1}{x}} \to 0$ であるから、
-                    <div class="math-scroll">
-                      $$\lim_{x \to -0} \frac{1}{1 + e^{\frac{1}{x}}} = \frac{1}{1 + 0} = 1$$
-                    </div>
-                  </li>
-                </ol>
-              </div>
-            </details>
-
-            <div class="grade-box" data-grade-step="11">
-              <div class="grade-header">
-                <span class="grade-label">自己採点</span>
-                <span class="grade-status-pill" id="grade-pill-11">未回答</span>
-              </div>
-              <div class="grade-buttons">
-                <button type="button" class="btn-grade btn-correct" id="btn-correct-11" onclick="gradeExercise(11, 'correct')">⭕ 正解した</button>
-                <button type="button" class="btn-grade btn-wrong" id="btn-wrong-11" onclick="gradeExercise(11, 'wrong')">❌ 不正解（要復習）</button>
+              <div class="judge-buttons">
+                <button type="button" class="btn-judge btn-correct" id="btn-q2-correct" onclick="recordJudge('q2', 'correct')">◯ 正解した</button>
+                <button type="button" class="btn-judge btn-wrong" id="btn-q2-wrong" onclick="recordJudge('q2', 'wrong')">✕ 間違えた・復習したい</button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Step 12 (問 4) -->
-        <section class="step-panel" id="step-12" data-step="12">
-          <div class="step-header">
-            <div class="step-meta-row">
-              <span class="step-badge exercise">演習 問 4</span>
-              <span class="step-num-label">Step 12 / 16</span>
+        <!-- Step 11: 演習 問3 -->
+        <section class="step-panel" id="panel-q3">
+          <div class="content-card">
+            <div class="step-header">
+              <span class="step-type-badge badge-exercise">Step 11 / 16 ｜ 演習 問3</span>
+              <h1 class="step-heading">右極限と左極限（指数関数）</h1>
             </div>
-            <h2 class="step-title">挟み撃ちの原理（ガウス記号）</h2>
+
+            <div class="problem-statement">
+              次の2つの極限を求めよ。
+              <div class="math-scroll">
+                $$(1)\ \lim_{x \to +0} \frac{1}{1 + e^{\frac{1}{x}}} \qquad\qquad (2)\ \lim_{x \to -0} \frac{1}{1 + e^{\frac{1}{x}}}$$
+              </div>
+            </div>
+
+            <details class="fold-box hint-box">
+              <summary>💡 考え方のヒント</summary>
+              <div class="fold-body">
+                <p>例題 1 (2) の結果（$x \to +0$ で $e^{\frac{1}{x}} \to +\infty$、$x \to -0$ で $e^{\frac{1}{x}} \to 0$）を使います。</p>
+              </div>
+            </details>
+
+            <details class="fold-box solution-box">
+              <summary>📘 解答・解説を見る</summary>
+              <div class="fold-body">
+                <p><strong>(1)</strong> $x \to +0$ のとき $e^{\frac{1}{x}} \to +\infty$ であるから、分母は $+\infty$ に発散する。よって、</p>
+                <div class="math-scroll">
+                  $$\lim_{x \to +0} \frac{1}{1 + e^{\frac{1}{x}}} = 0$$
+                </div>
+                <p><strong>(2)</strong> $x \to -0$ のとき $e^{\frac{1}{x}} \to 0$ であるから、</p>
+                <div class="math-scroll">
+                  $$\lim_{x \to -0} \frac{1}{1 + e^{\frac{1}{x}}} = \frac{1}{1 + 0} = 1$$
+                </div>
+              </div>
+            </details>
+
+            <div class="judge-area" data-qid="q3">
+              <div class="judge-label">
+                <span>自己採点（解答を確認したら記録しましょう）</span>
+                <span class="judge-status-pill" id="status-q3">未判定</span>
+              </div>
+              <div class="judge-buttons">
+                <button type="button" class="btn-judge btn-correct" id="btn-q3-correct" onclick="recordJudge('q3', 'correct')">◯ 正解した</button>
+                <button type="button" class="btn-judge btn-wrong" id="btn-q3-wrong" onclick="recordJudge('q3', 'wrong')">✕ 間違えた・復習したい</button>
+              </div>
+            </div>
           </div>
-          <div class="step-body">
-            <div class="problem-box">
-              <div class="problem-label">問題</div>
-              <p>実数 $x$ を超えない最大の整数を $[x]$ と表すとき、次の極限を求めよ。</p>
+        </section>
+
+        <!-- Step 12: 演習 問4 -->
+        <section class="step-panel" id="panel-q4">
+          <div class="content-card">
+            <div class="step-header">
+              <span class="step-type-badge badge-exercise">Step 12 / 16 ｜ 演習 問4</span>
+              <h1 class="step-heading">挟み撃ちの原理（ガウス記号）</h1>
+            </div>
+
+            <div class="problem-statement">
+              実数 $x$ を超えない最大の整数を $[x]$ と表すとき、次の極限を求めよ。
               <div class="math-scroll">
                 $$\lim_{x \to \infty} \frac{[x]}{x}$$
               </div>
             </div>
 
-            <details class="hint-details">
-              <summary>💡 ヒントを見る</summary>
-              <div class="details-content">
-                ガウス記号の定義から成り立つ不等式 $x - 1 &lt; [x] \le x$ を作り、$x &gt; 0$ で各辺を割ります。
+            <details class="fold-box hint-box">
+              <summary>💡 考え方のヒント</summary>
+              <div class="fold-body">
+                <p>ガウス記号の定義から成り立つ不等式 $x - 1 &lt; [x] \le x$ を作り、$x &gt; 0$ で各辺を割りましょう。</p>
               </div>
             </details>
 
-            <details class="solution-details">
-              <summary>📖 解答・解説を見る</summary>
-              <div class="details-content">
+            <details class="fold-box solution-box">
+              <summary>📘 解答・解説を見る</summary>
+              <div class="fold-body">
                 <p>すべての実数 $x$ に対して $x - 1 &lt; [x] \le x$ が成り立つ。$x &gt; 0$ のとき各辺を $x$ で割ると、</p>
                 <div class="math-scroll">
                   $$1 - \frac{1}{x} &lt; \frac{[x]}{x} \le 1$$
@@ -1645,98 +1470,92 @@
               </div>
             </details>
 
-            <div class="grade-box" data-grade-step="12">
-              <div class="grade-header">
-                <span class="grade-label">自己採点</span>
-                <span class="grade-status-pill" id="grade-pill-12">未回答</span>
+            <div class="judge-area" data-qid="q4">
+              <div class="judge-label">
+                <span>自己採点（解答を確認したら記録しましょう）</span>
+                <span class="judge-status-pill" id="status-q4">未判定</span>
               </div>
-              <div class="grade-buttons">
-                <button type="button" class="btn-grade btn-correct" id="btn-correct-12" onclick="gradeExercise(12, 'correct')">⭕ 正解した</button>
-                <button type="button" class="btn-grade btn-wrong" id="btn-wrong-12" onclick="gradeExercise(12, 'wrong')">❌ 不正解（要復習）</button>
+              <div class="judge-buttons">
+                <button type="button" class="btn-judge btn-correct" id="btn-q4-correct" onclick="recordJudge('q4', 'correct')">◯ 正解した</button>
+                <button type="button" class="btn-judge btn-wrong" id="btn-q4-wrong" onclick="recordJudge('q4', 'wrong')">✕ 間違えた・復習したい</button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Step 13 (問 5) -->
-        <section class="step-panel" id="step-13" data-step="13">
-          <div class="step-header">
-            <div class="step-meta-row">
-              <span class="step-badge exercise">演習 問 5</span>
-              <span class="step-num-label">Step 13 / 16</span>
+        <!-- Step 13: 演習 問5 -->
+        <section class="step-panel" id="panel-q5">
+          <div class="content-card">
+            <div class="step-header">
+              <span class="step-type-badge badge-exercise">Step 13 / 16 ｜ 演習 問5</span>
+              <h1 class="step-heading">三角関数の極限（基本）</h1>
             </div>
-            <h2 class="step-title">三角関数の極限（基本）</h2>
-          </div>
-          <div class="step-body">
-            <div class="problem-box">
-              <div class="problem-label">問題</div>
-              <p>次の極限を求めよ。</p>
+
+            <div class="problem-statement">
+              次の極限を求めよ。
               <div class="math-scroll">
                 $$\lim_{x \to 0} \frac{\tan 3x}{\sin 5x}$$
               </div>
             </div>
 
-            <details class="hint-details">
-              <summary>💡 ヒントを見る</summary>
-              <div class="details-content">
-                $\tan 3x = \dfrac{\sin 3x}{\cos 3x}$ に直し、$\dfrac{\sin 3x}{3x}$ と $\dfrac{5x}{\sin 5x}$ の形ができるように係数を調整します。
+            <details class="fold-box hint-box">
+              <summary>💡 考え方のヒント</summary>
+              <div class="fold-body">
+                <p>$\tan 3x = \dfrac{\sin 3x}{\cos 3x}$ に直し、$\dfrac{\sin 3x}{3x}$ と $\dfrac{5x}{\sin 5x}$ の形ができるように係数を調整します。</p>
               </div>
             </details>
 
-            <details class="solution-details">
-              <summary>📖 解答・解説を見る</summary>
-              <div class="details-content">
+            <details class="fold-box solution-box">
+              <summary>📘 解答・解説を見る</summary>
+              <div class="fold-body">
                 <div class="math-scroll">
                   $$\frac{\tan 3x}{\sin 5x} = \frac{\sin 3x}{\cos 3x \cdot \sin 5x} = \frac{3}{5} \cdot \frac{\sin 3x}{3x} \cdot \frac{5x}{\sin 5x} \cdot \frac{1}{\cos 3x}$$
                 </div>
-                <p>$x \to 0$ のとき $3x \to 0$、$5x \to 0$ より $\frac{\sin 3x}{3x} \to 1$、$\frac{5x}{\sin 5x} \to 1$、$\cos 3x \to 1$ であるから、</p>
+                <p>$x \to 0$ のとき $3x \to 0$、$5x \to 0$ より $\dfrac{\sin 3x}{3x} \to 1$、$\dfrac{5x}{\sin 5x} \to 1$、$\cos 3x \to 1$ であるから、</p>
                 <div class="math-scroll">
                   $$\lim_{x \to 0} \frac{\tan 3x}{\sin 5x} = \frac{3}{5} \cdot 1 \cdot 1 \cdot 1 = \frac{3}{5}$$
                 </div>
               </div>
             </details>
 
-            <div class="grade-box" data-grade-step="13">
-              <div class="grade-header">
-                <span class="grade-label">自己採点</span>
-                <span class="grade-status-pill" id="grade-pill-13">未回答</span>
+            <div class="judge-area" data-qid="q5">
+              <div class="judge-label">
+                <span>自己採点（解答を確認したら記録しましょう）</span>
+                <span class="judge-status-pill" id="status-q5">未判定</span>
               </div>
-              <div class="grade-buttons">
-                <button type="button" class="btn-grade btn-correct" id="btn-correct-13" onclick="gradeExercise(13, 'correct')">⭕ 正解した</button>
-                <button type="button" class="btn-grade btn-wrong" id="btn-wrong-13" onclick="gradeExercise(13, 'wrong')">❌ 不正解（要復習）</button>
+              <div class="judge-buttons">
+                <button type="button" class="btn-judge btn-correct" id="btn-q5-correct" onclick="recordJudge('q5', 'correct')">◯ 正解した</button>
+                <button type="button" class="btn-judge btn-wrong" id="btn-q5-wrong" onclick="recordJudge('q5', 'wrong')">✕ 間違えた・復習したい</button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Step 14 (問 6) -->
-        <section class="step-panel" id="step-14" data-step="14">
-          <div class="step-header">
-            <div class="step-meta-row">
-              <span class="step-badge exercise">演習 問 6</span>
-              <span class="step-num-label">Step 14 / 16</span>
+        <!-- Step 14: 演習 問6 -->
+        <section class="step-panel" id="panel-q6">
+          <div class="content-card">
+            <div class="step-header">
+              <span class="step-type-badge badge-exercise">Step 14 / 16 ｜ 演習 問6</span>
+              <h1 class="step-heading">三角関数の極限（置換）</h1>
             </div>
-            <h2 class="step-title">三角関数の極限（置換）</h2>
-          </div>
-          <div class="step-body">
-            <div class="problem-box">
-              <div class="problem-label">問題</div>
-              <p>次の極限を求めよ。</p>
+
+            <div class="problem-statement">
+              次の極限を求めよ。
               <div class="math-scroll">
                 $$\lim_{x \to \pi} \frac{\sin x}{x - \pi}$$
               </div>
             </div>
 
-            <details class="hint-details">
-              <summary>💡 ヒントを見る</summary>
-              <div class="details-content">
-                $t = x - \pi$ とおいて、$t \to 0$ の極限に書き換えます。$\sin(t + \pi) = -\sin t$ を使います。
+            <details class="fold-box hint-box">
+              <summary>💡 考え方のヒント</summary>
+              <div class="fold-body">
+                <p>$t = x - \pi$ とおいて、$t \to 0$ の極限に書き換えます。$\sin(t + \pi) = -\sin t$ を使います。</p>
               </div>
             </details>
 
-            <details class="solution-details">
-              <summary>📖 解答・解説を見る</summary>
-              <div class="details-content">
+            <details class="fold-box solution-box">
+              <summary>📘 解答・解説を見る</summary>
+              <div class="fold-body">
                 <p>$t = x - \pi$ とおくと $x = t + \pi$ であり、$x \to \pi$ のとき $t \to 0$ である。$\sin(t + \pi) = -\sin t$ より、</p>
                 <div class="math-scroll">
                   $$\lim_{x \to \pi} \frac{\sin x}{x - \pi} = \lim_{t \to 0} \frac{\sin(t + \pi)}{t} = \lim_{t \to 0} \left(-\frac{\sin t}{t}\right) = -1$$
@@ -1744,47 +1563,44 @@
               </div>
             </details>
 
-            <div class="grade-box" data-grade-step="14">
-              <div class="grade-header">
-                <span class="grade-label">自己採点</span>
-                <span class="grade-status-pill" id="grade-pill-14">未回答</span>
+            <div class="judge-area" data-qid="q6">
+              <div class="judge-label">
+                <span>自己採点（解答を確認したら記録しましょう）</span>
+                <span class="judge-status-pill" id="status-q6">未判定</span>
               </div>
-              <div class="grade-buttons">
-                <button type="button" class="btn-grade btn-correct" id="btn-correct-14" onclick="gradeExercise(14, 'correct')">⭕ 正解した</button>
-                <button type="button" class="btn-grade btn-wrong" id="btn-wrong-14" onclick="gradeExercise(14, 'wrong')">❌ 不正解（要復習）</button>
+              <div class="judge-buttons">
+                <button type="button" class="btn-judge btn-correct" id="btn-q6-correct" onclick="recordJudge('q6', 'correct')">◯ 正解した</button>
+                <button type="button" class="btn-judge btn-wrong" id="btn-q6-wrong" onclick="recordJudge('q6', 'wrong')">✕ 間違えた・復習したい</button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Step 15 (問 7) -->
-        <section class="step-panel" id="step-15" data-step="15">
-          <div class="step-header">
-            <div class="step-meta-row">
-              <span class="step-badge exercise">演習 問 7</span>
-              <span class="step-num-label">Step 15 / 16</span>
+        <!-- Step 15: 演習 問7 -->
+        <section class="step-panel" id="panel-q7">
+          <div class="content-card">
+            <div class="step-header">
+              <span class="step-type-badge badge-exercise">Step 15 / 16 ｜ 演習 問7</span>
+              <h1 class="step-heading">$e$ の定義を使う極限</h1>
             </div>
-            <h2 class="step-title">$e$ の定義を使う極限</h2>
-          </div>
-          <div class="step-body">
-            <div class="problem-box">
-              <div class="problem-label">問題</div>
-              <p>次の極限を求めよ。</p>
+
+            <div class="problem-statement">
+              次の極限を求めよ。
               <div class="math-scroll">
                 $$\lim_{x \to \infty} \left(\frac{x + 1}{x - 1}\right)^x$$
               </div>
             </div>
 
-            <details class="hint-details">
-              <summary>💡 ヒントを見る</summary>
-              <div class="details-content">
-                $\dfrac{x + 1}{x - 1} = 1 + \dfrac{2}{x - 1}$ と変形し、$t = \dfrac{x - 1}{2}$ と置換します。
+            <details class="fold-box hint-box">
+              <summary>💡 考え方のヒント</summary>
+              <div class="fold-body">
+                <p>$\dfrac{x + 1}{x - 1} = 1 + \dfrac{2}{x - 1}$ と変形し、$t = \dfrac{x - 1}{2}$ と置換してみましょう。</p>
               </div>
             </details>
 
-            <details class="solution-details">
-              <summary>📖 解答・解説を見る</summary>
-              <div class="details-content">
+            <details class="fold-box solution-box">
+              <summary>📘 解答・解説を見る</summary>
+              <div class="fold-body">
                 <p>$\dfrac{x + 1}{x - 1} = 1 + \dfrac{2}{x - 1}$ である。ここで $t = \dfrac{x - 1}{2}$ とおくと $x = 2t + 1$ であり、$x \to \infty$ のとき $t \to \infty$。よって、</p>
                 <div class="math-scroll">
                   $$\lim_{x \to \infty} \left(\frac{x + 1}{x - 1}\right)^x = \lim_{t \to \infty} \left(1 + \frac{1}{t}\right)^{2t + 1} = \lim_{t \to \infty} \left\{\left(1 + \frac{1}{t}\right)^t\right\}^2 \left(1 + \frac{1}{t}\right) = e^2 \cdot 1 = e^2$$
@@ -1792,65 +1608,62 @@
               </div>
             </details>
 
-            <div class="grade-box" data-grade-step="15">
-              <div class="grade-header">
-                <span class="grade-label">自己採点</span>
-                <span class="grade-status-pill" id="grade-pill-15">未回答</span>
+            <div class="judge-area" data-qid="q7">
+              <div class="judge-label">
+                <span>自己採点（解答を確認したら記録しましょう）</span>
+                <span class="judge-status-pill" id="status-q7">未判定</span>
               </div>
-              <div class="grade-buttons">
-                <button type="button" class="btn-grade btn-correct" id="btn-correct-15" onclick="gradeExercise(15, 'correct')">⭕ 正解した</button>
-                <button type="button" class="btn-grade btn-wrong" id="btn-wrong-15" onclick="gradeExercise(15, 'wrong')">❌ 不正解（要復習）</button>
+              <div class="judge-buttons">
+                <button type="button" class="btn-judge btn-correct" id="btn-q7-correct" onclick="recordJudge('q7', 'correct')">◯ 正解した</button>
+                <button type="button" class="btn-judge btn-wrong" id="btn-q7-wrong" onclick="recordJudge('q7', 'wrong')">✕ 間違えた・復習したい</button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Step 16 (問 8) -->
-        <section class="step-panel" id="step-16" data-step="16">
-          <div class="step-header">
-            <div class="step-meta-row">
-              <span class="step-badge exercise">演習 問 8</span>
-              <span class="step-num-label">Step 16 / 16</span>
+        <!-- Step 16: 演習 問8 -->
+        <section class="step-panel" id="panel-q8">
+          <div class="content-card">
+            <div class="step-header">
+              <span class="step-type-badge badge-exercise">Step 16 / 16 ｜ 演習 問8</span>
+              <h1 class="step-heading">指数・対数の重要極限</h1>
             </div>
-            <h2 class="step-title">指数・対数の重要極限</h2>
-          </div>
-          <div class="step-body">
-            <div class="problem-box">
-              <div class="problem-label">問題</div>
-              <p>次の極限を求めよ。</p>
+
+            <div class="problem-statement">
+              次の極限を求めよ。
               <div class="math-scroll">
                 $$\lim_{x \to 0} \frac{\log(1 + 2x)}{e^{3x} - 1}$$
               </div>
             </div>
 
-            <details class="hint-details">
-              <summary>💡 ヒントを見る</summary>
-              <div class="details-content">
-                分母・分子を $x$ で割り、$\dfrac{\log(1 + 2x)}{2x}$ と $\dfrac{e^{3x} - 1}{3x}$ の形を作って基本概念 5 の極限を使います。
+            <details class="fold-box hint-box">
+              <summary>💡 考え方のヒント</summary>
+              <div class="fold-body">
+                <p>分母・分子を $x$ で割り、$\dfrac{\log(1 + 2x)}{2x}$ と $\dfrac{e^{3x} - 1}{3x}$ の形を作って基本概念⑤の極限を使います。</p>
               </div>
             </details>
 
-            <details class="solution-details">
-              <summary>📖 解答・解説を見る</summary>
-              <div class="details-content">
+            <details class="fold-box solution-box">
+              <summary>📘 解答・解説を見る</summary>
+              <div class="fold-body">
                 <div class="math-scroll">
                   $$\frac{\log(1 + 2x)}{e^{3x} - 1} = \frac{2}{3} \cdot \frac{\log(1 + 2x)}{2x} \cdot \frac{3x}{e^{3x} - 1}$$
                 </div>
-                <p>$x \to 0$ のとき $2x \to 0$、$3x \to 0$ より $\frac{\log(1 + 2x)}{2x} \to 1$、$\frac{3x}{e^{3x} - 1} \to 1$ であるから、</p>
+                <p>$x \to 0$ のとき $2x \to 0$、$3x \to 0$ より $\dfrac{\log(1 + 2x)}{2x} \to 1$、$\dfrac{3x}{e^{3x} - 1} \to 1$ であるから、</p>
                 <div class="math-scroll">
                   $$\lim_{x \to 0} \frac{\log(1 + 2x)}{e^{3x} - 1} = \frac{2}{3} \cdot 1 \cdot 1 = \frac{2}{3}$$
                 </div>
               </div>
             </details>
 
-            <div class="grade-box" data-grade-step="16">
-              <div class="grade-header">
-                <span class="grade-label">自己採点</span>
-                <span class="grade-status-pill" id="grade-pill-16">未回答</span>
+            <div class="judge-area" data-qid="q8">
+              <div class="judge-label">
+                <span>自己採点（解答を確認したら記録しましょう）</span>
+                <span class="judge-status-pill" id="status-q8">未判定</span>
               </div>
-              <div class="grade-buttons">
-                <button type="button" class="btn-grade btn-correct" id="btn-correct-16" onclick="gradeExercise(16, 'correct')">⭕ 正解した</button>
-                <button type="button" class="btn-grade btn-wrong" id="btn-wrong-16" onclick="gradeExercise(16, 'wrong')">❌ 不正解（要復習）</button>
+              <div class="judge-buttons">
+                <button type="button" class="btn-judge btn-correct" id="btn-q8-correct" onclick="recordJudge('q8', 'correct')">◯ 正解した</button>
+                <button type="button" class="btn-judge btn-wrong" id="btn-q8-wrong" onclick="recordJudge('q8', 'wrong')">✕ 間違えた・復習したい</button>
               </div>
             </div>
           </div>
@@ -1859,337 +1672,314 @@
       </div>
     </main>
 
-    <!-- 固定下部バー（戻るボタンなし） -->
-    <footer class="bottom-bar">
-      <div class="bottom-progress-text" id="bottomProgressText">Step 1 / 16</div>
-      <div id="bottomActionWrap"></div>
-    </footer>
-  </div>
-
-  <!-- 進捗リセット確認モーダル -->
-  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
-    <div class="modal-card">
-      <h3 class="modal-title" id="resetModalTitle">進捗をリセットしますか？</h3>
-      <p class="modal-desc">「1-2 関数の極限」の学習記録（完了状態・演習の自己採点）をすべて初期状態に戻します。</p>
-      <div class="modal-actions">
-        <button type="button" class="btn-modal-cancel" onclick="closeResetModal()">キャンセル</button>
-        <button type="button" class="btn-modal-danger" onclick="confirmResetProgress()">リセットする</button>
-      </div>
+    <!-- ⬇️ 下部固定バー（「次へ」専用・戻るなし） -->
+    <div class="bottom-bar" id="bottomBar">
+      <div class="bottom-step-indicator" id="bottomStepIndicator">Step 1 / 16</div>
+      <button type="button" class="btn-next-fixed" id="btnNextFixed" onclick="goNextStep()">次へ →</button>
     </div>
   </div>
 
   <script>
-    // ==========================================
-    // 定数・ステップ定義
-    // ==========================================
     const STORAGE_KEY = 'edu_progress_kaiseki1';
     const LESSON_ID = 'lesson02';
-    const TOTAL_STEPS = 16;
 
-    const STEPS_META = [
-      { num: 1,  shortTitle: '関数の極限と四則演算',       type: 'concept',  badge: '概念' },
-      { num: 2,  shortTitle: '右極限と左極限',             type: 'concept',  badge: '概念' },
-      { num: 3,  shortTitle: '右極限・左極限の判定',       type: 'example',  badge: '例題' },
-      { num: 4,  shortTitle: '関数の挟み撃ちの原理',       type: 'concept',  badge: '概念' },
-      { num: 5,  shortTitle: 'sin x / x → 1',              type: 'concept',  badge: '概念' },
-      { num: 6,  shortTitle: '挟み撃ちと三角関数の極限',   type: 'example',  badge: '例題' },
-      { num: 7,  shortTitle: 'e に関する極限',             type: 'concept',  badge: '概念' },
-      { num: 8,  shortTitle: 'e に関する極限の計算',       type: 'example',  badge: '例題' },
-      { num: 9,  shortTitle: '問1: x→-∞ の不定形',         type: 'exercise', badge: '問1' },
-      { num: 10, shortTitle: '問2: 片側極限（絶対値）',    type: 'exercise', badge: '問2' },
-      { num: 11, shortTitle: '問3: 片側極限（指数関数）',  type: 'exercise', badge: '問3' },
-      { num: 12, shortTitle: '問4: 挟み撃ち（ガウス記号）',type: 'exercise', badge: '問4' },
-      { num: 13, shortTitle: '問5: 三角関数の極限（基本）',type: 'exercise', badge: '問5' },
-      { num: 14, shortTitle: '問6: 三角関数の極限（置換）',type: 'exercise', badge: '問6' },
-      { num: 15, shortTitle: '問7: e の定義を使う極限',    type: 'exercise', badge: '問7' },
-      { num: 16, shortTitle: '問8: 指数・対数の重要極限',  type: 'exercise', badge: '問8' }
+    const STEPS = [
+      { id: 'c1', group: 'learn',    navLabel: '1. 関数の極限と四則演算' },
+      { id: 'c2', group: 'learn',    navLabel: '2. 右極限と左極限' },
+      { id: 'e1', group: 'learn',    navLabel: '例1. 右極限・左極限の判定' },
+      { id: 'c3', group: 'learn',    navLabel: '3. 関数の挟み撃ちの原理' },
+      { id: 'c4', group: 'learn',    navLabel: '4. sin x / x → 1' },
+      { id: 'e2', group: 'learn',    navLabel: '例2. 挟み撃ちと三角関数' },
+      { id: 'c5', group: 'learn',    navLabel: '5. e に関する極限' },
+      { id: 'e3', group: 'learn',    navLabel: '例3. e に関する極限計算' },
+      { id: 'q1', group: 'exercise', navLabel: '問1. x → −∞ の不定形' },
+      { id: 'q2', group: 'exercise', navLabel: '問2. 右・左極限（絶対値）' },
+      { id: 'q3', group: 'exercise', navLabel: '問3. 右・左極限（指数）' },
+      { id: 'q4', group: 'exercise', navLabel: '問4. 挟み撃ち（ガウス記号）' },
+      { id: 'q5', group: 'exercise', navLabel: '問5. 三角関数の極限（基本）' },
+      { id: 'q6', group: 'exercise', navLabel: '問6. 三角関数の極限（置換）' },
+      { id: 'q7', group: 'exercise', navLabel: '問7. e の定義を使う極限' },
+      { id: 'q8', group: 'exercise', navLabel: '問8. 指数・対数の重要極限' }
     ];
 
-    let currentStep = 1;
+    const CONCEPT_IDS = ['c1', 'c2', 'c3', 'c4', 'c5'];
+    const EXAMPLE_IDS = ['e1', 'e2', 'e3'];
 
-    // ==========================================
-    // localStorage 読み書き（例外保護付き）
-    // ==========================================
-    function loadAllData() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : {};
-        return (parsed && typeof parsed === 'object') ? parsed : {};
-      } catch (e) {
-        return {};
-      }
-    }
+    let currentIndex = 0;
+    let progress = loadProgress();
 
-    function getLessonState() {
-      const allData = loadAllData();
-      const state = allData[LESSON_ID];
-      if (!state || typeof state !== 'object') {
-        return { steps: {}, lastStep: 1 };
-      }
+    function createEmptyLessonData() {
       return {
-        steps: (state.steps && typeof state.steps === 'object') ? state.steps : {},
-        lastStep: (typeof state.lastStep === 'number' && state.lastStep >= 1 && state.lastStep <= TOTAL_STEPS)
-          ? state.lastStep
-          : 1
+        steps: {},
+        concept: false,
+        examples: false,
+        quiz: {},
+        lastStep: 0,
+        updatedAt: null
       };
     }
 
-    function saveLessonState(lessonState) {
+    function loadProgress() {
       try {
-        const allData = loadAllData();
-        allData[LESSON_ID] = lessonState;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(allData));
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createEmptyLessonData();
+        const all = JSON.parse(raw);
+        const saved = all && all[LESSON_ID] ? all[LESSON_ID] : {};
+        return {
+          steps: (saved.steps && typeof saved.steps === 'object') ? saved.steps : {},
+          concept: Boolean(saved.concept),
+          examples: Boolean(saved.examples),
+          quiz: (saved.quiz && typeof saved.quiz === 'object') ? saved.quiz : {},
+          lastStep: (typeof saved.lastStep === 'number' && saved.lastStep >= 0 && saved.lastStep < STEPS.length)
+            ? saved.lastStep
+            : 0,
+          updatedAt: saved.updatedAt || null
+        };
       } catch (e) {
-        // プライベートブラウズ等で保存できない場合は無視
+        return createEmptyLessonData();
       }
     }
 
-    // 完了ステップ数（'done' または 'correct'）を集計
-    function countCompletedSteps(stepsObj) {
-      let count = 0;
-      for (let i = 1; i <= TOTAL_STEPS; i++) {
-        const st = stepsObj['step' + i];
-        if (st === 'done' || st === 'correct') {
-          count++;
-        }
-      }
-      return count;
-    }
-
-    // ==========================================
-    // MathJax 再描画ヘルパー
-    // ==========================================
-    function typesetMath(targetEl) {
-      if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
-        const elements = targetEl ? [targetEl] : undefined;
-        window.MathJax.typesetPromise(elements).catch(() => {});
+    function saveProgress() {
+      progress.concept = CONCEPT_IDS.every(id => Boolean(progress.steps[id]));
+      progress.examples = EXAMPLE_IDS.every(id => Boolean(progress.steps[id]));
+      progress.updatedAt = new Date().toISOString();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const all = raw ? JSON.parse(raw) : {};
+        all[LESSON_ID] = progress;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+      } catch (e) {
+        // サンドボックス環境等で localStorage が使えない場合は無視
       }
     }
 
-    // ==========================================
-    // UI 描画・更新
-    // ==========================================
-    function renderIntroProgress() {
-      const state = getLessonState();
-      const completed = countCompletedSteps(state.steps);
-      const percent = Math.round((completed / TOTAL_STEPS) * 100);
-
-      document.getElementById('introProgressText').textContent = `${completed} / ${TOTAL_STEPS} ステップ完了`;
-      document.getElementById('introProgressBar').style.width = `${percent}%`;
-
-      const hasAnyProgress = Object.keys(state.steps).length > 0 || state.lastStep > 1;
-      const btnPrimary = document.getElementById('btnStartPrimary');
-      const btnFromFirst = document.getElementById('btnStartFromFirst');
-
-      if (hasAnyProgress) {
-        btnPrimary.textContent = `▶ 続きから学習する（Step ${state.lastStep}）`;
-        btnFromFirst.classList.remove('hidden');
-      } else {
-        btnPrimary.textContent = '▶ 学習をスタート';
-        btnFromFirst.classList.add('hidden');
+    function isStepDone(step) {
+      if (step.group === 'exercise') {
+        return Boolean(progress.quiz[step.id]) || Boolean(progress.steps[step.id]);
       }
+      return Boolean(progress.steps[step.id]);
+    }
+
+    function getCompletedCount() {
+      return STEPS.filter(isStepDone).length;
+    }
+
+    function typesetElement(el) {
+      if (!el || !window.MathJax || typeof window.MathJax.typesetPromise !== 'function') return;
+      window.MathJax.typesetPromise([el]).catch(() => {});
     }
 
     function renderSidebar() {
-      const state = getLessonState();
-      const completed = countCompletedSteps(state.steps);
-      const percent = Math.round((completed / TOTAL_STEPS) * 100);
+      const navLearn = document.getElementById('navListLearn');
+      const navExercise = document.getElementById('navListExercise');
+      navLearn.innerHTML = '';
+      navExercise.innerHTML = '';
 
-      document.getElementById('sidebarProgressText').textContent = `${completed} / ${TOTAL_STEPS} 完了`;
-      document.getElementById('sidebarProgressBar').style.width = `${percent}%`;
-
-      const conceptList = document.getElementById('sidebarConceptList');
-      const exerciseList = document.getElementById('sidebarExerciseList');
-      conceptList.innerHTML = '';
-      exerciseList.innerHTML = '';
-
-      STEPS_META.forEach(item => {
-        const status = state.steps['step' + item.num];
-        let icon = '○';
-        if (status === 'done' || status === 'correct') icon = '✅';
-        else if (status === 'wrong') icon = '❌';
-
+      STEPS.forEach((step, idx) => {
         const li = document.createElement('li');
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'step-nav-btn' + (item.num === currentStep ? ' current' : '');
-        btn.onclick = () => goToStep(item.num);
+        btn.className = 'step-nav-item' + (idx === currentIndex ? ' active' : '');
+        btn.onclick = () => {
+          showStep(idx);
+          closeSidebar();
+        };
 
-        btn.innerHTML = `
-          <span class="step-status-icon">${icon}</span>
-          <span class="step-nav-text">${item.num}. ${item.shortTitle}</span>
-          <span class="step-type-mini type-${item.type}">${item.badge}</span>
-        `;
+        const textSpan = document.createElement('span');
+        textSpan.className = 'step-nav-text';
+        textSpan.textContent = step.navLabel;
 
-        li.appendChild(btn);
-        if (item.type === 'exercise') {
-          exerciseList.appendChild(li);
+        const statusSpan = document.createElement('span');
+        statusSpan.className = 'step-nav-status';
+
+        if (step.group === 'exercise') {
+          const result = progress.quiz[step.id];
+          if (result === 'correct') {
+            statusSpan.textContent = '✓';
+            statusSpan.classList.add('done');
+          } else if (result === 'wrong') {
+            statusSpan.textContent = '↺';
+            statusSpan.classList.add('wrong');
+          } else if (progress.steps[step.id]) {
+            statusSpan.textContent = '✓';
+            statusSpan.classList.add('done');
+          } else {
+            statusSpan.textContent = '○';
+          }
         } else {
-          conceptList.appendChild(li);
+          if (progress.steps[step.id]) {
+            statusSpan.textContent = '✓';
+            statusSpan.classList.add('done');
+          } else {
+            statusSpan.textContent = '○';
+          }
+        }
+
+        btn.appendChild(textSpan);
+        btn.appendChild(statusSpan);
+        li.appendChild(btn);
+
+        if (step.group === 'learn') {
+          navLearn.appendChild(li);
+        } else {
+          navExercise.appendChild(li);
         }
       });
     }
 
-    function renderExerciseGrades() {
-      const state = getLessonState();
-      for (let stepNum = 9; stepNum <= 16; stepNum++) {
-        const status = state.steps['step' + stepNum];
-        const pill = document.getElementById('grade-pill-' + stepNum);
-        const btnCorrect = document.getElementById('btn-correct-' + stepNum);
-        const btnWrong = document.getElementById('btn-wrong-' + stepNum);
-        if (!pill || !btnCorrect || !btnWrong) continue;
+    function updateProgressUI() {
+      const done = getCompletedCount();
+      const total = STEPS.length;
+      const pct = Math.round((done / total) * 100);
 
-        btnCorrect.classList.remove('selected');
-        btnWrong.classList.remove('selected');
-        pill.className = 'grade-status-pill';
+      document.getElementById('introProgressText').textContent = `進捗：${done} / ${total} 完了`;
+      document.getElementById('sidebarProgressText').textContent = `${done} / ${total}`;
+      document.getElementById('sidebarProgressFill').style.width = `${pct}%`;
 
-        if (status === 'correct') {
-          btnCorrect.classList.add('selected');
-          pill.textContent = '⭕ 正解済み';
-          pill.classList.add('correct');
-        } else if (status === 'wrong') {
-          btnWrong.classList.add('selected');
-          pill.textContent = '❌ 要復習';
-          pill.classList.add('wrong');
+      const startBtn = document.getElementById('btnStartMain');
+      const restartBtn = document.getElementById('btnStartFromBeginning');
+      if (done > 0 || progress.lastStep > 0) {
+        if (done >= total) {
+          startBtn.textContent = '▶ 単元を見直す';
         } else {
-          pill.textContent = '未回答';
+          startBtn.textContent = `▶ 続きから再開（Step ${progress.lastStep + 1}へ）`;
         }
-      }
-    }
-
-    function renderBottomBar() {
-      document.getElementById('bottomProgressText').textContent = `Step ${currentStep} / ${TOTAL_STEPS}`;
-      const wrap = document.getElementById('bottomActionWrap');
-
-      if (currentStep <= 8) {
-        wrap.innerHTML = `<button type="button" class="btn-next-step" onclick="completeAndNext()">理解した！次へ進む →</button>`;
-      } else if (currentStep < TOTAL_STEPS) {
-        wrap.innerHTML = `<button type="button" class="btn-next-step" onclick="goToStep(${currentStep + 1})">次の問題へ進む →</button>`;
+        restartBtn.style.display = 'inline-block';
       } else {
-        wrap.innerHTML = `<a href="index.html" class="btn-next-step finish">🎉 学習を終了して単元一覧へ戻る</a>`;
+        startBtn.textContent = '▶ 学習をスタート';
+        restartBtn.style.display = 'none';
       }
     }
 
-    // ==========================================
-    // 画面遷移・ステップ操作
-    // ==========================================
-    function startStudy(fromFirst) {
-      const state = getLessonState();
-      const targetStep = fromFirst ? 1 : state.lastStep;
+    function updateJudgeUI(qid) {
+      const statusEl = document.getElementById(`status-${qid}`);
+      const btnCorrect = document.getElementById(`btn-${qid}-correct`);
+      const btnWrong = document.getElementById(`btn-${qid}-wrong`);
+      if (!statusEl || !btnCorrect || !btnWrong) return;
 
-      document.getElementById('introScreen').classList.add('hidden');
-      document.getElementById('studyScreen').classList.add('active');
-      document.body.classList.add('in-study');
+      const result = progress.quiz[qid];
+      btnCorrect.classList.toggle('selected', result === 'correct');
+      btnWrong.classList.toggle('selected', result === 'wrong');
+      statusEl.classList.remove('correct', 'wrong');
 
-      goToStep(targetStep);
+      if (result === 'correct') {
+        statusEl.textContent = '正解';
+        statusEl.classList.add('correct');
+      } else if (result === 'wrong') {
+        statusEl.textContent = '要復習';
+        statusEl.classList.add('wrong');
+      } else {
+        statusEl.textContent = '未判定';
+      }
     }
 
-    function showIntro() {
-      closeMobileSidebar();
-      document.getElementById('studyScreen').classList.remove('active');
-      document.getElementById('introScreen').classList.remove('hidden');
-      document.body.classList.remove('in-study');
-      renderIntroProgress();
-      window.scrollTo({ top: 0, behavior: 'instant' });
+    function updateBottomBar() {
+      const total = STEPS.length;
+      const indicator = document.getElementById('bottomStepIndicator');
+      const nextBtn = document.getElementById('btnNextFixed');
+      indicator.textContent = `Step ${currentIndex + 1} / ${total}`;
+
+      if (currentIndex >= total - 1) {
+        nextBtn.textContent = '✓ 単元を完了して一覧へ';
+        nextBtn.classList.add('btn-finish');
+      } else {
+        const nextStep = STEPS[currentIndex + 1];
+        nextBtn.textContent = `次へ：${nextStep.navLabel} →`;
+        nextBtn.classList.remove('btn-finish');
+      }
     }
 
-    function goToStep(stepNum) {
-      if (stepNum < 1 || stepNum > TOTAL_STEPS) return;
-      currentStep = stepNum;
+    function showStep(idx) {
+      if (idx < 0 || idx >= STEPS.length) return;
+      currentIndex = idx;
+      progress.lastStep = idx;
+      saveProgress();
 
-      const state = getLessonState();
-      state.lastStep = currentStep;
-      saveLessonState(state);
+      document.body.classList.remove('mode-intro');
+      document.body.classList.add('mode-study');
 
       document.querySelectorAll('.step-panel').forEach(panel => {
         panel.classList.remove('active');
       });
 
-      const activePanel = document.getElementById('step-' + currentStep);
+      const activePanel = document.getElementById(`panel-${STEPS[idx].id}`);
       if (activePanel) {
         activePanel.classList.add('active');
-        typesetMath(activePanel);
+        typesetElement(activePanel);
       }
 
       renderSidebar();
-      renderExerciseGrades();
-      renderBottomBar();
-      closeMobileSidebar();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      updateBottomBar();
+      updateProgressUI();
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    function completeAndNext() {
-      const state = getLessonState();
-      state.steps['step' + currentStep] = 'done';
-      saveLessonState(state);
-      goToStep(currentStep + 1);
+    function startLesson(fromBeginning) {
+      const targetIdx = fromBeginning ? 0 : progress.lastStep;
+      showStep(targetIdx);
     }
 
-    function gradeExercise(stepNum, result) {
-      const state = getLessonState();
-      state.steps['step' + stepNum] = result;
-      saveLessonState(state);
-      renderExerciseGrades();
+    function showIntro() {
+      closeSidebar();
+      document.body.classList.remove('mode-study');
+      document.body.classList.add('mode-intro');
+      updateProgressUI();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function goNextStep() {
+      const step = STEPS[currentIndex];
+      if (step.group === 'learn') {
+        progress.steps[step.id] = true;
+      }
+      if (currentIndex >= STEPS.length - 1) {
+        progress.steps[step.id] = true;
+        saveProgress();
+        updateProgressUI();
+        window.location.href = 'index.html';
+        return;
+      }
+      saveProgress();
+      showStep(currentIndex + 1);
+    }
+
+    function recordJudge(qid, result) {
+      progress.quiz[qid] = result;
+      progress.steps[qid] = true;
+      saveProgress();
+      updateJudgeUI(qid);
       renderSidebar();
-      renderIntroProgress();
+      updateProgressUI();
     }
 
-    // ==========================================
-    // モバイルサイドバー開閉
-    // ==========================================
-    function toggleMobileSidebar() {
+    function toggleSidebar() {
       const sidebar = document.getElementById('stepSidebar');
       const overlay = document.getElementById('sidebarOverlay');
-      const isOpen = sidebar.classList.contains('open');
-      if (isOpen) {
-        closeMobileSidebar();
-      } else {
-        sidebar.classList.add('open');
-        overlay.classList.add('open');
-      }
+      const willOpen = !sidebar.classList.contains('open');
+      sidebar.classList.toggle('open', willOpen);
+      overlay.classList.toggle('open', willOpen);
     }
 
-    function closeMobileSidebar() {
+    function closeSidebar() {
       document.getElementById('stepSidebar').classList.remove('open');
       document.getElementById('sidebarOverlay').classList.remove('open');
     }
 
-    // ==========================================
-    // リセットモーダル制御
-    // ==========================================
-    function openResetModal() {
-      closeMobileSidebar();
-      document.getElementById('resetModal').classList.add('open');
-    }
-
-    function closeResetModal() {
-      document.getElementById('resetModal').classList.remove('open');
-    }
-
-    function confirmResetProgress() {
-      saveLessonState({ steps: {}, lastStep: 1 });
-      closeResetModal();
-      renderIntroProgress();
-      goToStep(1);
-    }
-
-    // ==========================================
-    // 初期化処理
-    // ==========================================
-    document.addEventListener('DOMContentLoaded', () => {
-      renderIntroProgress();
-      renderSidebar();
-      renderExerciseGrades();
-
-      // <details> を開いたときに内部の数式を確実に描画
-      document.querySelectorAll('details').forEach(el => {
-        el.addEventListener('toggle', () => {
-          if (el.open) {
-            typesetMath(el);
-          }
-        });
+    // 折りたたみ展開時に MathJax を再描画
+    document.querySelectorAll('details.fold-box').forEach(details => {
+      details.addEventListener('toggle', () => {
+        if (details.open) {
+          typesetElement(details);
+        }
       });
     });
+
+    // 初期描画
+    STEPS.filter(s => s.group === 'exercise').forEach(s => updateJudgeUI(s.id));
+    renderSidebar();
+    updateBottomBar();
+    updateProgressUI();
   </script>
 </body>
 </html>
